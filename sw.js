@@ -3,8 +3,8 @@
    and fetches a fresh one in the background, so a new version shows up on the next visit.
    Videos and video sites (YouTube, TikTok…) are never kept: they always come from the network.
    Change VERSION when files are removed or renamed, so old caches are cleared. */
-const VERSION = 'puzzly-v1';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
+const VERSION = 'puzzly-v2';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {

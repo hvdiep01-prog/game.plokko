@@ -10,8 +10,8 @@
      stays clear of the notch and the home bar (see #sap and fit()). -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#170d3a">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -396,13 +396,19 @@ body[data-skin=pastel] .beam{mix-blend-mode:normal}
 .t6 .f i{background-size:250% 100%;animation:letIn .55s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*45ms) backwards,shine 1.6s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 .pr .s2{display:block;font:800 22px/1.2 var(--f);color:#fff;text-shadow:0 2px 0 #6b2a00,0 0 10px #ffb300;margin-top:6px}
+/* "Combo xN" sits in the same block, under the praise word, so the two never cross */
+.pr .cbl{display:block;margin-top:8px;font:800 30px/1 var(--f);color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
+.pr .cbl.cbx{font-size:42px;color:#ffd83a;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 4px 0 #000}
+.pr .cbl.cbred{color:#ff4a4a}
+.pr .cbl.cbpur{color:#c56cff}
+@keyframes cbl{from{scale:0;opacity:0}60%{scale:1.2;opacity:1}}
 .sp{position:absolute;transform:translate(-50%,-50%);font:800 var(--z)/1 var(--f);white-space:nowrap;animation:spUp var(--d,1s) cubic-bezier(.2,1,.3,1) forwards}
-@keyframes spUp{0%{scale:.4;opacity:0}15%{scale:1.2;opacity:1}30%{scale:1}80%{opacity:1}100%{translate:0 -70px;opacity:0}}
+@keyframes spUp{0%{scale:.4;opacity:0}15%{scale:1.2;opacity:1}30%{scale:1}80%{opacity:1}100%{translate:0 calc(var(--rise,70px)*-1);opacity:0}}
 .sp.l0{--z:28px;color:#fff;text-shadow:0 3px 0 #0007,0 0 2px #000}
 .sp.l1{--z:34px;color:#fff36b;text-shadow:0 3px 0 #9a5a00,0 0 12px #ffd21f}
 .sp.l2{--z:42px;--d:1.25s;color:#ffb12e;text-shadow:0 4px 0 #7a2c00,0 0 18px #ff8a1f}
 .sp.l3{--z:54px;--d:1.5s;color:#fff;text-shadow:0 4px 0 #a3006b,0 0 16px #ff3fd2,0 0 36px #ff3fd2;animation-name:spBig}
-@keyframes spBig{0%{scale:.2;opacity:0;rotate:-10deg}12%{scale:1.4;opacity:1;rotate:6deg}24%{scale:1;rotate:0deg}82%{opacity:1}100%{translate:0 -90px;opacity:0}}
+@keyframes spBig{0%{scale:.2;opacity:0;rotate:-10deg}12%{scale:1.4;opacity:1;rotate:6deg}24%{scale:1;rotate:0deg}82%{opacity:1}100%{translate:0 calc(var(--rise,90px)*-1);opacity:0}}
 /* the floating "Combo xN": up to x6 white and middling for 1s, from x7 yellow edged in black, bigger, for 1.5s;
    from x13 red, from x19 purple, from x27 every letter its own colour of the rainbow */
 .cb{position:absolute;transform:translate(-50%,-50%);font:800 30px/1 var(--f);color:#fff;white-space:nowrap;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbIn 1s forwards}
@@ -782,6 +788,15 @@ body[data-skin=glass] .b::after,.pv .b.k-glass::after{content:none}
 .skin[data-k=glass]{background:radial-gradient(75% 55% at 12% 8%,#86b6ff,#86b6ff00 76%),radial-gradient(70% 55% at 96% 30%,#ffa3d1,#ffa3d100 76%),radial-gradient(85% 60% at 70% 104%,#8ff0dc,#8ff0dc00 76%),#eef1f8}
 body[data-dark="1"] .skin[data-k=glass]{background:radial-gradient(75% 55% at 12% 8%,#2546c7,#2546c700 76%),radial-gradient(70% 55% at 96% 30%,#a02a72,#a02a7200 76%),radial-gradient(85% 60% at 70% 104%,#0b6f78,#0b6f7800 76%),#06070d}
 
+/* light effects (Settings, or turned on by itself when effects make frames slow): no spinning rays, flashes or wide glows,
+   half the floating background shapes and snowflakes; the particles are thinned out in P() */
+body.lite :is(.pr,.ban) .rays,body.lite .flash,body.lite .lfx :is(.lfo,.lfi){display:none}
+body.lite .lfx .lfh{filter:none}
+body.lite .pr .o i{text-shadow:0 var(--dp) 0 var(--o)}
+body.lite .ban .big1{filter:drop-shadow(0 6px 0 #6b2a00);animation:none}
+body.lite .sp{text-shadow:0 3px 0 #0008}
+body.lite :is(#bgfx .fl,#snow i):nth-child(2n){display:none}
+body.lite :is(#bgfx .fl,#snow i){box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){.lights i,.hue.auto::before,.eq b,.gsq::after,#gwp.auto,.gau i{animation:none!important}.gsq{translate:none!important}#bgfx,#snow{display:none!important}.logo span,#hmasw,.rays,.shk1,.shk2,.shk3,.pr i,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
 /* ---------- Default theme, play screen: the worlds. Each time the board is cleared completely the next one comes (Default's own look, then these),
    changing the background, the blocks (their look and colours) and the board (see below); the buttons and text stay Default's. body[data-world] is set
@@ -1113,6 +1128,8 @@ zh:{levels:'关卡',classic:'经典',rush:'限时挑战',cont:'继续',best:'最
 /* the three photo themes: photo as background / photo spread over the blocks / both at once */
 Object.entries({en:['Background','Photo blocks','Both','Your photo'],vi:['Ảnh nền','Ảnh trên khối','Nền + khối','Ảnh của bạn'],es:['Fondo','Foto en bloques','Fondo + bloques','Tu foto'],pt:['Fundo','Foto nos blocos','Fundo + blocos','Sua foto'],fr:['Fond','Photo en blocs','Fond + blocs','Ta photo'],de:['Hintergrund','Fotoblöcke','Beides','Dein Foto'],id:['Latar foto','Foto di blok','Latar + blok','Fotomu'],ja:['背景写真','写真ブロック','背景+ブロック','あなたの写真'],ko:['배경 사진','사진 블록','배경+블록','내 사진'],zh:['背景照片','照片方块','背景+方块','我的照片']}).forEach(([l,[a,b,c,d]])=>{Object.assign(T[l],{sk_photo:a,sk_mosaic:b,sk_duo:c,myph:d})});
 const OWN=['photo','mosaic','duo'];
+/* Settings: light effects */
+Object.entries({en:'Light effects',vi:'Hiệu ứng nhẹ',es:'Efectos ligeros',pt:'Efeitos leves',fr:'Effets légers',de:'Leichte Effekte',id:'Efek ringan',ja:'軽いエフェクト',ko:'가벼운 효과',zh:'简化特效'}).forEach(([l,v])=>{T[l].lite=v});
 /* the first theme is now just called "Default" */
 Object.entries({en:'Default',vi:'Mặc định',es:'Predeterminado',pt:'Padrão',fr:'Par défaut',de:'Standard',id:'Bawaan',ja:'デフォルト',ko:'기본',zh:'默认'}).forEach(([l,v])=>{T[l].sk_candy=v});
 /* heading of the photo group in Settings (the video group below it uses sk_video) */
@@ -1211,6 +1228,12 @@ Object.entries({
 
 /* ---------- saved data ---------- */
 const SET=Object.assign({sfx:true,music:false,voice:true,vib:true,skin:'candy',lang:'en',track:'chill'},ld(KS,{}));
+/* light effects: SET.fx is 'lite' or 'full' once chosen in Settings; until then it is automatic: it turns on by itself
+   when the effects make frames slow (see tick) and stays on for later visits */
+const KL='puzzly-lite-v1';let LITE_AUTO=!!ld(KL,false);
+const liteOn=()=>SET.fx==='lite'||(SET.fx!=='full'&&LITE_AUTO);
+let LT=liteOn();document.body.classList.toggle('lite',LT);
+function liteSet(){const v=liteOn();if(v===LT)return;LT=v;document.body.classList.toggle('lite',v);cvFit()}
 /* background music tracks: label + names */
 Object.entries({
  en:['Track','Chill','Happy','Dreamy','Energetic','8-bit'],vi:['Bài nhạc','Êm dịu','Vui tươi','Mơ màng','Sôi động','8-bit'],
@@ -1510,8 +1533,9 @@ function fit(){
  const h=H-sat-sab,vm=vmode(),vh=vm?Math.round(Math.min(w*9/16,h*.42)):0;
  const dpr=devicePixelRatio||1;SC=Math.min(w/BW,(h-vh)/(vm?VBH:BH));SC=Math.max(1,Math.floor(48*SC*dpr))/(48*dpr);$('board').style.setProperty('--u',1/(SC*dpr)+'px');$('app').style.setProperty('--vh',vh+'px');$('app').style.setProperty('--sat',sat+'px');
  const st=$('stage');st.style.transform=`scale(${SC})`;st.style.left=(w-BW*SC)/2+'px';st.style.top=sat+vh+'px';st.style.height=(h-vh)/SC+'px';
- const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);wpApply();duoFit();if(VID.yt)vFb();
+ cvFit();wpApply();duoFit();if(VID.yt)vFb();
 }
+function cvFit(){const w=$('app').clientWidth||innerWidth,H=$('app').clientHeight||innerHeight,d=LT?1:Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 
 /* ---------- sound ---------- */
 let AC=null,OUT,MUS,NB,CMP;
@@ -1745,10 +1769,19 @@ function unlockVoice(){if(vUnlocked||!HASV)return;vUnlocked=true;try{const u=new
 const buzz=p=>{if(SET.vib&&navigator.userActivation?.hasBeenActive!==false)try{navigator.vibrate?.(p)}catch(e){}};
 
 /* ---------- particles ---------- */
-let parts=[],praf=0;
-function P(ty,x,y,o){if(calm()||parts.length>700)return;parts.push(Object.assign({t:ty,x,y,vx:0,vy:0,g:.22,dr:1,l:1,dc:.02,s:6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:'#fff'},o));if(!praf)praf=requestAnimationFrame(tick)}
+let parts=[],praf=0,pN=0;
+function P(ty,x,y,o){if(calm()||parts.length>(LT?180:700)||LT&&(++pN&1))return;parts.push(Object.assign({t:ty,x,y,vx:0,vy:0,g:.22,dr:1,l:1,dc:.02,s:6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:'#fff'},o));if(!praf)praf=requestAnimationFrame(tick)}
 function star5(r){cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;cx.lineTo(Math.cos(a)*q,Math.sin(a)*q)}cx.closePath();cx.fill()}
+/* light effects turn on by themselves when the effects run slowly: while many particles fly, frames are timed 40 at a time,
+   and when 3 of the last 6 stretches average under ~38 fps they switch on (and stay on for later visits) */
+const FPS={t:0,n:0,s:0,w:[]};
+function fpsWatch(){const now=performance.now(),dt=now-FPS.t;FPS.t=now;
+ if(LT||SET.fx==='full'||document.hidden||parts.length<24||dt<=0||dt>250)return;
+ FPS.n++;FPS.s+=dt;if(FPS.n<40)return;
+ FPS.w.push(FPS.s/FPS.n>26);if(FPS.w.length>6)FPS.w.shift();FPS.n=FPS.s=0;
+ if(FPS.w.filter(Boolean).length>=3){LITE_AUTO=true;sv(KL,true);liteSet()}}
 function tick(){
+ fpsWatch();
  cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0);
  for(const p of parts){
   p.vx*=p.dr;p.vy*=p.dr;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.dc;p.r+=p.vr;if(p.wb)p.x+=Math.sin(p.l*p.wf)*p.wb;
@@ -1919,7 +1952,7 @@ function breakD(el,X,Y,c,b,o){
 function pullBurst(x,y,c,b){dbRing(x,y,b,b.z*.9);dbRing(x,y,b,b.z*.5,'#fff6c8d0');dbCube(x,y,c,b,6);dbDust(x,y,c,b,10)}
 /* in the worlds, the little sparkles of a line clear stay inside the broken lines too (LNS: those lines on screen) */
 let LNS=null;
-function lineSpark(n){const L=LNS;if(DBK>=6&&!worldNow()&&SET.skin!=='duo'&&SET.skin!=='mosaic')return true;if(!L||!L.r.length||!(worldNow()||(DBK&&SET.skin!=='duo'&&SET.skin!=='mosaic')))return false;for(let i=0;i<n;i++){const r=L.r[i%L.r.length];P('st',r[0]+rnd(.08,.92)*r[2],r[1]+rnd(.15,.85)*r[3],{vx:0,vy:-rnd(.1,.3)*SC,g:0,s:rnd(.08,.13)*L.z,c:['#fff','#fff6a8','#aef'][i%3],vr:0,dc:rnd(.02,.03),cl:r})}return true}
+function lineSpark(n){const L=LNS;if(DBK>=6&&!LT&&!worldNow()&&SET.skin!=='duo'&&SET.skin!=='mosaic')return true;if(!L||!L.r.length||!(worldNow()||(DBK&&SET.skin!=='duo'&&SET.skin!=='mosaic')))return false;for(let i=0;i<n;i++){const r=L.r[i%L.r.length];P('st',r[0]+rnd(.08,.92)*r[2],r[1]+rnd(.15,.85)*r[3],{vx:0,vy:-rnd(.1,.3)*SC,g:0,s:rnd(.08,.13)*L.z,c:['#fff','#fff6a8','#aef'][i%3],vr:0,dc:rnd(.02,.03),cl:r})}return true}
 function sparkle(x,y,n,R){for(let i=0;i<n;i++){const a=rnd(0,6.28),d=rnd(.3,1)*R;P('st',x+Math.cos(a)*d,y+Math.sin(a)*d*.6,{vx:Math.cos(a)*.6,vy:-rnd(.3,1.2),g:0,s:rnd(5,10)*SC,c:['#fff','#fff6a8','#aef'][i%3],dc:rnd(.015,.025)})}}
 function confetti(x,y,n,pow){const pl=cpal();for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(2,pow)*SC;P('cf',x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s-4*SC,g:.18*SC,dr:.985,s:rnd(8,14)*SC,c:pl[i%7],vr:rnd(-.3,.3),dc:rnd(.008,.014)})}}
 function ring(x,y,R,c,w){P('rg',x,y,{g:0,R,s:w*SC,c,dc:.035,vr:0})}
@@ -1934,14 +1967,32 @@ const PSZ=[0,40,48,56,62,68,76],PDUR=[0,1000,1150,1300,1450,1650,2000];
 let lastW='';
 function pickWord(k){const ws=PRW[k].filter(w=>w!==lastW);return lastW=ws[Math.random()*ws.length|0]||PRW[k][0]}
 const tierOf=(n,c,pf)=>{if(pf)return 6;const p=n*1.2+(c-1)*.6;return p>=6?5:p>=4.5?4:p>=3?3:p>=1.8?2:1};
-function praise(w,k){
- const b=rel($('board')),txt=k===6&&w!=='CLEAR!'?'PERFECT!':w,z=Math.min(PSZ[k],390/(txt.length*.56));
+/* the praise word, with "All Clear +500" and "Combo xN" under it, is one block: where it will sit is known before it shows,
+   so the score that pops up can keep clear of it (pBox), and a newer praise replaces the last one instead of landing on it */
+const pTxt=(w,k)=>k===6&&w!=='CLEAR!'?'PERFECT!':w;
+function pBox(w,k,c){const b=rel($('board')),txt=pTxt(w,k),z=Math.min(PSZ[k],390/(txt.length*.56)),y=b.y+b.h*.4,pad=z*.12+10;
+ return{b,txt,z,y,top:y-z/2-pad,bot:y+z/2+(k===6?33:0)+(c>1?(c>=7?53:38):0)+pad}}
+let praiseUntil=0;
+function praise(w,k,c=0){
+ hush('.pr,.ban,.toast');
+ const{b,txt,z,y}=pBox(w,k,c);
  const L=[...txt].map((ch,i)=>`<i style="--i:${i};--h:${(i*42+200)%360}">${ch}</i>`).join('');
- const e=fxEl(`pr t${k}${k>=3?' let':''}${k>=4?' wob':''}`,`${k>=3?'<div class="rays"></div>':''}<div class="wd" style="--z:${z}px"><span class="o" aria-hidden="true">${L}</span><span class="f">${L}</span>${k===6?'<span class="s2">All Clear +500</span>':''}</div>`,b.x+b.w/2,b.y+b.h*.4,PDUR[k]+150);
- e.setAttribute('role','status');
+ const e=fxEl(`pr t${k}${k>=3?' let':''}${k>=4?' wob':''}`,`${k>=3?'<div class="rays"></div>':''}<div class="wd" style="--z:${z}px"><span class="o" aria-hidden="true">${L}</span><span class="f">${L}</span>${k===6?'<span class="s2">All Clear +500</span>':''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,y-z/2,PDUR[k]+150);
+ e.style.transform='translateX(-50%)';e.setAttribute('role','status');
+ praiseUntil=performance.now()+PDUR[k]*.8;
 }
-function scorePop(pts,x,y){
- const lv=pts<100?0:pts<300?1:pts<700?2:3;fxEl('sp l'+lv,'+'+fmt(pts),x,y,1600);
+/* messages a newer one replaces fade out quickly instead of staying underneath it */
+function hush(sel){document.querySelectorAll('#fxl :is('+sel+')').forEach(e=>{if(e.dataset.bye)return;e.dataset.bye=1;try{e.animate({opacity:0},{duration:160,fill:'forwards'})}catch(x){}setTimeout(()=>e.remove(),170)})}
+const SPZ=[28,34,42,54],SPR=[70,70,70,90];
+function scorePop(pts,x,y,box){
+ const lv=pts<100?0:pts<300?1:pts<700?2:3,txt='+'+fmt(pts),h=SPZ[lv]*1.25,gap=8;let rise=SPR[lv];
+ hush('.sp');
+ if(box){const b=box.b,w=txt.length*SPZ[lv]*.56;x=Math.min(b.x+b.w-w/2-4,Math.max(b.x+w/2+4,x));
+  if(y+h/2+gap<=box.top){}                                   /* above the praise: rising takes it further away */
+  else if(y-h/2-gap>=box.bot)rise=Math.min(rise,y-h/2-gap-box.bot); /* below: rise only up to the praise */
+  else if(box.bot+gap+h<=b.y+b.h){y=box.bot+gap+h/2;rise=0}    /* on it: just under it, where it stays */
+  else y=box.top-gap-h/2;}                                    /* no room under it: just above it */
+ const e=fxEl('sp l'+lv,txt,x,y,1600);e.style.setProperty('--rise',Math.max(0,rise)+'px');
  const s=$('stage').getBoundingClientRect(),X=s.left+x*SC,Y=s.top+y*SC;
  if(lv>=2&&!lineSpark(lv*4))sparkle(X,Y,lv*6,40*SC*lv);
  if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5);confetti(X,Y,24,7)}
@@ -1949,9 +2000,9 @@ function scorePop(pts,x,y){
  const sc=$('score');sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
 }
 const CBR=['#ff4a4a','#ff9a2e','#ffe14d','#5fe35a','#38d9ff','#4d8bff','#c56cff'];
-function comboTxt(c){const b=rel($('board')),big=c>=7,t=`Combo x${c}`;let j=0;
+function comboLine(c){const t=`Combo x${c}`;let j=0;
  const h=c>=27?[...t].map(ch=>ch===' '?ch:`<span style="color:${CBR[j++%7]}">${ch}</span>`).join(''):t;
- fxEl(c>=27?'cb cbx':c>=19?'cb cbx cbpur':c>=13?'cb cbx cbred':big?'cb cbx':'cb',h,b.x+b.w/2,b.y+b.h*.62,big?1500:1000)}
+ return`<span class="cbl${c>=27?' cbx':c>=19?' cbx cbpur':c>=13?' cbx cbred':c>=7?' cbx':''}">${h}</span>`}
 function flash(o){const e=fxEl('flash','',0,0,600);e.style.setProperty('--fo',o)}
 function shake(k){if(calm())return;const m=$('mid');m.classList.remove('shk1','shk2','shk3');void m.offsetWidth;m.classList.add('shk'+k)}
 function toast(a,b,c){const bd=rel($('board'));fxEl('toast',`<b>${a}</b><span>${b}</span>${c?`<small>${c}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,2500)}
@@ -1974,11 +2025,14 @@ function beams(rows,cols,c){
  rows.forEach(r=>{const b=document.createElement('div');b.className='beam';b.style.cssText=`left:4px;right:4px;top:${8+r*48}px;height:48px;--c:${cf()}`;fr.appendChild(b);setTimeout(()=>b.remove(),550)});
  cols.forEach(x=>{const b=document.createElement('div');b.className='beam v';b.style.cssText=`top:4px;bottom:4px;left:${8+x*48}px;width:48px;--c:${cf()}`;fr.appendChild(b);setTimeout(()=>b.remove(),550)});
 }
-/* bigger moments wait their turn so two banners never sit on top of each other */
-let fxQ=0;
-function later(fn,delay,dur){const now=performance.now(),at=Math.max(now+delay,fxQ);fxQ=at+dur;setTimeout(()=>{if(S&&S.phase==='play'&&SCR==='play')fn()},at-now)}
+/* bigger moments wait their turn: after the praise on screen and after each other, so two never sit on top of each other.
+   A praise that comes while a banner shows replaces it (see praise) */
+let fxQ=0,bigT=0;const bigQ=[];
+function later(fn,delay,dur){bigQ.push({fn,dur,g:S});if(!bigT)bigT=setTimeout(nextBig,delay)}
+function nextBig(){bigT=0;const wait=Math.max(praiseUntil,fxQ)-performance.now();if(wait>0){bigT=setTimeout(nextBig,wait);return}
+ const j=bigQ.shift();if(!j)return;if(j.g===S&&S.phase==='play'&&SCR==='play'){j.fn();fxQ=performance.now()+j.dur}if(bigQ.length)bigT=setTimeout(nextBig,j.g===S?j.dur:0)}
 function banner(cls,html,y,dur,rw,rc){
- const e=document.createElement('div');e.className='ban '+cls;e.setAttribute('role','status');
+ hush('.pr,.sp,.ban');const e=document.createElement('div');e.className='ban '+cls;e.setAttribute('role','status');
  e.style.cssText=`top:${y}px;transform:translateY(-50%);--dur:${dur}s;--rw:${rw}px;--rc:${rc}`;
  e.innerHTML=`<div class="rays"></div><div class="in">${html}</div>`;$('fxl').appendChild(e);setTimeout(()=>e.remove(),dur*1000+100);return e;
 }
@@ -1986,7 +2040,7 @@ function banner(cls,html,y,dur,rw,rc){
 function mileFx(v){
  if(!S||SCR!=='play')return;
  const sc=$('score');sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
- const r=rel(sc);fxEl('mtag',`${ic('star')}${fmt(v)}`,r.x+r.w/2,r.y+r.h+24,1800);
+ const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px'; /* clear of the score while it swells to 1.5x */
  const s=sc.getBoundingClientRect(),X=s.left+s.width/2,Y=s.top+s.height/2;
  ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);confetti(X,Y,24,6);
  [84,88,91,96].forEach((m,i)=>bell(m,i*.07,.1,.5));SND.coin();
@@ -2117,16 +2171,19 @@ function refill(){
 /* ---------- drawing ---------- */
 const blk=(ci,cls='',xs='')=>`<i class="b c${ci} ${cls}" style="--c:${pal()[ci]}${xs}"></i>`;
 function drawBoard(o={}){
- let h='';
+ const bd=$('board'),cl=[];
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
   const k=r*N+c,v=S.grid[r][c],g=o.ghost&&o.ghost.cells.has(k),hot=o.hot&&(o.hot.rows.includes(r)||o.hot.cols.includes(c)),ln=o.lines&&(o.lines.rows.includes(r)||o.lines.cols.includes(c));
   let inner='';const xs=`;--r:${r};--k:${c}`;
   if(v>=0)inner=blk(hot?o.ghost.c:ln?o.lines.c:v,o.drop&&o.drop.has(k)?'drop':'',xs);
   else if(g)inner=blk(o.ghost.c,'ghost'+(hot?' hot':''),xs);
-  h+=`<div class="cell${S.tut&&v<0&&!g&&r>2&&r<5&&c>2&&c<5?' tgap':''}">${inner}</div>`;
+  cl.push([`cell${S.tut&&v<0&&!g&&r>2&&r<5&&c>2&&c<5?' tgap':''}`,inner]);
  }
- if(o.hot&&o.ghost&&(o.hot.rows.length||o.hot.cols.length))h+=lineFx(o.hot,o.ghost.c);
- $('board').innerHTML=h;
+ const ex=o.hot&&o.ghost&&(o.hot.rows.length||o.hot.cols.length)?lineFx(o.hot,o.ghost.c):'';
+ if(bd.children.length<N*N){bd.innerHTML=cl.map(([k,h])=>`<div class="${k}">${h}</div>`).join('')+ex;return}
+ while(bd.children.length>N*N)bd.lastElementChild.remove();
+ for(let i=0;i<N*N;i++){const e=bd.children[i],[k,h]=cl[i];if(e.className!==k)e.className=k;if(e.innerHTML!==h)e.innerHTML=h}
+ if(ex)bd.insertAdjacentHTML('beforeend',ex);
 }
 /* the neon line's pale rainbow, as [where 0..1, r, g, b] */
 /* what the last preview of lines showed: how many lines, and whether in the rainbow */
@@ -2154,7 +2211,7 @@ function lineFx(hot,ci){
    return{x,y,a,c:row?(a===90?1:a===-90?0:t):(a===0?0:a===180?1:t)}};
   let h='';
   /* sparks just outside, drifting away from the frame */
-  for(let j=0;j<22;j++){const p=at(Math.random()*P),r=p.a*Math.PI/180,d=rnd(2,12),m=rnd(6,16),sx=Math.sin(r),sy=-Math.cos(r);
+  for(let j=0;j<(LT?0:22);j++){const p=at(Math.random()*P),r=p.a*Math.PI/180,d=rnd(2,12),m=rnd(6,16),sx=Math.sin(r),sy=-Math.cos(r);
    h+=`<s class="lfp" style="left:calc(${p.x} + ${f(sx*d)}px);top:calc(${p.y} + ${f(sy*d)}px);--c:${rb?lfxC(LFA,p.c,rnd(.3,.8)):`color-mix(in srgb,var(--k),#fff ${Math.round(rnd(30,80))}%)`};--s:${f(rnd(1.1,2.3))}px;--d:${f(rnd(1.6,2.8))}s;--dl:-${f(rnd(0,2.8))}s;--mx:${f(sx*m+rnd(-3,3))}px;--my:${f(sy*m+rnd(-3,3))}px"></s>`}
   return`<i class="lfx ${cls}${rb?'':' own'}" style="--i:${i};--n:${n};--sx:${(W+20)/W};--sy:${(H+20)/H}${k}"><s class="lfo"><s class="o1"></s><s class="o2"></s></s><s class="lfi"></s>${h}${fr?'<s class="lfe"></s>':''}<s class="lfh"></s><s class="lfl"></s></i>`};
  /* every line its own frame, so lines side by side show it between them too */
@@ -2222,7 +2279,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  if(!open)maybeSay(k===6?'Perfect! All clear!':w,k);
  const br=$('board').getBoundingClientRect(),cs=br.width/N,col=pal()[ci],cp=cpal(),multi=!mono(),bd=$('board').children;
  /* broken blocks burst in many colours (single-colour themes keep their one colour) */
- const dk=DBK&&!worldNow()&&!calm()&&SET.skin!=='duo'&&SET.skin!=='mosaic';
+ const dk=DBK&&!LT&&!worldNow()&&!calm()&&SET.skin!=='duo'&&SET.skin!=='mosaic';
  let ox=3.5,oy=3.5;if(LASTD&&LASTD.size){ox=oy=0;LASTD.forEach(k=>{ox+=k%N;oy+=k/N|0});ox/=LASTD.size;oy/=LASTD.size}
  /* the rainbow when the preview just showed it (or, with no preview to go by, for three lines or more) */
  const rbw=!!(FPV&&dk&&DBK===6&&(LFN===n?LFR:n>=3));LFN=null;
@@ -2245,11 +2302,10 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
   cols.forEach(x=>pullBurst(br.left+(x+.5)*cs,br.top+br.height/2,cf,{v:true,z:cs,r:[br.left+x*cs,br.top,cs,br.height]}))},380)}
  SND.clear(n,S.combo);if(S.combo>1)SND.combo(S.combo);
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
- setTimeout(()=>{praise(w,k);SND.praise(k);tierFx(k,{open})},140);
- if(S.combo>1){const c=S.combo;setTimeout(()=>comboTxt(c),330)}
- const b=rel($('board')),m=cells.size,py0=b.y+b.h*.4;
- let px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;if(Math.abs(py-py0)<55)py=py0+64;
- setTimeout(()=>scorePop(pts,px,py),60);
+ const cmb=S.combo,box=pBox(w,k,cmb);praiseUntil=performance.now()+140+PDUR[k]*.8;
+ setTimeout(()=>{praise(w,k,cmb);SND.praise(k);tierFx(k,{open})},140);
+ const b=box.b,m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;
+ setTimeout(()=>scorePop(pts,px,py,box),60);
  mood('joy');
  setTimeout(()=>{if(SCR==='play'&&S&&!D)drawBoard()},420);
 }
@@ -2651,6 +2707,7 @@ function openSettings(re){
  <div class="lrow"><h3>${t('lang')}</h3><div class="lwrap"><button class="chip lbtn" data-act="pop" data-k="lpop" aria-haspopup="true" aria-expanded="false"><span>${(LANGS.find(([k])=>k===SET.lang)||LANGS[0])[1]}</span>${ic('i-next')}</button>
  <div class="lpop" id="lpop" role="menu" aria-label="${t('lang')}" hidden>${LANGS.map(([k,n])=>`<button class="chip${SET.lang===k?' sel':''}" role="menuitemradio" aria-checked="${SET.lang===k}" data-act="lang" data-k="${k}" lang="${k}">${n}</button>`).join('')}</div></div></div>
  </div>
+ <div class="sg"><div class="vhd"><h3>${t('lite')}</h3><button class="vsw" role="switch" aria-checked="${LT}" aria-label="${t('lite')}" data-act="lite"><i class="sw"></i></button></div></div>
  <button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`,re);
  if(re){const s=$('modal').querySelector('.set');s.scrollTop=top}
 }
@@ -2704,6 +2761,7 @@ document.addEventListener('click',e=>{
  else if(a==='pkall'){pkAt=0;$('pkf').click()}
  else if(a==='pkone'){pkAt=+k;$('pkf').click()}
  else if(a==='pkdel'){PICS[+k]=null;PKC[+k]=null;pkErr=false;pkStore();applySkin();openSettings(true)}
+ else if(a==='lite'){SET.fx=LT?'full':'lite';sv(KS,SET);liteSet();if(LT)SND.on();else SND.off();openSettings(true)}
  else if(a==='pkon'){if(!PICS.some(Boolean)){pkAt=0;$('pkf').click()}else{SET.pk=!SET.pk;sv(KS,SET);applySkin();openSettings(true)}}
  else if(a==='pickv')vPick(0);
  else if(a==='vlplay')vLsPlay(b.dataset.t,b.dataset.k);
