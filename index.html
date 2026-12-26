@@ -217,6 +217,7 @@ body[data-skin=pastel] #dim,body[data-skin=pastel] #modal{background:#5b3a6370}
 #combo.pp{animation:bump .35s}
 .info{width:100%;height:38px;display:flex;align-items:center;gap:8px;flex:none;padding:0 4px}
 .prog{flex:1;height:28px;border-radius:99px;background:#00000038;position:relative;overflow:hidden;box-shadow:inset 0 2px 4px #0004}
+.prog{transition:opacity .5s}.prog.gone{opacity:0;pointer-events:none}
 .prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#6fdc2a,#ffd21f);box-shadow:inset 0 2px 0 #ffffff66;transition:width .5s cubic-bezier(.3,1.3,.5,1)}
 .prog span{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;height:100%;font:800 15px/1 var(--f);color:#fff;text-shadow:0 1px 2px #000a}
 .prog span svg{width:18px;height:18px}
@@ -338,6 +339,7 @@ body[data-skin=pastel] .lfx.own .lfl{filter:saturate(2.6)}
 #fxl{position:absolute;inset:0;pointer-events:none;z-index:30}
 /* DBK 6: a thin glowing outline round a broken line, in the colour of the piece that broke it */
 .lgl{position:absolute;pointer-events:none;z-index:2;overflow:hidden;border-radius:7px;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:0 0 9px var(--c),0 0 20px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--c) 45%,transparent);animation:lgl .75s ease-out forwards}
+.pfl{position:absolute;pointer-events:none;z-index:2;border-radius:5px;background:#fff;box-shadow:0 0 16px #fff,0 0 34px #ffffffb0}
 .lsh{position:absolute;pointer-events:none;top:0;bottom:0;left:-26px;width:52px;background:linear-gradient(90deg,transparent,#ffffff8c,transparent)}
 .lsh.v{top:-26px;bottom:auto;left:0;right:0;width:auto;height:52px;background:linear-gradient(180deg,transparent,#ffffff8c,transparent)}
 .lgl.rb{border-color:transparent;box-shadow:none;background:var(--rt)}
@@ -960,6 +962,13 @@ body[data-pk="1"][data-pics~=p0] .b.c0::after,body[data-pk="1"][data-pics~=p0] #
 body[data-pk="1"][data-pics~=p0] #play .b.c0:not(.wb),body[data-pk="1"][data-pics~=p0] #float .b.c0,body[data-pk="1"][data-pics~=p0] #thint .b.c0,body[data-pk="1"][data-pics~=p1] #play .b.c1:not(.wb),body[data-pk="1"][data-pics~=p1] #float .b.c1,body[data-pk="1"][data-pics~=p1] #thint .b.c1,body[data-pk="1"][data-pics~=p2] #play .b.c2:not(.wb),body[data-pk="1"][data-pics~=p2] #float .b.c2,body[data-pk="1"][data-pics~=p2] #thint .b.c2,body[data-pk="1"][data-pics~=p3] #play .b.c3:not(.wb),body[data-pk="1"][data-pics~=p3] #float .b.c3,body[data-pk="1"][data-pics~=p3] #thint .b.c3,body[data-pk="1"][data-pics~=p4] #play .b.c4:not(.wb),body[data-pk="1"][data-pics~=p4] #float .b.c4,body[data-pk="1"][data-pics~=p4] #thint .b.c4,body[data-pk="1"][data-pics~=p5] #play .b.c5:not(.wb),body[data-pk="1"][data-pics~=p5] #float .b.c5,body[data-pk="1"][data-pics~=p5] #thint .b.c5,body[data-pk="1"][data-pics~=p6] #play .b.c6:not(.wb),body[data-pk="1"][data-pics~=p6] #float .b.c6,body[data-pk="1"][data-pics~=p6] #thint .b.c6{border:0;border-radius:9%;background:var(--pq) center/cover no-repeat;box-shadow:inset 0 0 0 1.5px #ffffff4d,inset 0 3px 1px #ffffff5c,inset 0 -3px 2px #0000007a,0 0 2px #0009;-webkit-backdrop-filter:none;backdrop-filter:none}
 body[data-pk="1"][data-pics~=p0] #play .b.c0:not(.wb)::before,body[data-pk="1"][data-pics~=p0] #float .b.c0::before,body[data-pk="1"][data-pics~=p0] #thint .b.c0::before,body[data-pk="1"][data-pics~=p1] #play .b.c1:not(.wb)::before,body[data-pk="1"][data-pics~=p1] #float .b.c1::before,body[data-pk="1"][data-pics~=p1] #thint .b.c1::before,body[data-pk="1"][data-pics~=p2] #play .b.c2:not(.wb)::before,body[data-pk="1"][data-pics~=p2] #float .b.c2::before,body[data-pk="1"][data-pics~=p2] #thint .b.c2::before,body[data-pk="1"][data-pics~=p3] #play .b.c3:not(.wb)::before,body[data-pk="1"][data-pics~=p3] #float .b.c3::before,body[data-pk="1"][data-pics~=p3] #thint .b.c3::before,body[data-pk="1"][data-pics~=p4] #play .b.c4:not(.wb)::before,body[data-pk="1"][data-pics~=p4] #float .b.c4::before,body[data-pk="1"][data-pics~=p4] #thint .b.c4::before,body[data-pk="1"][data-pics~=p5] #play .b.c5:not(.wb)::before,body[data-pk="1"][data-pics~=p5] #float .b.c5::before,body[data-pk="1"][data-pics~=p5] #thint .b.c5::before,body[data-pk="1"][data-pics~=p6] #play .b.c6:not(.wb)::before,body[data-pk="1"][data-pics~=p6] #float .b.c6::before,body[data-pk="1"][data-pics~=p6] #thint .b.c6::before{content:none}
 body[data-pk="1"][data-pics~=p0] #play .b.c0:not(.wb)::after,body[data-pk="1"][data-pics~=p0] #float .b.c0::after,body[data-pk="1"][data-pics~=p0] #thint .b.c0::after,body[data-pk="1"][data-pics~=p1] #play .b.c1:not(.wb)::after,body[data-pk="1"][data-pics~=p1] #float .b.c1::after,body[data-pk="1"][data-pics~=p1] #thint .b.c1::after,body[data-pk="1"][data-pics~=p2] #play .b.c2:not(.wb)::after,body[data-pk="1"][data-pics~=p2] #float .b.c2::after,body[data-pk="1"][data-pics~=p2] #thint .b.c2::after,body[data-pk="1"][data-pics~=p3] #play .b.c3:not(.wb)::after,body[data-pk="1"][data-pics~=p3] #float .b.c3::after,body[data-pk="1"][data-pics~=p3] #thint .b.c3::after,body[data-pk="1"][data-pics~=p4] #play .b.c4:not(.wb)::after,body[data-pk="1"][data-pics~=p4] #float .b.c4::after,body[data-pk="1"][data-pics~=p4] #thint .b.c4::after,body[data-pk="1"][data-pics~=p5] #play .b.c5:not(.wb)::after,body[data-pk="1"][data-pics~=p5] #float .b.c5::after,body[data-pk="1"][data-pics~=p5] #thint .b.c5::after,body[data-pk="1"][data-pics~=p6] #play .b.c6:not(.wb)::after,body[data-pk="1"][data-pics~=p6] #float .b.c6::after,body[data-pk="1"][data-pics~=p6] #thint .b.c6::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(140deg,#ffffff4d,#ffffff00 42%);border:0;box-shadow:none;opacity:1;transform:none}
+/* ---------- the play blocks are square-cornered in every theme and world: the block itself and its inner frame (round spots and highlights stay round;
+   the flowers of Sakura keep their shape) ---------- */
+.b{border-radius:0!important}
+body[data-skin=color] .b::before,body[data-skin=mosaic] .b::before,body[data-skin=duo] .b::before,body[data-skin=neon] .b::after,.pv .b.k-neon::after,
+body[data-skin=pastel] .b::after,.pv .b.k-pastel::after,body[data-skin=snow] .b::before,body[data-skin=snow] .b::after,.pv .b.k-snow::before,.pv .b.k-snow::after,
+body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::before,body[data-world=gem] .b:not(.wb)::before,
+#wpick .wo[data-w=wood] .b.wb::before,#wpick .wo[data-w=sand] .b.wb::before,#wpick .wo[data-w=gem] .b.wb::before{border-radius:0!important}
 </style>
 <style id="phcss"></style>
 </head>
@@ -1302,6 +1311,12 @@ const KPK='puzzly-pics-v1';
 let PICS=Array(7).fill(null),PKC=Array(7).fill(null),pkAt=0,pkErr=false;
 try{const o=JSON.parse(localStorage.getItem(KPK)||'null');if(o&&Array.isArray(o.p))for(let i=0;i<7;i++)if(typeof o.p[i]==='string'){PICS[i]=o.p[i];PKC[i]=Array.isArray(o.c)&&typeof o.c[i]==='string'?o.c[i]:null}}catch(e){}
 const pkOn=()=>!!SET.pk&&PICS.some(Boolean);
+/* the photo on the blocks (themes Photo blocks and Both) and the photos for the 7 blocks never run together: turning one on turns the other off.
+   Both gives way to Background (its photo stays behind the board), Photo blocks to Default */
+const pbk=k=>k==='mosaic'||k==='duo';
+function pkTake(){if(pbk(SET.skin))SET.skin=SET.skin==='duo'?'photo':'candy'}
+function pkGive(){if(pbk(SET.skin))SET.pk=0}
+pkGive();
 function pkStore(){try{localStorage.setItem(KPK,JSON.stringify({p:PICS,c:PKC}));return true}catch(e){return false}}
 function pkVivid(r,g,b){
  r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(d<.06)return null;
@@ -1320,7 +1335,7 @@ async function pkRead(f){
 async function pkFiles(fs){
  pkErr=false;let i=pkAt,ok=0;
  for(const f of fs){if(i>6)break;try{const r=await pkRead(f);PICS[i]=r.p;PKC[i]=r.c;i++;ok++}catch(e){pkErr=true}}
- if(ok){if(!pkStore())pkErr=true;SET.pk=1;sv(KS,SET);applySkin();SND.on()}
+ if(ok){if(!pkStore())pkErr=true;SET.pk=1;pkTake();sv(KS,SET);applySkin();SND.on()}
  if($('modal').querySelector('.set'))openSettings(true);
 }
 /* where the photo sits in a W x H frame: the player's crop (SET.crop) is the point of the photo at the frame's centre (x, y from 0 to 1) and a zoom (1 = just covers the frame) */
@@ -1391,7 +1406,7 @@ function photoHues(src){
 }
 function setPhotoCss(){
  let v='';
- if(PSQ){v=`--psq:url("${PSQ}");--pfull:url("${PHOTO}");`;
+ if(PSQ){v=`--psq:url("${PSQ}");--pfull:url("${PHOTO}");`;picImg(PSQ);if(PHOTO)picImg(PHOTO);
   if(LH)LH.forEach((h,i)=>{h=Math.round(h);v+=`--lc${i+1}:hsl(${h}, 100%, 77%);--lg${i+1}:hsl(${h}, 100%, 55%);`});
   else v+='--lc1:#fff6d8;--lg1:#ffcf5a;--lc2:#ffffff;--lg2:#fff0c0;';}
  $('phcss').textContent=v?`:root{${v}}`:'';
@@ -1751,7 +1766,7 @@ function star5(r){cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.
 function tick(){
  cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0);
  for(const p of parts){
-  p.vx*=p.dr;p.vy*=p.dr;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.dc;p.r+=p.vr;if(p.wb)p.x+=Math.sin(p.l*p.wf)*p.wb;
+  if(p.hold>0)p.hold--;else{p.vx*=p.dr;p.vy*=p.dr;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.dc;p.r+=p.vr;if(p.wb)p.x+=Math.sin(p.l*p.wf)*p.wb}
   const a=Math.min(1,p.l*2);if(a<=0)continue;
   cx.save();cx.globalAlpha=a;if(p.cl){cx.beginPath();cx.rect(p.cl[0],p.cl[1],p.cl[2],p.cl[3]);cx.clip()}cx.translate(p.x,p.y);
   if(p.t==='sq'){cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s);cx.fillStyle='#ffffff88';cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.35)}
@@ -1774,6 +1789,16 @@ function tick(){
   else if(p.t==='dm'){cx.rotate(p.r);const q=p.s*(.55+.45*p.l);cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-q/2);cx.lineTo(q/2,0);cx.lineTo(0,q/2);cx.lineTo(-q/2,0);cx.closePath();cx.fill();cx.fillStyle='#ffffffb0';cx.beginPath();cx.moveTo(0,-q/2);cx.lineTo(q/4,-q/4);cx.lineTo(0,0);cx.lineTo(-q/4,-q/4);cx.closePath();cx.fill()}
   else if(p.t==='pd'){if(p.w>0){p.w--;cx.restore();continue}const t=1-p.l,q=p.s*Math.sin(Math.min(1,t*1.6)*Math.PI*.5)*(.4+.6*p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(0,0,q/2,0,7);cx.fill();if(p.h){cx.strokeStyle=p.c;cx.lineWidth=1.5;cx.beginPath();cx.arc(0,0,q/2+3*t*p.s*.25,0,7);cx.globalAlpha=a*.5;cx.stroke()}}
   else if(p.t==='sk'){const L=Math.hypot(p.vx,p.vy)*5+p.s,ux=p.vx/(Math.hypot(p.vx,p.vy)||1),uy=p.vy/(Math.hypot(p.vx,p.vy)||1);cx.lineCap='round';cx.strokeStyle=p.c;cx.lineWidth=p.s*.5;cx.beginPath();cx.moveTo(0,0);cx.lineTo(-ux*L,-uy*L);cx.stroke();cx.strokeStyle='#ffffffd0';cx.lineWidth=p.s*.2;cx.beginPath();cx.moveTo(0,0);cx.lineTo(-ux*L*.6,-uy*L*.6);cx.stroke()}
+  /* pieces of your photo (themes Photo blocks and Both). im: [image, x, y, width, height], the part of the photo they carry */
+  else if(p.t==='pg'){const q=.55+.45*Math.min(1,p.l*1.4),k=p.k;cx.rotate(p.r);cx.scale(q,q);cx.beginPath();cx.moveTo(k[0],k[1]);for(let i=2;i<k.length;i+=2)cx.lineTo(k[i],k[i+1]);cx.closePath();
+   cx.save();cx.clip();if(p.im)cx.drawImage(p.im[0],p.im[1],p.im[2],p.im[3],p.im[4],-p.ox,-p.oy,p.w,p.h);else{cx.fillStyle=p.c;cx.fill()}
+   const fl=Math.max(0,(p.l-.8)*4);if(fl){cx.fillStyle=`rgba(255,255,255,${fl})`;cx.fill()}cx.restore();cx.strokeStyle=`rgba(255,255,255,${.75*Math.min(1,p.l*1.6)})`;cx.lineWidth=1/q;cx.stroke()}
+  else if(p.t==='pp'){const q=p.s*(.5+.5*Math.min(1,p.l*1.3)),h=q/2;if(p.r)cx.rotate(p.r);if(p.im)cx.drawImage(p.im[0],p.im[1],p.im[2],p.im[3],p.im[4],-h,-h,q,q);else{cx.fillStyle=p.c;cx.fillRect(-h,-h,q,q)}
+   if(q>5){cx.strokeStyle='#ffffff70';cx.lineWidth=1;cx.strokeRect(-h+.5,-h+.5,q-1,q-1)}}
+  else if(p.t==='pl'){const t=Math.min(1,(1-p.l)*4),q=p.s*(1-.32*t),h=q/2,rr=()=>{cx.beginPath();cx.rect(-h,-h,q,q)};cx.rotate(p.r*t);
+   cx.save();cx.translate(2*t,3*t);rr();cx.fillStyle=`rgba(0,0,0,${.28*t})`;cx.fill();cx.restore();rr();cx.save();cx.clip();
+   if(p.im)cx.drawImage(p.im[0],p.im[1],p.im[2],p.im[3],p.im[4],-h,-h,q,q);else{cx.fillStyle=p.c;cx.fill()}
+   const fl=Math.max(0,(p.l-.82)*5);if(fl){cx.fillStyle=`rgba(255,255,255,${fl})`;cx.fillRect(-h,-h,q,q)}cx.restore()}
   else if(p.t==='sp'){cx.globalCompositeOperation='lighter';cx.strokeStyle=p.c;cx.lineWidth=p.s;cx.lineCap='round';cx.beginPath();cx.moveTo(0,0);cx.lineTo(-p.vx*3,-p.vy*3);cx.stroke()}
   cx.restore();
  }
@@ -1885,6 +1910,40 @@ function lineOut(rows,cols,c,ox,oy){const fr=$('frame'),L=[...rows.map(r=>[8,8+r
    fr.appendChild(e);e.lastChild.animate([{strokeDashoffset:sh,opacity:1},{strokeDashoffset:sh-P2*.8,opacity:1,offset:.8},{strokeDashoffset:sh-P2,opacity:0}],{duration:600,easing:"linear",fill:"forwards"});setTimeout(()=>e.remove(),900);return}
   e=document.createElement('div');e.className=`lcn${v?' v':''}`;e.style.cssText=pos;e.innerHTML='<i></i><i></i><i></i><i></i>';fr.appendChild(e);setTimeout(()=>e.remove(),700)})}
 function dbRing(x,y,b,R,c='#ffffffd0'){P('rg',x,y,{g:0,R,s:2.6*SC,c,dc:.055,vr:0,cl:b.r})}
+/* ---------- how blocks with your photo on them break (themes Photo blocks and Both). 0: as before (each block pops, coloured squares fly out);
+   1: the photo cracks like glass into shards that fly out along the line; 2: the photo crumbles into small squares of itself drifting out along the line;
+   3: a flash, then each block's bit of the photo lifts off, tilts and floats out along the line. Everything keeps inside the broken line ---------- */
+const PBK=3;
+function picImg(u){const C=picImg.c||(picImg.c={});let i=C[u];if(!i){if(Object.keys(C).length>3)picImg.c={};i=picImg.c[u]=new Image();i.src=u}return i}
+const pxv=v=>{if(!/calc/.test(v))return parseFloat(v);let t=0,sg=1;v.replace(/calc\(|\)|px/g,' ').trim().split(/\s+/).forEach(w=>{if(w==='-')sg=-1;else if(w==='+')sg=1;else{t+=sg*parseFloat(w);sg=1}});return t};
+/* the part of the photo block el shows, in the image's own pixels: [image, x, y, width, height], or null */
+function picCut(el){const cs=getComputedStyle(el),m=/url\(["']?(.*?)["']?\)/.exec(cs.backgroundImage||'');if(!m)return null;const im=picImg(m[1]);if(!im.complete||!im.naturalWidth)return null;
+ const [bw,bh]=cs.backgroundSize.split(' ').map(parseFloat),bx=pxv(cs.backgroundPositionX),by=pxv(cs.backgroundPositionY);if(!(bw>0&&bh>0)||isNaN(bx)||isNaN(by))return null;
+ const kx=im.naturalWidth/bw,ky=im.naturalHeight/bh;return[im,-bx*kx,-by*ky,el.offsetWidth*kx,el.offsetHeight*ky]}
+const picC=el=>getComputedStyle(el).getPropertyValue('--c').trim()||'#ffffff';
+/* the outline's colour: a light tint of your photo */
+const picGlow=()=>LH&&LH.length?`hsl(${Math.round(LH[0])} 90% 84%)`:'#fff3d6';
+/* PBK 1: eight glass shards, each keeping its bit of the photo */
+function picGlass(el,b,o){const r=el.getBoundingClientRect(),w=r.width,h=r.height,im=picCut(el),c=picC(el),f=lnF(r.left+w/2,r.top+h/2,b,o),cl=lnX(b,b.z*.7),
+  c0=w*rnd(.38,.62),c1=h*rnd(.38,.62),pt=[[0,0],[w*rnd(.3,.7),0],[w,0],[w,h*rnd(.3,.7)],[w,h],[w*rnd(.3,.7),h],[0,h],[0,h*rnd(.3,.7)]];
+ el.style.opacity=0;
+ pt.forEach((a,i)=>{const z=pt[(i+1)%8],gx=(c0+a[0]+z[0])/3,gy=(c1+a[1]+z[1])/3,dx=gx-w/2,dy=gy-h/2,dl=Math.hypot(dx,dy)||1,al=(f*rnd(1.2,2.4)+rnd(-.3,.3))*SC*1.3,sp=rnd(.5,1.2)*SC;
+  P('pg',r.left+gx,r.top+gy,{vx:b.v?dx/dl*sp*.35:al+dx/dl*sp,vy:b.v?al+dy/dl*sp:dy/dl*sp*.35,g:0,dr:.95,r:0,vr:rnd(-.08,.08),hold:2+(Math.random()*3|0),im,ox:gx,oy:gy,w,h,k:[c0-gx,c1-gy,a[0]-gx,a[1]-gy,z[0]-gx,z[1]-gy],c,dc:rnd(.03,.038),cl})})}
+/* PBK 2: a quick bump, then the block falls apart into 4x4 small squares of its photo that drift out along the line */
+function picPix(el,b,o){const r=el.getBoundingClientRect(),w=r.width,h=r.height,f=lnF(r.left+w/2,r.top+h/2,b,o),cl=lnX(b,b.z*.75),n=4;
+ el.animate([{transform:'scale(1)',filter:'brightness(1)'},{transform:'scale(1.07)',filter:'brightness(1.35)'}],{duration:90,fill:'forwards'});
+ setTimeout(()=>{const im=picCut(el),c=picC(el);el.style.opacity=0;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const s=w/n,u=((b.v?j:i)-(n-1)/2)/n,al=((f+u*.25)*rnd(1.1,2.2)+rnd(-.2,.2))*SC*1.2,cr=rnd(-.12,.12)*SC;
+   P('pp',r.left+(i+.5)*s,r.top+(j+.5)*(h/n),{vx:b.v?cr:al,vy:b.v?al:cr,g:0,dr:.968,r:0,vr:rnd(-.04,.04),hold:Math.random()*8|0,s,c,dc:rnd(.026,.034),cl,
+    im:im?[im[0],im[1]+i*im[3]/n,im[2]+j*im[4]/n,im[3]/n,im[4]/n]:null})}},90)}
+/* PBK 3: the block's bit of the photo lifts off (a soft shadow under it, no border), shrinks a little, tilts and floats out along the line */
+function picSnap(el,b,o){const r=el.getBoundingClientRect(),im=picCut(el),c=picC(el),f=lnF(r.left+r.width/2,r.top+r.height/2,b,o),e=b.z*.6,k=b.z*.22,
+  cl=b.v?[b.r[0]-k,b.r[1]-e,b.r[2]+2*k,b.r[3]+2*e]:[b.r[0]-e,b.r[1]-k,b.r[2]+2*e,b.r[3]+2*k],al=(f*rnd(.7,1.4)+rnd(-.15,.15))*SC;
+ el.style.opacity=0;
+ P('pl',r.left+r.width/2,r.top+r.height/2,{vx:b.v?rnd(-.08,.08)*SC:al,vy:b.v?al:-rnd(.05,.2)*SC,g:0,dr:.96,r:rnd(-.32,.32),vr:0,im,s:r.width,c,dc:rnd(.024,.03),cl})}
+/* PBK 3's flash over each broken line (stage px; a cell is 48) */
+function lineFlash(rows,cols){const fr=$('frame');[...rows.map(r=>`left:8px;width:384px;top:${8+r*48}px;height:48px`),...cols.map(x=>`top:8px;height:384px;left:${8+x*48}px;width:48px`)].forEach(css=>{
+ const e=document.createElement('div');e.className='pfl';e.style.cssText=css;fr.appendChild(e);e.animate([{opacity:0},{opacity:.9,offset:.25},{opacity:0}],{duration:320,easing:'ease-out',fill:'forwards'});setTimeout(()=>e.remove(),420)})}
 /* one block going, the DBK way. X,Y: its centre on screen, c(i): its colours, b: its broken line, o: {s: which way it flips, cx,cy: the middle of its line} */
 function breakD(el,X,Y,c,b,o){
  if(DBK===3){splitB(el,true);dbGlass(X,Y,c,b,3);return}
@@ -1919,7 +1978,7 @@ function breakD(el,X,Y,c,b,o){
 function pullBurst(x,y,c,b){dbRing(x,y,b,b.z*.9);dbRing(x,y,b,b.z*.5,'#fff6c8d0');dbCube(x,y,c,b,6);dbDust(x,y,c,b,10)}
 /* in the worlds, the little sparkles of a line clear stay inside the broken lines too (LNS: those lines on screen) */
 let LNS=null;
-function lineSpark(n){const L=LNS;if(DBK>=6&&!worldNow()&&SET.skin!=='duo'&&SET.skin!=='mosaic')return true;if(!L||!L.r.length||!(worldNow()||(DBK&&SET.skin!=='duo'&&SET.skin!=='mosaic')))return false;for(let i=0;i<n;i++){const r=L.r[i%L.r.length];P('st',r[0]+rnd(.08,.92)*r[2],r[1]+rnd(.15,.85)*r[3],{vx:0,vy:-rnd(.1,.3)*SC,g:0,s:rnd(.08,.13)*L.z,c:['#fff','#fff6a8','#aef'][i%3],vr:0,dc:rnd(.02,.03),cl:r})}return true}
+function lineSpark(n){const L=LNS;if(DBK>=6&&!worldNow()&&SET.skin!=='duo'&&SET.skin!=='mosaic')return true;if(PBK&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ)return true;if(!L||!L.r.length||!(worldNow()||(DBK&&SET.skin!=='duo'&&SET.skin!=='mosaic')))return false;for(let i=0;i<n;i++){const r=L.r[i%L.r.length];P('st',r[0]+rnd(.08,.92)*r[2],r[1]+rnd(.15,.85)*r[3],{vx:0,vy:-rnd(.1,.3)*SC,g:0,s:rnd(.08,.13)*L.z,c:['#fff','#fff6a8','#aef'][i%3],vr:0,dc:rnd(.02,.03),cl:r})}return true}
 function sparkle(x,y,n,R){for(let i=0;i<n;i++){const a=rnd(0,6.28),d=rnd(.3,1)*R;P('st',x+Math.cos(a)*d,y+Math.sin(a)*d*.6,{vx:Math.cos(a)*.6,vy:-rnd(.3,1.2),g:0,s:rnd(5,10)*SC,c:['#fff','#fff6a8','#aef'][i%3],dc:rnd(.015,.025)})}}
 function confetti(x,y,n,pow){const pl=cpal();for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(2,pow)*SC;P('cf',x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s-4*SC,g:.18*SC,dr:.985,s:rnd(8,14)*SC,c:pl[i%7],vr:rnd(-.3,.3),dc:rnd(.008,.014)})}}
 function ring(x,y,R,c,w){P('rg',x,y,{g:0,R,s:w*SC,c,dc:.035,vr:0})}
@@ -2172,6 +2231,8 @@ function hud(){
  hp.classList.toggle('rec',!!S.rb&&(m==='classic'||m==='rush'));
  const easy=m==='classic'&&S.score<CG,goal=m==='classic'?(easy?CG:PRG.best.classic):goalOf();
  $('bar').style.width=(goal?Math.min(100,S.score/goal*100):100)+'%';
+ /* Classic: once the bar is heading for the record and the score gets there, the bar fades away (its room stays, so nothing moves) */
+ $('bar').parentNode.classList.toggle('gone',m==='classic'&&!easy&&S.score>=PRG.best.classic);
  $('ptxt').innerHTML=`${ic(m==='classic'&&!easy?'crown':'target')}${fmt(S.score)} / ${fmt(Math.max(goal,S.score))}`;
  if(m==='level'||m==='daily'){const st=starsFor(S.placed,{par:parOf()});$('sub').innerHTML=`${t('moves',{n:S.placed})}<span class="ms">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span>`}
  else $('sub').textContent='';
@@ -2226,7 +2287,9 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  let ox=3.5,oy=3.5;if(LASTD&&LASTD.size){ox=oy=0;LASTD.forEach(k=>{ox+=k%N;oy+=k/N|0});ox/=LASTD.size;oy/=LASTD.size}
  /* the rainbow when the preview just showed it (or, with no preview to go by, for three lines or more) */
  const rbw=!!(FPV&&dk&&DBK===6&&(LFN===n?LFR:n>=3));LFN=null;
- if(dk&&DBK===6)lineGlow(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy,rbw);else if(dk&&DBK>=7)lineOut(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy);else beams(rows,cols,multi?()=>pal()[Math.random()*7|0]:()=>col);
+ /* your photo on the blocks breaks its own way (PBK) */
+ const pk=!!(PBK&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ);
+ if(dk&&DBK===6)lineGlow(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy,rbw);else if(dk&&DBK>=7)lineOut(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy);else if(pk){if(PBK===3)lineFlash(rows,cols);else lineGlow(rows,cols,picGlow(),ox,oy)}else beams(rows,cols,multi?()=>pal()[Math.random()*7|0]:()=>col);
  /* any board wiped clean brings another world (the opening puzzle of a Classic game too), but not the first-time lesson,
     and not when a world was chosen in the row above the board */
  if(perfect&&!tutMove&&SET.skin==='candy'&&tourAuto())setTimeout(tourNext,1000);
@@ -2238,6 +2301,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
   const sp=BRK===2&&!calm()&&SET.skin!=='duo'&&SET.skin!=='mosaic';
   const inR=rows.includes(y),v=!inR||(cols.includes(x)&&j%2),ln={v,z:cs,r:v?[br.left+x*cs,br.top,cs,br.height]:[br.left,br.top+y*cs,br.width,cs]};
   const X=br.left+(x+.5)*cs,Y=br.top+(y+.5)*cs;
+  if(pk){const d=v?Math.abs(y-oy):Math.abs(x-ox),o2={cx:br.left+br.width/2,cy:br.top+br.height/2};setTimeout(()=>{if(el)(PBK===1?picGlass:PBK===2?picPix:picSnap)(el,ln,o2)},Math.round(d*(PBK===3?28:18)));return}
   if(dk){const d=v?Math.abs(y-oy):Math.abs(x-ox),cf=i=>Array.isArray(sc)?sc[i%sc.length]:sc;
    setTimeout(()=>{if(el)breakD(el,X,Y,cf,ln,{s:(v?y-oy:x-ox)>=0?1:-1,cx:br.left+br.width/2,cy:br.top+br.height/2,pc:cp[ci],rb:rbw})},DBK===2?Math.round(d*45):DBK===6||DBK===7?Math.round(d*18):DBK===8?Math.round(d*40):DBK===9?Math.round(d*14):DBK===4?0:Math.min(j,24)*11);return}
   setTimeout(()=>{if(el){if(sp)splitB(el);else el.classList.add('pop')}shards(X,Y,sc,sp?(k>=3?3:2):k>=3?6:4,ln)},Math.min(j,24)*11)});
@@ -2541,7 +2605,7 @@ async function usePhoto(f){
    try{localStorage.setItem(KPH,last);out=last;break}catch(e){}
   }
  }catch(e){}
- if(out||last){PHOTO=out||last;SET.crop={x:.5,y:.5,z:1};makeSquare(()=>{if($('modal').querySelector('.set'))openCrop()});SET.skin=pickFor||(OWN.includes(SET.skin)?SET.skin:'photo');sv(KS,SET);applySkin();SND.on()}else phErr=true;
+ if(out||last){PHOTO=out||last;SET.crop={x:.5,y:.5,z:1};makeSquare(()=>{if($('modal').querySelector('.set'))openCrop()});SET.skin=pickFor||(OWN.includes(SET.skin)?SET.skin:'photo');pkGive();sv(KS,SET);applySkin();SND.on()}else phErr=true;
  pickFor=null;
  if($('modal').querySelector('.set'))openSettings(true);
 }
@@ -2698,13 +2762,13 @@ document.addEventListener('click',e=>{
  else if(a==='rsok')doRestart();
  else if(a==='close')closeModal();
  else if(a==='tog')toggle(k);
- else if(a==='skin'){SET.skin=k;sv(KS,SET);applySkin();openSettings(true)}
+ else if(a==='skin'){SET.skin=k;pkGive();sv(KS,SET);applySkin();openSettings(true)}
  else if(a==='pick'){pickFor=OWN.includes(k)?k:null;$('phf').click()}
  else if(a==='crop')openCrop();
  else if(a==='pkall'){pkAt=0;$('pkf').click()}
  else if(a==='pkone'){pkAt=+k;$('pkf').click()}
  else if(a==='pkdel'){PICS[+k]=null;PKC[+k]=null;pkErr=false;pkStore();applySkin();openSettings(true)}
- else if(a==='pkon'){if(!PICS.some(Boolean)){pkAt=0;$('pkf').click()}else{SET.pk=!SET.pk;sv(KS,SET);applySkin();openSettings(true)}}
+ else if(a==='pkon'){if(!PICS.some(Boolean)){pkAt=0;$('pkf').click()}else{SET.pk=!SET.pk;if(SET.pk)pkTake();sv(KS,SET);applySkin();openSettings(true)}}
  else if(a==='pickv')vPick(0);
  else if(a==='vlplay')vLsPlay(b.dataset.t,b.dataset.k);
  else if(a==='vldel')vLsDel(b.dataset.t,b.dataset.k);
