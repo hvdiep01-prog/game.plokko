@@ -173,23 +173,24 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .lvs .big small{font-size:13px}
 .big.v{--b1:#ffb36a;--b2:#f4702a;--b3:#9a3a0c;--bt:#fff}
 .bdg{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#e5233d;color:#fff;font:800 18px/1 var(--f);box-shadow:0 0 0 3px #fff}
-/* the list scrolls inside the screen; the side and top padding leaves room for the glow of the current level */
-#lvgrid{position:relative;width:calc(100% + 20px);flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:8px;align-content:start;padding:10px 14px 14px}
-#lvgrid::-webkit-scrollbar{display:none}
-.lvc{position:relative;height:136px;display:grid;grid-template-rows:26px minmax(0,1fr) 20px;justify-items:center;gap:6px;padding:8px 8px 9px;border-radius:20px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;color:var(--ink);transition:transform .12s;content-visibility:auto;contain-intrinsic-size:auto 136px}
-.lvh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;font:800 20px/1 var(--f)}
-.lvh svg{width:24px;height:24px}
-.lps{display:flex}
-.lps svg+svg{margin-left:-7px}
-.lvh .no{opacity:.28;filter:grayscale(1)}
-.mini{height:100%;aspect-ratio:1;display:block;border-radius:5px;background:#0000002e}
-.lvg{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px/1 var(--f);color:var(--ink2)}
-.lvg span{display:flex;align-items:center;gap:2px}
-.lvg svg{width:17px;height:17px}
-.lvc.lock .mini,.lvc.lock .lvg,.lvc.lock .lvh{opacity:.4;filter:grayscale(.8)}
-.lvc .lk{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;color:#fff;filter:drop-shadow(0 2px 3px #000b)}
+/* the list shows LPG levels at a time, all on one screen; the tabs above it turn the page. The side padding leaves room for the glow of the current level */
+.lvt{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:5px;border-radius:18px;background:#00000038}
+.lvt button{position:relative;height:38px;border-radius:13px;font:800 16px/1 var(--f);color:var(--ink2);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px}
+.lvt svg{width:17px;height:17px;color:#7be07a}
+.lvt .on{background:linear-gradient(var(--pn1),var(--pn2));color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--pnb)}
+.lvt .here::after{content:'';position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+#lvgrid{width:calc(100% + 12px);flex:1;min-height:0;max-height:614px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:9px 7px;margin-top:4px;padding:8px 6px}
+.lvc{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:20px minmax(0,1fr) 17px;justify-items:center;align-items:center;gap:4px;padding:6px 4px 7px;border-radius:16px;background:linear-gradient(var(--pn1),var(--pn2));border:2.5px solid var(--pnb);box-shadow:0 4px 0 #0000003a;color:var(--ink);transition:transform .12s}
+.lvh{font:800 19px/1 var(--f)}
+.lvc .dn{position:absolute;right:-5px;top:-5px;width:22px;height:22px;padding:2px;border-radius:50%;background:#1f9d4d;color:#fff;box-shadow:0 0 0 2px #fff}
+.mini{height:100%;max-width:100%;aspect-ratio:1;display:block;border-radius:4px;background:#0000002e;overflow:hidden}
+.lvg{display:flex;align-items:center;justify-content:center;gap:3px}
+.lvg svg{display:block;width:17px;height:17px}
+.lvc.lock{grid-template-rows:20px minmax(0,1fr);background:#0000002e;border-color:#ffffff1f;box-shadow:none;color:var(--ink2)}
+.lvc.lock .lvh{opacity:.75}
+.lvc .lk{width:26px;height:26px;color:#ffffff8c}
 .lvc.cur{animation:glow 1.4s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 5px 0 #0000003a,0 0 0 4px var(--acc),0 0 22px var(--acc)}}
+@keyframes glow{50%{box-shadow:0 4px 0 #0000003a,0 0 0 3.5px var(--acc),0 0 16px var(--acc)}}
 .lvc.nope{animation:sh .35s}
 
 /* the picture album */
@@ -999,6 +1000,7 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
   <section id="levels" class="scr" hidden>
    <div class="top"><button class="ib" data-act="back" data-tl="home"><svg><use href="#i-back"/></svg></button><h1 class="ttl" data-t="levels">Levels</h1><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div>
    <div class="lvs"><div class="pill"><svg><use href="#flag"/></svg><span id="lpcs">0/100</span></div><button class="big v" data-act="album" id="lalb"></button></div>
+   <div class="lvt" id="lvt"></div>
    <div id="lvgrid"></div>
   </section>
   <section id="album" class="scr" hidden>
@@ -2662,7 +2664,7 @@ function tourNext(to){
 $('wpick').addEventListener('click',ev=>{const b=ev.target.closest('.wo');if(!b||D)return;const i=+b.dataset.wi;
  if(i<0){SET.tsel='auto';tourNext()}else{if(SET.tsel===i&&tourI()===i)return;SET.tsel=i;tourNext(i)}
  sv(KS,SET);wpk();SND.tap&&SND.tap()});
-function go(s,v=0){SCR=s;hush('.toast');$('app').scrollTop=0;document.body.dataset.scr=s;worldSet();['home','levels','album','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home')renderHome();if(s==='levels'){renderLevels();const g=$('lvgrid'),c=g.querySelector('.cur');g.scrollTop=c?c.offsetTop-(g.clientHeight-c.offsetHeight)/2:0}if(s==='album'){VW=v;renderAlbum()}if(s==='play')duoFit();rootBg()}
+function go(s,v=0){SCR=s;hush('.toast');$('app').scrollTop=0;document.body.dataset.scr=s;worldSet();['home','levels','album','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home')renderHome();if(s==='levels'){const i=S&&S.mode==='level'&&S.phase==='paused'?S.lv:LV.findIndex((_,i)=>!pcGot(i));LP=i<0?0:i/LPG|0;renderLevels()}if(s==='album'){VW=v;renderAlbum()}if(s==='play')duoFit();rootBg()}
 const mname=g=>g.mode==='level'?`${t('level')} ${g.lv+1}`:t(g.mode);
 /* calendar icon with today's date on it */
 const calIc=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="18" rx="3.5" fill="#fff"/><path d="M2.5 7.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v2.5h-19z" fill="#ff4f6a"/><path d="M7.5 2v4M16.5 2v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="12" y="19.6" text-anchor="middle" font-size="10" font-weight="800" font-family="system-ui,sans-serif" fill="#0b5c9a">${new Date().getDate()}</text></svg>`;
@@ -2848,12 +2850,17 @@ function mini(L){
   else put(pal()[ch<='7'?ch-1:ch.charCodeAt(0)-97],sq)}));
  return`<svg class="mini" viewBox="0 0 8 8" aria-hidden="true">${Object.entries(by).map(([c,d])=>`<path fill="${c}" d="${d}"/>`).join('')}</svg>`;
 }
+/* the levels screen: page LP of the list, LPG levels to a page. It opens on the page of the level left half-way, or of the next one to win.
+   A level's card: its number, its board and what it asks for; a green tick once it is won, only a lock while it is closed */
+const LPG=25;let LP=0;
 function renderLevels(){
  $('lpcs').textContent=`${cleared()}/${LV.length}`;
  $('lalb').innerHTML=`${ic('i-pic')}<span>${t('album')}<small>${albSub()}</small></span>${looseN()?`<b class="bdg">${looseN()}</b>`:''}`;
  const cur=LV.findIndex((_,i)=>!pcGot(i));
- $('lvgrid').innerHTML=LV.map((L,i)=>{const got=pcGot(i),open=got||i===0||pcGot(i-1);
-  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}<span class="lps${got?'':' no'}">${'<svg><use href="#piece"/></svg>'.repeat(PPL)}</span></span>${mini(L)}<span class="lvg">${L.g.map(([k,n])=>`<span>${goalIc(k)}${fmt(n)}</span>`).join('')}</span>${open?'':`<svg class="lk"><use href="#i-lock"/></svg>`}</button>`}).join('');
+ $('lvt').innerHTML=Array.from({length:Math.ceil(LV.length/LPG)},(_,p)=>{const a=p*LPG,b=Math.min(LV.length,a+LPG),all=LV.slice(a,b).every((_,k)=>pcGot(a+k));
+  return`<button class="${p===LP?'on':cur>=a&&cur<b?'here':''}" data-act="lvp" data-k="${p}" aria-pressed="${p===LP}" aria-label="${t('levels')} ${a+1}–${b}">${all?ic('i-check'):''}${a+1}–${b}</button>`}).join('');
+ $('lvgrid').innerHTML=LV.slice(LP*LPG,(LP+1)*LPG).map((L,k)=>{const i=LP*LPG+k,got=pcGot(i),open=got||i===0||pcGot(i-1);
+  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}</span>${open?`${mini(L)}<span class="lvg">${L.g.map(([k])=>goalIc(k)).join('')}</span>`:'<svg class="lk"><use href="#i-lock"/></svg>'}${got?'<svg class="dn"><use href="#i-check"/></svg>':''}</button>`}).join('');
 }
 function renderPlay(anim){mood();drawBoard();drawTray(anim);hud()}
 function rerender(){if(SCR==='home')renderHome();else if(SCR==='levels')renderLevels();else if(SCR==='album')renderAlbum();else if(S){drawBoard();drawTray(false);hud();wpk()}}
@@ -3038,6 +3045,7 @@ document.addEventListener('click',e=>{
  else if(a==='av'){VW=+k;if(b.dataset.s)VS=+b.dataset.s;closeModal();renderAlbum();$('albb').scrollTop=0}
  else if(a==='albback'){if(VW){VW=0;renderAlbum()}else go('levels')}
  else if(a==='goals')lvToast();
+ else if(a==='lvp'){LP=+k;renderLevels()}
  else if(a==='locked'){SND.lock();buzz(30);b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}
  else if(a==='cont')contGame();
  else if(a==='home')leaveGame();
