@@ -9,7 +9,7 @@
      so the game's background runs up behind them (black-translucent + viewport-fit=cover) and the game itself
      stays clear of the notch and the home bar (see #sap and fit()). -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3d2fc4">
+<meta name="theme-color" content="#34467a">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 svg{display:block}
 
 /* ---------- skins ---------- */
-body[data-skin=candy]{--bg1:#3d2fc4;--bg2:#4652cc;--bg3:#4570d4;--ink:#fff;--ink2:#dcdcff;--acc:#ffd21f;--fr1:#4447bd;--fr2:#272a86;--fre:#120f4c;--bd:#191a5a;--gl:#ffffff10;--pn1:#4a54d0;--pn2:#3338a8;--pnb:#8f9dff;--chip:#ffffff1c;--m1:#ff7ab8;--lo:#fff}
+body[data-skin=candy]{--bg1:#34467a;--bg2:#3f5488;--bg3:#5a76a8;--ink:#fff;--ink2:#dde6f7;--acc:#ffd21f;--fr1:#4a5d8e;--fr2:#2c3a60;--fre:#141c33;--bd:#1c2540;--gl:#ffffff10;--pn1:#4a5f92;--pn2:#33446e;--pnb:#a9bde6;--chip:#ffffff1c;--m1:#ff7ab8;--lo:#fff}
 
 body[data-skin=photo],body[data-skin=duo]{--bg1:#140e2c;--bg2:transparent;--bg3:transparent;--ink:#fff;--ink2:#eee6ff;--acc:#ffd21f;--fr1:#ffffff38;--fr2:#ffffff14;--fre:#00000070;--bd:#0d0a24c4;--gl:#ffffff16;--pn1:#2a1f5ef0;--pn2:#18113ef0;--pnb:#ffffff70;--chip:#0000005c;--m1:#ff7ab8;--lo:#fff}
 /* video mode: the video sits on top, the game below, in whatever theme is chosen */
@@ -119,8 +119,8 @@ body[data-skin=photo] .frame,body[data-skin=duo] .frame{-webkit-backdrop-filter:
 body[data-skin=photo] #score,body[data-skin=photo] #sub,body[data-skin=duo] #score,body[data-skin=duo] #sub{text-shadow:0 2px 6px #000c}
 #app{position:fixed;inset:0;height:var(--fh,auto);overflow:hidden;background:radial-gradient(130% 75% at 50% -5%,var(--bg2),transparent 70%),radial-gradient(90% 60% at 0 105%,var(--bg3),transparent 70%),var(--bg1)}
 #app::before,#app::after{content:'';position:absolute;inset:0;pointer-events:none}
-/* the Default look's background: blue-violet at the top, lighter blue low down; plain, nothing moves */
-body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#3d2fc4,#4f8ade)}
+/* the Default look's background: a soft greyed sea blue, deeper at the top, lighter low down; easy on the eyes, plain, nothing moves */
+body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,#6a88b8)}
 #dim{position:absolute;inset:0;background:#0009}
 
 /* ---------- stage & screens ---------- */
@@ -685,7 +685,7 @@ body[data-world] #app::before{display:none}
 #wpick .wo{position:relative;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:10px;display:grid;place-items:center;cursor:pointer;
  box-shadow:0 0 0 1.5px #ffffff45,0 3px 8px #0006;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
 #wpick .wo .b{width:17px;height:17px;pointer-events:none}
-#wpick .wo[data-w=def]{background:linear-gradient(#3d2fc4,#4f8ade)}
+#wpick .wo[data-w=def]{background:linear-gradient(#34467a,#6a88b8)}
 #wpick .wo[data-w=rnd]{background:linear-gradient(#0000004d,#0000004d),conic-gradient(from 30deg,#ff5f9e,#ffb84d,#ffe14d,#5fd068,#3cc9e8,#5b7dff,#a45cff,#ff5f9e)}
 #wpick .wo svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #0008)}
 #wpick .wo[aria-checked=true]{box-shadow:0 0 0 2.5px #fff,0 0 12px #ffffffa0,0 3px 8px #0006;transform:scale(1.12)}
