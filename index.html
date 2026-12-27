@@ -735,16 +735,16 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
    Each letter is its own <span class="lt">, set on a gentle arc; the letters stand still. */
 #logo.sx{position:relative;isolation:isolate;display:flex;align-items:flex-end;line-height:1;gap:0;margin-bottom:var(--mb,18px)}
 /* gentle arc: the letters rise toward the middle */
-#logo.sx>.lt{rotate:var(--ar,0deg);top:var(--at,0px)}
-#logo.sx>.lt:nth-child(1){--ar:-9deg;--at:11px}
-#logo.sx>.lt:nth-child(2){--ar:-5.5deg;--at:4px}
-#logo.sx>.lt:nth-child(3){--ar:-2deg;--at:0px}
-#logo.sx>.lt:nth-child(4){--ar:2deg;--at:0px}
-#logo.sx>.lt:nth-child(5){--ar:5.5deg;--at:4px}
-#logo.sx>.lt:nth-child(6){--ar:9deg;--at:11px}
-#logo.sx>.lt{position:relative;display:block;margin-left:var(--ov,-6px);text-shadow:none} /* the letters stand still */
-#logo.sx>.lt:first-child{margin-left:0}
-#logo.sx>.lt svg{display:block;overflow:visible;width:auto}
+#logo.sx .lt{rotate:var(--ar,0deg);top:var(--at,0px)}
+#logo.sx .lt:nth-child(1){--ar:-9deg;--at:11px}
+#logo.sx .lt:nth-child(2){--ar:-5.5deg;--at:4px}
+#logo.sx .lt:nth-child(3){--ar:-2deg;--at:0px}
+#logo.sx .lt:nth-child(4){--ar:2deg;--at:0px}
+#logo.sx .lt:nth-child(5){--ar:5.5deg;--at:4px}
+#logo.sx .lt:nth-child(6){--ar:9deg;--at:11px}
+#logo.sx .lt{position:relative;display:block;margin-left:var(--ov,-6px);text-shadow:none} /* the letters stand still */
+#logo.sx .lt:first-child{margin-left:0}
+#logo.sx .lt svg{display:block;overflow:visible;width:auto}
 #logo.sx .s1{stop-color:color-mix(in srgb,var(--k,var(--c)),#fff 40%)}
 #logo.sx .s2{stop-color:var(--k,var(--c))}
 #logo.sx .s3{stop-color:color-mix(in srgb,var(--k,var(--c)),#000 12%)}
@@ -752,15 +752,21 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
 
 /* the line under the word: DROP & POP in white (--tc), in the logo's font (Lilita One); the & comes from Paytone One, which reads more clearly */
 #logo.sx{--mb:46px;--tc:#fff;top:-72px}
-#logo.sx>.lt{z-index:calc(var(--i) + 1)}
+#logo.sx .lt{z-index:calc(var(--i) + 1)}
 /* the O that follows the L stands a little off it, so the L's foot stays in sight */
-#logo.sx>.lt:nth-child(3){margin-left:calc(var(--ov) + 2px)}
-#logo.sx>svg.tag{position:absolute;left:50%;bottom:-44px;width:202.1px;height:36.7px;translate:-50% 0;overflow:visible;z-index:20;pointer-events:none}
+#logo.sx .lt:nth-child(3){margin-left:calc(var(--ov) + 2px)}
+#logo.sx svg.tag{position:absolute;left:50%;bottom:-44px;width:202.1px;height:36.7px;translate:-50% 0;overflow:visible;z-index:20;pointer-events:none}
 #logo.sx .t1{stop-color:color-mix(in srgb,var(--tc),#fff 40%)}
 #logo.sx .t2{stop-color:var(--tc)}
 #logo.sx .t3{stop-color:color-mix(in srgb,var(--tc),#000 12%)}
 /* PLOKKO letter colours (same on every theme): red, blue, yellow, pink, orange, purple */
-#logo.sx>.lt:nth-child(1){--k:#FF4545}#logo.sx>.lt:nth-child(2){--k:#2F8CFF}#logo.sx>.lt:nth-child(3){--k:#FFC21A}#logo.sx>.lt:nth-child(4){--k:#FF4FA8}#logo.sx>.lt:nth-child(5){--k:#FF7A1A}#logo.sx>.lt:nth-child(6){--k:#B05CFF}
+/* long flat shadow: one layer under the letters, DROP & POP and the little blocks, so where two shadows cross they stay one even shade.
+   It is see-through black, so it fits every world's background. */
+#logo.sx>.lgsh{position:absolute;inset:0;display:flex;align-items:flex-end;z-index:0;opacity:.4;pointer-events:none}
+/* little blocks bursting round the word, crisp like the blocks in play; above the shadows, under the letters */
+#logo.sx>.lgbk{position:absolute;inset:0;z-index:0;pointer-events:none}
+#logo.sx .lgbk>svg,#logo.sx .lgsh>.lgss{position:absolute;display:block;overflow:visible}
+#logo.sx .lt:nth-child(1){--k:#FF4545}#logo.sx .lt:nth-child(2){--k:#2F8CFF}#logo.sx .lt:nth-child(3){--k:#FFC21A}#logo.sx .lt:nth-child(4){--k:#FF4FA8}#logo.sx .lt:nth-child(5){--k:#FF7A1A}#logo.sx .lt:nth-child(6){--k:#B05CFF}
 
 /* ---------- your own photos on the 7 kinds of block (Settings: Photos for the 7 blocks) ----------
    body[data-pk="1"] when they are on; data-pics lists the colours that have a photo (p0..p6); --pic0..--pic6 hold the photos.
@@ -2405,10 +2411,35 @@ function dailyBtn(){
  const sub=done?`<span class="ok">${ic('i-check')}${t('dDone')}${dd.streak>1?` · ${t('streak',{n:dd.streak})}`:''}</span>`:`${t('goal',{n:fmt(p.goal)})}${alive&&dd.streak?` · ${t('streak',{n:dd.streak})}`:''}`;
  return`<button class="big dl" data-act="daily">${calIc()}<span>${t('daily')}<small>${sub}</small></span></button>`;
 }
+/* logo: a long flat shadow falls down-right from every letter, from DROP & POP and from the little blocks
+   that burst round the word. Built once, the first time the home screen is drawn; nothing moves. */
+function logoFx(){
+ const L=$('logo');if(L.querySelector(':scope>.lgsh'))return;
+ const sh=document.createElement('div'),bl=document.createElement('div');sh.className='lgsh';bl.className='lgbk';sh.setAttribute('aria-hidden','true');bl.setAttribute('aria-hidden','true');
+ const rep=(n,f)=>Array.from({length:n},(_,k)=>f(k+1)).join('');
+ /* each letter's outline, copied 26 times, a step further down-right each time */
+ L.querySelectorAll(':scope>.lt svg').forEach(v=>{const d=v.querySelector('clipPath path').getAttribute('d');
+  sh.insertAdjacentHTML('beforeend',`<span class="lt"><svg viewBox="${v.getAttribute('viewBox')}" width="${v.getAttribute('width')}" height="${v.getAttribute('height')}" fill="#000">${rep(26,k=>`<path d="${d}" transform="translate(${k*1.5} ${k*1.5})"/>`)}</svg></span>`)});
+ /* DROP & POP: a shorter shadow */
+ const tg=L.querySelector(':scope>svg.tag');
+ sh.insertAdjacentHTML('beforeend',`<svg class="tag" viewBox="${tg.getAttribute('viewBox')}" fill="#000" stroke="#000" stroke-width="3" stroke-linejoin="round">${rep(12,k=>`<g transform="translate(${k*2.6} ${k*2.6})">${tg.querySelector('g').innerHTML}</g>`)}</svg>`);
+ /* the little blocks: [left, top, size, turn, colour]; bevel and rim as in Default (light side 48%, dark side 38%, rim 58%) */
+ const C=['#FF4545','#2F8CFF','#FFC21A','#FF4FA8','#FF7A1A','#B05CFF','#33CF5A','#19C3D6'];
+ const mx=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+ [[-14,-6,15,-18,0],[4,-30,11,22,3],[56,-40,9,-12,6],[150,-44,12,30,2],[245,-40,10,-25,7],[300,-30,13,14,5],[338,-8,15,35,1],[364,52,11,-10,4],[-24,46,12,20,6],[-6,84,9,-30,7],[352,98,10,18,3],[112,-26,8,40,4]].forEach(([x,y,s,r,k])=>{
+  const c=C[k],i=s*.2,j=s-i,a=r*Math.PI/180,h=s/2,o=s*.9,at=`style="left:${x}px;top:${y}px" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"`;
+  bl.insertAdjacentHTML('beforeend',`<svg ${at}><g transform="rotate(${r} ${h} ${h})"><rect width="${s}" height="${s}" fill="${c}"/><path d="M0 0H${s}L${j} ${i}H${i}V${j}L0 ${s}Z" fill="${mx(c,'#ffffff',.48)}"/><path d="M${s} 0V${s}H0L${i} ${j}H${j}V${i}Z" fill="${mx(c,'#000000',.38)}"/><rect x=".6" y=".6" width="${s-1.2}" height="${s-1.2}" fill="none" stroke="${mx(c,'#000000',.58)}" stroke-width="1.2"/></g></svg>`);
+  /* its shadow: the turned square swept down-right (the outline round the square and its far copy) */
+  const q=[[0,0],[s,0],[s,s],[0,s]].map(([u,w])=>[h+(u-h)*Math.cos(a)-(w-h)*Math.sin(a),h+(u-h)*Math.sin(a)+(w-h)*Math.cos(a)]),p=q.concat(q.map(([u,w])=>[u+o,w+o])).sort((m,n)=>m[0]-n[0]||m[1]-n[1]);
+  const cr=(O,A,B)=>(A[0]-O[0])*(B[1]-O[1])-(A[1]-O[1])*(B[0]-O[0]),half=pts=>{const z=[];for(const t of pts){while(z.length>1&&cr(z[z.length-2],z[z.length-1],t)<=0)z.pop();z.push(t)}z.pop();return z};
+  sh.insertAdjacentHTML('beforeend',`<svg class="lgss" ${at} fill="#000"><path d="M${half(p).concat(half(p.slice().reverse())).map(t=>t.map(v=>v.toFixed(1)).join(' ')).join('L')}Z"/></svg>`)});
+ L.append(sh,bl);
+}
 function renderHome(){
  const g=ld(KG,null),ok=g&&Array.isArray(g.grid)&&g.grid.length===N&&['classic','level','daily'].includes(g.mode)&&(g.phase==='play'||g.phase==='paused');
  $('hbest').textContent=fmt(PRG.best.classic);
- [...$('logo').children].forEach((s,i)=>{const P=pal();s.style.setProperty('--c',P[i%P.length]);s.style.setProperty('--i',i)});
+ logoFx();
+ [...$('logo').querySelectorAll(':scope>.lt')].forEach((s,i)=>{const P=pal();s.style.setProperty('--c',P[i%P.length]);s.style.setProperty('--i',i)});
  $('menu').innerHTML=(ok?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
   dailyBtn()+
   `<button class="big" data-act="levels">${ic('i-grid')}<span>${t('levels')}<small>${t('levelsD')}</small></span></button>`+
