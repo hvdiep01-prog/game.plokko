@@ -179,7 +179,8 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .lvc{position:relative;height:136px;display:grid;grid-template-rows:26px minmax(0,1fr) 20px;justify-items:center;gap:6px;padding:8px 8px 9px;border-radius:20px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;color:var(--ink);transition:transform .12s;content-visibility:auto;contain-intrinsic-size:auto 136px}
 .lvh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;font:800 20px/1 var(--f)}
 .lvh svg{width:24px;height:24px}
-.lvh em{font:800 12.500px/1 var(--f);color:#fff;background:linear-gradient(#ff6a5a,#d8281a);border-radius:99px;padding:4px 7px 3px}
+.lps{display:flex}
+.lps svg+svg{margin-left:-7px}
 .lvh .no{opacity:.28;filter:grayscale(1)}
 .mini{height:100%;aspect-ratio:1;display:block;border-radius:5px;background:#0000002e}
 .lvg{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px/1 var(--f);color:var(--ink2)}
@@ -206,9 +207,9 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .jpc .o{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round}
 .asay{min-height:20px;margin:0;font:700 15.500px/1.250 var(--f);color:var(--ink2);text-align:center;text-wrap:balance;flex:none}
 .asay b{color:var(--acc)}
-.atray{width:100%;height:226px;flex:0 1 auto;min-height:136px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2px}
+.atray{width:100%;height:264px;flex:0 1 auto;min-height:136px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2px}
 .alp{display:grid;place-items:center;touch-action:none;cursor:grab;min-width:0;min-height:0;filter:drop-shadow(3px 4px 0 #0000004d)}
-.alp .jpc{height:min(104px,100%);width:auto;min-height:0}
+.alp .jpc{height:min(124px,100%);width:auto;min-height:0}
 .alp.drag{visibility:hidden}
 .atray.none{height:auto;min-height:0;flex:none;display:block;padding:14px 0}
 .atray .big{max-width:300px;margin:0 auto}
@@ -250,8 +251,9 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .jwr.fin::after{content:'';position:absolute;inset:-20% auto -20% -45%;width:34%;background:linear-gradient(90deg,#fff0,#ffffffb8,#fff0);rotate:14deg;animation:jshine 1s .5s ease-in-out both}
 @keyframes jshine{to{left:125%}}
 /* the piece won, on the sheet at the end of a level */
-.wpc{height:132px;display:grid;place-items:center}
+.wpc{height:132px;display:flex;justify-content:center;align-items:center;gap:4px}
 .wpc svg{height:132px;width:auto;filter:drop-shadow(5px 5px 0 #0000004d);animation:wpc .7s .35s cubic-bezier(.3,1.5,.5,1) backwards}
+.wpc svg+svg{animation-delay:.55s}
 @keyframes wpc{from{transform:translateY(-50px) scale(1.700) rotate(-24deg);opacity:0}}
 .lnks{display:flex;justify-content:center;gap:18px}
 
@@ -286,7 +288,6 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .cell.ice1::after,.cell.ice2::after{content:'';position:absolute;inset:1px;z-index:3;pointer-events:none;border-radius:5px;background:linear-gradient(135deg,#ffffffa8 0 14%,#ffffff1f 15% 34%,#ffffff70 35% 42%,#ffffff1f 43%),#45beff6b;box-shadow:inset 0 0 0 2px #d9f5ffd9,inset 0 0 9px #ffffffa0}
 .cell.ice2::after{background:linear-gradient(45deg,#0000 47%,#ffffffd0 48% 51%,#0000 52%),linear-gradient(135deg,#ffffffc8 0 18%,#ffffff40 19% 34%,#ffffff9c 35% 44%,#ffffff40 45%),#4fb9f0a0;box-shadow:inset 0 0 0 3px #f2fcff,inset 0 0 12px #ffffffc0}
 .toast.lvt{animation-duration:3.200s;padding:14px 22px 16px}
-.toast.lvt b em{display:inline-block;vertical-align:middle;margin-left:9px;padding:5px 11px 3px;border-radius:99px;background:linear-gradient(#ff6a5a,#d8281a);color:#fff;font:800 17px/1 var(--f)}
 .toast.lvt span{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;font-size:18px}
 .toast.lvt span svg{width:27px;height:27px;flex:none}
 .toast.lvt .mvn{color:var(--acc);font-weight:800}
@@ -2469,10 +2470,10 @@ function finish(kind){
   const L=LV[S.lv];
   if(kind==='win'){
    const old=pcGot(S.lv);if(!old){PRG.lv[S.lv]=1;sv(KP,PRG)}
-   celebrate();const last=S.lv>=LV.length-1,all=cleared()===LV.length,j=cleared()-1;
+   celebrate();const last=S.lv>=LV.length-1,all=cleared()===LV.length,c=pieces();
    if(!old)setTimeout(()=>{SND.star(0);buzz(25)},900);
-   /* the piece won: it goes to the picture album, where the player puts it in place */
-   const won=old?'':j<NP*PN?`<div class="wpc">${pcSVG(j/PN|0,AL.q[j/PN|0][j%PN])}</div><p class="win">${t('gotPc')}</p>`:`<div class="wpc">${ic('piece')}</div><p class="win">${t('extra',{n:j+1-NP*PN})}</p>`;
+   /* the piece or two won: they go to the picture album, where the player puts them in place */
+   const w=pcsOf(S.lv),won=old?'':`<div class="wpc">${Array.from({length:w},(_,x)=>c-w+x).map(j=>j<NP*PN?pcSVG(j/PN|0,AL.q[j/PN|0][j%PN]):ic('piece')).join('')}</div><p class="win">${c<=NP*PN?t(w>1?'gotPc2':'gotPc'):t('extra',{n:c-NP*PN})}</p>`;
    h=`${mas('','joy')}<h2>${t('complete')}</h2>${won}<div class="escore" data-n="${S.score}">0</div><p>${t('moves',{n:S.placed})}</p>${all&&!old?`<p class="win">${t('allClear')}</p>`:''}
     <div class="row2"><button class="big c p" data-act="toalbum">${ic('i-pic')}${t('putPc')}</button>${last?`<button class="big c" data-act="tolevels">${ic('i-grid')}${t('levels')}</button>`:`<button class="big c" data-act="next">${t('next')}${ic('i-next')}</button>`}</div><div class="lnks"><button class="lnk" data-act="retry">${t('retry')}</button>${last?'':`<button class="lnk" data-act="tolevels">${t('levels')}</button>`}</div>`;
   }else{
@@ -2678,25 +2679,25 @@ function renderHome(){
   `<button class="big k" data-act="rush">${ic('i-bolt')}<span>${t('rush')}<small>${t('rushD')}</small></span></button>`;
 }
 /* ---------- the picture album ----------
-   Every level cleared gives one jigsaw piece. Ten pieces (PN) make a small picture; which of the eight (NP) comes next, and in what order
+   Every level cleared gives one jigsaw piece, every third one (3, 6, 9...) two. Eight pieces (PN) make a small picture; which of the eight (NP) comes next, and in what order
    its pieces turn up, is drawn at random once for each player. The player puts each piece in place by hand on the Collection screen (opened from Levels), over a
    black line drawing of the picture (art/N-line.webp). Each picture done can be put, by hand again,
    into the one big picture at once; the rest of it is only a dark shape, and it has no name until it is whole.
    Pieces are counted from the levels cleared (PRG.lv), so levels won before there was an album count too.
-   The 81st piece and later ones are spare, kept for pictures still to come: add files to art/ and raise NP (and the big picture's POS). */
+   The 65th piece and later ones are spare, kept for pictures still to come: add files to art/ and raise NP (and the big picture's POS). */
 Object.entries({
- en:['Collection','Build the picture','Dragon','Picture {n}','Picture complete!','Drag the pieces to where they belong','Clear levels to win more pieces','{n} more pieces are waiting for the next pictures','{n} spare pieces, kept for new pictures','You won a puzzle piece!','Place it','Finish a picture, then put it in here','Drag each finished picture to where it belongs','The mystery is solved!','All 8 done! Uncover the mystery','Finished pictures','Hard','In {n} moves','{n} moves left','Out of moves!','The bomb went off!','Collect {n} gems','Break {n} layers of ice','Smash {n} crates','Clear {n} lines','{n}× clear 2+ lines at once','Reach a combo of x{n}','Defuse {n} bombs in time','All pictures complete','Clear the lines that run through them','Uncover it'],
- vi:['Bộ sưu tập','Ghép ảnh','Rồng','Ảnh {n}','Đã ghép xong ảnh!','Kéo từng mảnh vào đúng chỗ của nó','Qua màn để nhận thêm mảnh ghép','Còn {n} mảnh để dành cho các ảnh sau','{n} mảnh dư, để dành cho tranh mới','Bạn nhận được 1 mảnh ghép!','Ghép ảnh','Ghép xong ảnh nào thì đặt ảnh đó vào đây','Kéo ảnh đã ghép vào đúng chỗ của nó','Bí ẩn đã lộ diện!','Đủ 8 ảnh! Khám phá bí ẩn','Ảnh đã ghép xong','Khó','Trong {n} lượt','Còn {n} lượt','Hết lượt rồi!','Bom nổ rồi!','Gom {n} viên đá quý','Phá {n} lớp băng','Phá {n} thùng gỗ','Xóa {n} hàng hoặc cột','{n} lần xóa 2 hàng trở lên cùng lúc','Nối chuỗi combo x{n}','Gỡ {n} quả bom trước khi nổ','Đã ghép xong tất cả','Xóa hàng hoặc cột đi qua chúng','Khám phá'],
- es:['Colección','Montar la imagen','Dragón','Imagen {n}','¡Imagen completa!','Arrastra cada pieza a su sitio','Supera niveles para ganar más piezas','{n} piezas más esperan a las próximas imágenes','{n} piezas de reserva para nuevas imágenes','¡Has ganado una pieza!','Colocarla','Termina una imagen y colócala aquí','Arrastra cada imagen terminada a su sitio','¡Misterio resuelto!','¡Ya están las 8! Descubre el misterio','Imágenes terminadas','Difícil','En {n} jugadas','Quedan {n} jugadas','¡Sin jugadas!','¡La bomba explotó!','Reúne {n} gemas','Rompe {n} capas de hielo','Rompe {n} cajas','Elimina {n} líneas','{n}× elimina 2+ líneas a la vez','Logra un combo x{n}','Desactiva {n} bombas a tiempo','Todas las imágenes completas','Elimina las líneas que pasan por ellos','Descubrir'],
- pt:['Coleção','Montar a imagem','Dragão','Imagem {n}','Imagem completa!','Arraste cada peça para o lugar certo','Vença níveis para ganhar mais peças','Mais {n} peças esperam as próximas imagens','{n} peças guardadas para novas imagens','Você ganhou uma peça!','Encaixar','Termine uma imagem e coloque-a aqui','Arraste cada imagem pronta para o lugar certo','Mistério resolvido!','As 8 estão prontas! Revele o mistério','Imagens prontas','Difícil','Em {n} jogadas','Restam {n} jogadas','Acabaram as jogadas!','A bomba explodiu!','Junte {n} gemas','Quebre {n} camadas de gelo','Quebre {n} caixas','Limpe {n} linhas','{n}× limpe 2+ linhas de uma vez','Faça um combo x{n}','Desarme {n} bombas a tempo','Todas as imagens completas','Limpe as linhas que passam por eles','Revelar'],
- fr:['Collection','Assembler l’image','Dragon','Image {n}','Image terminée !','Faites glisser chaque pièce à sa place','Réussissez des niveaux pour gagner des pièces','{n} autres pièces attendent les prochaines images','{n} pièces gardées pour de nouvelles images','Vous gagnez une pièce !','La placer','Terminez une image, puis placez-la ici','Faites glisser chaque image finie à sa place','Mystère résolu !','Les 8 sont là ! Percez le mystère','Images terminées','Difficile','En {n} coups','{n} coups restants','Plus de coups !','La bombe a explosé !','Récoltez {n} gemmes','Brisez {n} couches de glace','Brisez {n} caisses','Effacez {n} lignes','{n}× effacez 2+ lignes d’un coup','Atteignez un combo x{n}','Désamorcez {n} bombes à temps','Toutes les images sont terminées','Effacez les lignes qui les traversent','Découvrir'],
- de:['Sammlung','Bild legen','Drache','Bild {n}','Bild fertig!','Zieh jedes Teil an seinen Platz','Schaffe Level, um mehr Teile zu gewinnen','{n} weitere Teile warten auf die nächsten Bilder','{n} Teile aufgehoben für neue Bilder','Du hast ein Puzzleteil gewonnen!','Einsetzen','Mach ein Bild fertig und setz es hier ein','Zieh jedes fertige Bild an seinen Platz','Rätsel gelöst!','Alle 8 fertig! Lüfte das Geheimnis','Fertige Bilder','Schwer','In {n} Zügen','Noch {n} Züge','Keine Züge mehr!','Die Bombe ist explodiert!','Sammle {n} Edelsteine','Brich {n} Eisschichten','Zerschlage {n} Kisten','Räume {n} Reihen ab','{n}× 2+ Reihen auf einmal','Schaffe eine Combo x{n}','Entschärfe {n} Bomben rechtzeitig','Alle Bilder fertig','Räume die Reihen ab, in denen sie liegen','Aufdecken'],
- id:['Koleksi','Susun gambar','Naga','Gambar {n}','Gambar lengkap!','Seret tiap kepingan ke tempatnya','Selesaikan level untuk mendapat kepingan','{n} kepingan lagi menunggu gambar berikutnya','{n} kepingan disimpan untuk gambar baru','Kamu dapat 1 kepingan!','Pasang','Selesaikan satu gambar, lalu taruh di sini','Seret tiap gambar yang selesai ke tempatnya','Misteri terpecahkan!','Sudah 8! Ungkap misterinya','Gambar selesai','Sulit','Dalam {n} langkah','Sisa {n} langkah','Langkah habis!','Bomnya meledak!','Kumpulkan {n} permata','Pecahkan {n} lapis es','Hancurkan {n} peti','Hapus {n} garis','{n}× hapus 2+ garis sekaligus','Capai combo x{n}','Jinakkan {n} bom tepat waktu','Semua gambar lengkap','Hapus garis yang melewatinya','Ungkap'],
- ja:['コレクション','絵を作る','ドラゴン','絵 {n}','絵が完成！','ピースを正しい場所へドラッグ','ステージをクリアしてピースを集めよう','あと{n}個は次の絵のピース','予備のピース{n}個（新しい絵のために保管）','ピースを1個ゲット！','はめる','絵を完成させたら、ここに置こう','完成した絵を正しい場所へドラッグ','正体が明らかに！','8枚そろった！正体を確かめよう','完成した絵','難しい','{n}手以内','残り{n}手','手数切れ！','爆弾が爆発！','宝石を{n}個集める','氷を{n}層こわす','木箱を{n}個こわす','{n}列を消す','2列以上の同時消しを{n}回','コンボx{n}を達成','爆弾{n}個を時間内に解除','すべての絵が完成','それがある行や列をそろえて消そう','確かめる'],
- ko:['컬렉션','그림 맞추기','용','그림 {n}','그림 완성!','조각을 제자리로 끌어다 놓으세요','레벨을 클리어하면 조각을 더 얻어요','다음 그림의 조각 {n}개가 기다려요','여분 조각 {n}개, 새 그림을 위해 보관 중','퍼즐 조각 1개를 얻었어요!','맞추기','그림을 완성하면 여기에 놓을 수 있어요','완성한 그림을 제자리로 끌어다 놓으세요','정체가 드러났어요!','8개 완성! 정체를 밝혀 보세요','완성한 그림','어려움','{n}수 안에','{n}수 남음','수를 다 썼어요!','폭탄이 터졌어요!','보석 {n}개 모으기','얼음 {n}겹 깨기','나무 상자 {n}개 부수기','{n}줄 지우기','2줄 이상 한 번에 지우기 {n}회','콤보 x{n} 달성','폭탄 {n}개를 제때 해체','모든 그림 완성','그것이 놓인 줄을 지우세요','밝히기'],
- zh:['收藏','拼图片','龙','图画 {n}','拼图完成！','把每块拼图拖到正确的位置','过关可获得更多拼图块','还有{n}块留给后面的图画','多出{n}块，留给新图画','你获得了1块拼图！','去拼图','拼好一张图画，就能放到这里','把拼好的图画拖到正确的位置','谜底揭晓！','8张齐了！去揭开谜底','已完成的图画','困难','限{n}步','剩余{n}步','步数用完了！','炸弹爆炸了！','收集{n}颗宝石','打碎{n}层冰','砸开{n}个木箱','消除{n}行或列','{n}次同时消除2行以上','达成连击x{n}','及时拆除{n}个炸弹','所有图画已完成','消除它们所在的行或列','揭开谜底']
-}).forEach(([l,v])=>['album','tabS','tabB','picN','picDone','drag','need','wait','extra','gotPc','putPc','lockB','dragB','doneB','goB','coll','hard','mvIn','mvLeft','noMoves','boom','gA','gi','gc','gl','gm','gx','gb','albAll','how','seeB'].forEach((k,i)=>T[l][k]=v[i]));
-const KA='puzzly-album-v1',PN=10,NP=8,PW=100,PH=150,FULL=(1<<PN)-1;
+ en:['Collection','Build the picture','Dragon','Picture {n}','Picture complete!','Drag the pieces to where they belong','Clear levels to win more pieces','{n} more pieces are waiting for the next pictures','{n} spare pieces, kept for new pictures','You won a puzzle piece!','You won 2 puzzle pieces!','Place it','Finish a picture, then put it in here','Drag each finished picture to where it belongs','The mystery is solved!','All 8 done! Uncover the mystery','Finished pictures','In {n} moves','{n} moves left','Out of moves!','The bomb went off!','Collect {n} gems','Break {n} layers of ice','Smash {n} crates','Clear {n} lines','{n}× clear 2+ lines at once','Reach a combo of x{n}','Defuse {n} bombs in time','All pictures complete','Clear the lines that run through them','Uncover it'],
+ vi:['Bộ sưu tập','Ghép ảnh','Rồng','Ảnh {n}','Đã ghép xong ảnh!','Kéo từng mảnh vào đúng chỗ của nó','Qua màn để nhận thêm mảnh ghép','Còn {n} mảnh để dành cho các ảnh sau','{n} mảnh dư, để dành cho tranh mới','Bạn nhận được 1 mảnh ghép!','Bạn nhận được 2 mảnh ghép!','Ghép ảnh','Ghép xong ảnh nào thì đặt ảnh đó vào đây','Kéo ảnh đã ghép vào đúng chỗ của nó','Bí ẩn đã lộ diện!','Đủ 8 ảnh! Khám phá bí ẩn','Ảnh đã ghép xong','Trong {n} lượt','Còn {n} lượt','Hết lượt rồi!','Bom nổ rồi!','Gom {n} viên đá quý','Phá {n} lớp băng','Phá {n} thùng gỗ','Xóa {n} hàng hoặc cột','{n} lần xóa 2 hàng trở lên cùng lúc','Nối chuỗi combo x{n}','Gỡ {n} quả bom trước khi nổ','Đã ghép xong tất cả','Xóa hàng hoặc cột đi qua chúng','Khám phá'],
+ es:['Colección','Montar la imagen','Dragón','Imagen {n}','¡Imagen completa!','Arrastra cada pieza a su sitio','Supera niveles para ganar más piezas','{n} piezas más esperan a las próximas imágenes','{n} piezas de reserva para nuevas imágenes','¡Has ganado una pieza!','¡Has ganado 2 piezas!','Colocarla','Termina una imagen y colócala aquí','Arrastra cada imagen terminada a su sitio','¡Misterio resuelto!','¡Ya están las 8! Descubre el misterio','Imágenes terminadas','En {n} jugadas','Quedan {n} jugadas','¡Sin jugadas!','¡La bomba explotó!','Reúne {n} gemas','Rompe {n} capas de hielo','Rompe {n} cajas','Elimina {n} líneas','{n}× elimina 2+ líneas a la vez','Logra un combo x{n}','Desactiva {n} bombas a tiempo','Todas las imágenes completas','Elimina las líneas que pasan por ellos','Descubrir'],
+ pt:['Coleção','Montar a imagem','Dragão','Imagem {n}','Imagem completa!','Arraste cada peça para o lugar certo','Vença níveis para ganhar mais peças','Mais {n} peças esperam as próximas imagens','{n} peças guardadas para novas imagens','Você ganhou uma peça!','Você ganhou 2 peças!','Encaixar','Termine uma imagem e coloque-a aqui','Arraste cada imagem pronta para o lugar certo','Mistério resolvido!','As 8 estão prontas! Revele o mistério','Imagens prontas','Em {n} jogadas','Restam {n} jogadas','Acabaram as jogadas!','A bomba explodiu!','Junte {n} gemas','Quebre {n} camadas de gelo','Quebre {n} caixas','Limpe {n} linhas','{n}× limpe 2+ linhas de uma vez','Faça um combo x{n}','Desarme {n} bombas a tempo','Todas as imagens completas','Limpe as linhas que passam por eles','Revelar'],
+ fr:['Collection','Assembler l’image','Dragon','Image {n}','Image terminée !','Faites glisser chaque pièce à sa place','Réussissez des niveaux pour gagner des pièces','{n} autres pièces attendent les prochaines images','{n} pièces gardées pour de nouvelles images','Vous gagnez une pièce !','Vous gagnez 2 pièces !','La placer','Terminez une image, puis placez-la ici','Faites glisser chaque image finie à sa place','Mystère résolu !','Les 8 sont là ! Percez le mystère','Images terminées','En {n} coups','{n} coups restants','Plus de coups !','La bombe a explosé !','Récoltez {n} gemmes','Brisez {n} couches de glace','Brisez {n} caisses','Effacez {n} lignes','{n}× effacez 2+ lignes d’un coup','Atteignez un combo x{n}','Désamorcez {n} bombes à temps','Toutes les images sont terminées','Effacez les lignes qui les traversent','Découvrir'],
+ de:['Sammlung','Bild legen','Drache','Bild {n}','Bild fertig!','Zieh jedes Teil an seinen Platz','Schaffe Level, um mehr Teile zu gewinnen','{n} weitere Teile warten auf die nächsten Bilder','{n} Teile aufgehoben für neue Bilder','Du hast ein Puzzleteil gewonnen!','Du hast 2 Puzzleteile gewonnen!','Einsetzen','Mach ein Bild fertig und setz es hier ein','Zieh jedes fertige Bild an seinen Platz','Rätsel gelöst!','Alle 8 fertig! Lüfte das Geheimnis','Fertige Bilder','In {n} Zügen','Noch {n} Züge','Keine Züge mehr!','Die Bombe ist explodiert!','Sammle {n} Edelsteine','Brich {n} Eisschichten','Zerschlage {n} Kisten','Räume {n} Reihen ab','{n}× 2+ Reihen auf einmal','Schaffe eine Combo x{n}','Entschärfe {n} Bomben rechtzeitig','Alle Bilder fertig','Räume die Reihen ab, in denen sie liegen','Aufdecken'],
+ id:['Koleksi','Susun gambar','Naga','Gambar {n}','Gambar lengkap!','Seret tiap kepingan ke tempatnya','Selesaikan level untuk mendapat kepingan','{n} kepingan lagi menunggu gambar berikutnya','{n} kepingan disimpan untuk gambar baru','Kamu dapat 1 kepingan!','Kamu dapat 2 kepingan!','Pasang','Selesaikan satu gambar, lalu taruh di sini','Seret tiap gambar yang selesai ke tempatnya','Misteri terpecahkan!','Sudah 8! Ungkap misterinya','Gambar selesai','Dalam {n} langkah','Sisa {n} langkah','Langkah habis!','Bomnya meledak!','Kumpulkan {n} permata','Pecahkan {n} lapis es','Hancurkan {n} peti','Hapus {n} garis','{n}× hapus 2+ garis sekaligus','Capai combo x{n}','Jinakkan {n} bom tepat waktu','Semua gambar lengkap','Hapus garis yang melewatinya','Ungkap'],
+ ja:['コレクション','絵を作る','ドラゴン','絵 {n}','絵が完成！','ピースを正しい場所へドラッグ','ステージをクリアしてピースを集めよう','あと{n}個は次の絵のピース','予備のピース{n}個（新しい絵のために保管）','ピースを1個ゲット！','ピースを2個ゲット！','はめる','絵を完成させたら、ここに置こう','完成した絵を正しい場所へドラッグ','正体が明らかに！','8枚そろった！正体を確かめよう','完成した絵','{n}手以内','残り{n}手','手数切れ！','爆弾が爆発！','宝石を{n}個集める','氷を{n}層こわす','木箱を{n}個こわす','{n}列を消す','2列以上の同時消しを{n}回','コンボx{n}を達成','爆弾{n}個を時間内に解除','すべての絵が完成','それがある行や列をそろえて消そう','確かめる'],
+ ko:['컬렉션','그림 맞추기','용','그림 {n}','그림 완성!','조각을 제자리로 끌어다 놓으세요','레벨을 클리어하면 조각을 더 얻어요','다음 그림의 조각 {n}개가 기다려요','여분 조각 {n}개, 새 그림을 위해 보관 중','퍼즐 조각 1개를 얻었어요!','퍼즐 조각 2개를 얻었어요!','맞추기','그림을 완성하면 여기에 놓을 수 있어요','완성한 그림을 제자리로 끌어다 놓으세요','정체가 드러났어요!','8개 완성! 정체를 밝혀 보세요','완성한 그림','{n}수 안에','{n}수 남음','수를 다 썼어요!','폭탄이 터졌어요!','보석 {n}개 모으기','얼음 {n}겹 깨기','나무 상자 {n}개 부수기','{n}줄 지우기','2줄 이상 한 번에 지우기 {n}회','콤보 x{n} 달성','폭탄 {n}개를 제때 해체','모든 그림 완성','그것이 놓인 줄을 지우세요','밝히기'],
+ zh:['收藏','拼图片','龙','图画 {n}','拼图完成！','把每块拼图拖到正确的位置','过关可获得更多拼图块','还有{n}块留给后面的图画','多出{n}块，留给新图画','你获得了1块拼图！','你获得了2块拼图！','去拼图','拼好一张图画，就能放到这里','把拼好的图画拖到正确的位置','谜底揭晓！','8张齐了！去揭开谜底','已完成的图画','限{n}步','剩余{n}步','步数用完了！','炸弹爆炸了！','收集{n}颗宝石','打碎{n}层冰','砸开{n}个木箱','消除{n}行或列','{n}次同时消除2行以上','达成连击x{n}','及时拆除{n}个炸弹','所有图画已完成','消除它们所在的行或列','揭开谜底']
+}).forEach(([l,v])=>['album','tabS','tabB','picN','picDone','drag','need','wait','extra','gotPc','gotPc2','putPc','lockB','dragB','doneB','goB','coll','mvIn','mvLeft','noMoves','boom','gA','gi','gc','gl','gm','gx','gb','albAll','how','seeB'].forEach((k,i)=>T[l][k]=v[i]));
+const KA='puzzly-album-v1',PN=8,NP=8,PC=4,PW=125,PH=150,FULL=(1<<PN)-1;
 const art=i=>`art/${i+1}.webp`,ink=i=>`art/${i+1}-line.webp`;   // ink: the same picture as a black line drawing
 /* where picture i sits in the big one: [column, row] */
 const POS=[[0,3],[1,3],[1,2],[0,2],[0,1],[1,1],[1,0],[0,0]];
@@ -2704,11 +2705,15 @@ const shuf=n=>{const a=[...Array(n).keys()];for(let i=n;--i>0;){const j=Math.ran
 /* o: the order of the pictures; q: the order of the pieces, by place in o; d: pieces put in place (bits), the same way; b: pictures put in the big one (bits) */
 const AL=(()=>{
  const o=ld(KA,null),perm=(a,n)=>Array.isArray(a)&&a.length===n&&new Set(a).size===n&&a.every(v=>v>=0&&v<n);
- if(o&&perm(o.o,NP)&&Array.isArray(o.q)&&o.q.length===NP&&o.q.every(a=>perm(a,PN))&&Array.isArray(o.d)&&o.d.length===NP)return o;
- const a={o:shuf(NP),q:Array.from({length:NP},()=>shuf(PN)),d:Array(NP).fill(0),b:0};sv(KA,a);return a;
+ const ok=o&&perm(o.o,NP)&&Array.isArray(o.q)&&o.q.length===NP&&Array.isArray(o.d)&&o.d.length===NP;
+ if(ok&&o.q.every(a=>perm(a,PN)))return o;
+ /* saved when a picture had ten pieces: finished pictures stay finished, the one being put together goes back to loose pieces */
+ const was=ok&&o.q.every(a=>perm(a,10)),a={o:was?o.o:shuf(NP),q:Array.from({length:NP},()=>shuf(PN)),d:Array.from({length:NP},(_,i)=>was&&o.d[i]===1023?FULL:0),b:was?o.b:0};sv(KA,a);return a;
 })();
 const pcGot=i=>PRG.lv[i]>0,cleared=()=>LV.reduce((a,_,i)=>a+(pcGot(i)?1:0),0);
-const loose=i=>AL.q[i].slice(0,Math.max(0,cleared()-i*PN)).filter(p=>!(AL.d[i]>>p&1));
+/* pieces won: how many level i gives, and all of them so far */
+const pcsOf=i=>(i+1)%3?1:2,pieces=()=>LV.reduce((a,_,i)=>a+(pcGot(i)?pcsOf(i):0),0);
+const loose=i=>AL.q[i].slice(0,Math.max(0,pieces()-i*PN)).filter(p=>!(AL.d[i]>>p&1));
 const picFull=i=>AL.d[i]===FULL,curPic=()=>{const i=AL.d.findIndex(v=>v!==FULL);return i<0?NP:i};
 const bigLoose=()=>AL.o.filter((p,i)=>picFull(i)&&!(AL.b>>p&1)),bigFull=()=>AL.b===(1<<NP)-1;
 /* what waits to be put in place: jigsaw pieces (small), and with them the finished pictures not yet in the big one (looseN) */
@@ -2723,7 +2728,7 @@ function jside(x,y,X,Y,nx,ny){
 }
 /* the outline of piece i (0-9, five across, two down); neighbours share the same knob, which side it leans to alternates */
 const JP=Array.from({length:PN},(_,i)=>{
- const c=i%5,r=i/5|0,x=c*PW,y=r*PH,X=x+PW,Y=y+PH,v=k=>k<1||k>4?0:(k+r)%2?1:-1,h=r0=>r0===1?(c%2?1:-1):0;
+ const c=i%PC,r=i/PC|0,x=c*PW,y=r*PH,X=x+PW,Y=y+PH,v=k=>k<1||k>=PC?0:(k+r)%2?1:-1,h=r0=>r0===1?(c%2?1:-1):0;
  return`M${x} ${y}${jside(x,y,X,y,0,h(r))}${jside(X,y,X,Y,v(c+1),0)}${jside(X,Y,x,Y,0,h(r+1))}${jside(x,Y,x,y,v(c),0)}Z`;
 });
 /* what the Collection shows: 0 the shelf, 1 the picture being put together, 2 the eight put together into one */
@@ -2741,13 +2746,13 @@ function picSVG(i,nw=-1){
 const KN=26;
 function pcSVG(i,p){
  const id='jc'+ ++jid;
- return`<svg class="jpc" viewBox="${p%5*PW-KN} ${(p/5|0)*PH-KN} ${PW+2*KN} ${PH+2*KN}" aria-hidden="true"><clipPath id="${id}"><path d="${JP[p]}"/></clipPath>${jimg(i,` clip-path="url(#${id})"`)}<path class="o" d="${JP[p]}"/></svg>`;
+ return`<svg class="jpc" viewBox="${p%PC*PW-KN} ${(p/PC|0)*PH-KN} ${PW+2*KN} ${PH+2*KN}" aria-hidden="true"><clipPath id="${id}"><path d="${JP[p]}"/></clipPath>${jimg(i,` clip-path="url(#${id})"`)}<path class="o" d="${JP[p]}"/></svg>`;
 }
 /* the one made of all eight: the pictures put in so far, over its dark shape */
 const bigHTML=(nw=-1)=>{return`<div class="bgp ${bigFull()?'all':'dark'}">${Array.from({length:NP},(_,k)=>{const p=POS.findIndex(([c,r])=>r*2+c===k),on=AL.b>>p&1;return`<div class="${on?'on':''}${p===nw?' new':''}">${on?`<img src="${art(p)}" alt="">`:''}</div>`}).join('')}</div>`};
 function renderAlbum(nw=-1){
  if(AD)albDrop();
- const n=curPic(),done=n===NP,c=cleared(),all=bigFull(),name=all?t('tabB'):'???';if(VW===1&&done)VW=2;
+ const n=curPic(),done=n===NP,c=pieces(),all=bigFull(),name=all?t('tabB'):'???';if(VW===1&&done)VW=2;
  const extra=c>NP*PN?`<p class="asay">${t('extra',{n:c-NP*PN})}</p>`:'';let h='';
  if(!VW){
   /* one compact card for a set of pictures; more sets can go under it */
@@ -2782,7 +2787,7 @@ $('album').addEventListener('pointerdown',e=>{
  const u=big?1:bd.width/500,w=big?bd.width/2:(PW+2*KN)*u,h=big?bd.height/4:(PH+2*KN)*u;
  /* drawn afresh: the copy left in the tray is hidden, and a hidden copy's clip path would hide this one too */
  f.innerHTML=big?el.innerHTML:pcSVG(curPic(),p);f.style.cssText=`width:${w}px;height:${h}px;transition:none`;f.hidden=false;el.classList.add('drag');
- const c=big?[bd.left+(POS[p][0]+.5)*w,bd.top+(POS[p][1]+.5)*h]:[bd.left+(p%5+.5)*PW*u,bd.top+((p/5|0)+.5)*PH*u];
+ const c=big?[bd.left+(POS[p][0]+.5)*w,bd.top+(POS[p][1]+.5)*h]:[bd.left+(p%PC+.5)*PW*u,bd.top+((p/PC|0)+.5)*PH*u];
  AD={id:e.pointerId,el,p,big,w,h,c,near:big?h*.6:PW*u*.45,x:e.clientX,y:e.clientY,k0:r.width/w,ox:r.left+r.width/2-e.clientX,oy:r.top+r.height/2-e.clientY,lift:e.pointerType==='mouse'?0:-(h/2+(big?54:40)),t0:performance.now(),raf:0};
  SND.pick();buzz(10);albLoop();
 });
@@ -2825,7 +2830,7 @@ function renderLevels(){
  $('lalb').innerHTML=`${ic('i-pic')}<span>${t('album')}<small>${albSub()}</small></span>${looseN()?`<b class="bdg">${looseN()}</b>`:''}`;
  const cur=LV.findIndex((_,i)=>!pcGot(i));
  $('lvgrid').innerHTML=LV.map((L,i)=>{const got=pcGot(i),open=got||i===0||pcGot(i-1);
-  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}${HARD(i)?`<em>${t('hard')}</em>`:''}<svg class="${got?'':'no'}"><use href="#piece"/></svg></span>${mini(L)}<span class="lvg">${L.g.map(([k,n])=>`<span>${goalIc(k)}${fmt(n)}</span>`).join('')}</span>${open?'':`<svg class="lk"><use href="#i-lock"/></svg>`}</button>`}).join('');
+  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}<span class="lps${got?'':' no'}">${'<svg><use href="#piece"/></svg>'.repeat(pcsOf(i))}</span></span>${mini(L)}<span class="lvg">${L.g.map(([k,n])=>`<span>${goalIc(k)}${fmt(n)}</span>`).join('')}</span>${open?'':`<svg class="lk"><use href="#i-lock"/></svg>`}</button>`}).join('');
 }
 function renderPlay(anim){mood();drawBoard();drawTray(anim);hud()}
 function rerender(){if(SCR==='home')renderHome();else if(SCR==='levels')renderLevels();else if(SCR==='album')renderAlbum();else if(S){drawBoard();drawTray(false);hud();wpk()}}
@@ -2911,7 +2916,7 @@ function startGame(mode,lv=0){
 /* what this level asks for, in words; shown at the start and when the goals above the board are tapped */
 function lvToast(){
  if(!S||S.mode!=='level'||SCR!=='play')return;const L=LV[S.lv],bd=rel($('board'));hush('.toast');
- fxEl('toast lvt',`<b>${t('level')} ${S.lv+1}${HARD(S.lv)?`<em>${t('hard')}</em>`:''}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.mv?`<span class="mvn">${t('mvIn',{n:L.mv})}</span>`:''}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
+ fxEl('toast lvt',`<b>${t('level')} ${S.lv+1}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.mv?`<span class="mvn">${t('mvIn',{n:L.mv})}</span>`:''}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
 }
 function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid)||g.mode==='level'&&!g.gp)return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
 function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go('home')}
