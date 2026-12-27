@@ -174,11 +174,11 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .big.v{--b1:#ffb36a;--b2:#f4702a;--b3:#9a3a0c;--bt:#fff}
 .bdg{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#e5233d;color:#fff;font:800 18px/1 var(--f);box-shadow:0 0 0 3px #fff}
 /* the list shows LPG levels at a time, all on one screen; the tabs above it turn the page. The side padding leaves room for the glow of the current level */
-.lvt{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:5px;border-radius:18px;background:#00000038}
-.lvt button{position:relative;height:38px;border-radius:13px;font:800 16px/1 var(--f);color:var(--ink2);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px}
-.lvt svg{width:17px;height:17px;color:#7be07a}
-.lvt .on{background:linear-gradient(var(--pn1),var(--pn2));color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--pnb)}
-.lvt .here::after{content:'';position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.lvtabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:5px;border-radius:18px;background:#00000038}
+.lvtabs button{position:relative;height:38px;border-radius:13px;font:800 16px/1 var(--f);color:var(--ink2);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px}
+.lvtabs svg{width:17px;height:17px;color:#7be07a}
+.lvtabs .on{background:linear-gradient(var(--pn1),var(--pn2));color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--pnb)}
+.lvtabs .here::after{content:'';position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
 #lvgrid{width:calc(100% + 12px);flex:1;min-height:0;max-height:614px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:9px 7px;margin-top:4px;padding:8px 6px}
 .lvc{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:20px minmax(0,1fr) 17px;justify-items:center;align-items:center;gap:4px;padding:6px 4px 7px;border-radius:16px;background:linear-gradient(var(--pn1),var(--pn2));border:2.5px solid var(--pnb);box-shadow:0 4px 0 #0000003a;color:var(--ink);transition:transform .12s}
 .lvh{font:800 19px/1 var(--f)}
@@ -1000,7 +1000,7 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
   <section id="levels" class="scr" hidden>
    <div class="top"><button class="ib" data-act="back" data-tl="home"><svg><use href="#i-back"/></svg></button><h1 class="ttl" data-t="levels">Levels</h1><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div>
    <div class="lvs"><div class="pill"><svg><use href="#flag"/></svg><span id="lpcs">0/100</span></div><button class="big v" data-act="album" id="lalb"></button></div>
-   <div class="lvt" id="lvt"></div>
+   <div class="lvtabs" id="lvtabs"></div>
    <div id="lvgrid"></div>
   </section>
   <section id="album" class="scr" hidden>
@@ -2857,7 +2857,7 @@ function renderLevels(){
  $('lpcs').textContent=`${cleared()}/${LV.length}`;
  $('lalb').innerHTML=`${ic('i-pic')}<span>${t('album')}<small>${albSub()}</small></span>${looseN()?`<b class="bdg">${looseN()}</b>`:''}`;
  const cur=LV.findIndex((_,i)=>!pcGot(i));
- $('lvt').innerHTML=Array.from({length:Math.ceil(LV.length/LPG)},(_,p)=>{const a=p*LPG,b=Math.min(LV.length,a+LPG),all=LV.slice(a,b).every((_,k)=>pcGot(a+k));
+ $('lvtabs').innerHTML=Array.from({length:Math.ceil(LV.length/LPG)},(_,p)=>{const a=p*LPG,b=Math.min(LV.length,a+LPG),all=LV.slice(a,b).every((_,k)=>pcGot(a+k));
   return`<button class="${p===LP?'on':cur>=a&&cur<b?'here':''}" data-act="lvp" data-k="${p}" aria-pressed="${p===LP}" aria-label="${t('levels')} ${a+1}–${b}">${all?ic('i-check'):''}${a+1}–${b}</button>`}).join('');
  $('lvgrid').innerHTML=LV.slice(LP*LPG,(LP+1)*LPG).map((L,k)=>{const i=LP*LPG+k,got=pcGot(i),open=got||i===0||pcGot(i-1);
   return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}</span>${open?`${mini(L)}<span class="lvg">${L.g.map(([k])=>goalIc(k)).join('')}</span>`:'<svg class="lk"><use href="#i-lock"/></svg>'}${got?'<svg class="dn"><use href="#i-check"/></svg>':''}</button>`}).join('');
