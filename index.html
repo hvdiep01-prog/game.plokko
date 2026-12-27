@@ -228,10 +228,10 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .slot{display:grid;place-items:center;border-radius:20px;background:none;touch-action:none;cursor:grab}
 .pc{display:grid;pointer-events:none;animation:pin .45s cubic-bezier(.3,1.6,.5,1) backwards}
 /* the pieces waiting in the tray cast a hard shadow down and to the right on the background, so they stand off it in every world */
-#tray .pc{filter:drop-shadow(4px 4px 0 #0000004d)}
+#tray .slot:not(.dragging) .pc{filter:drop-shadow(4px 4px 0 #0000004d)} /* not while the piece is lifted: Safari keeps drawing the shadow of a hidden piece, an L-shaped line left in the empty slot */
 @keyframes pin{from{transform:translateY(40px) scale(.3);opacity:0}}
 .pc .cell{width:24px;height:24px;padding:.45px}
-.slot.dragging .pc{visibility:hidden}
+.slot.dragging .pc{visibility:hidden;opacity:0;filter:none}
 #float{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:grid;transform-origin:0 0;filter:drop-shadow(0 12px 12px #0007);will-change:transform}
 #float .cell{width:var(--cs);height:var(--cs);padding:var(--pad)}
 /* first-time tutorial: a card over the top bar, a marked gap on the board, a moving hint */
