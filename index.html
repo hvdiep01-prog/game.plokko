@@ -159,8 +159,7 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 /* home */
 .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
 .logo{display:flex;font:800 90px/1 var(--f);margin-bottom:6px}
-.logo span{display:inline-block;color:var(--c);text-shadow:4px 0 var(--lo),-4px 0 var(--lo),0 4px var(--lo),0 -4px var(--lo),3px 3px var(--lo),-3px 3px var(--lo),3px -3px var(--lo),-3px -3px var(--lo),0 10px 0 color-mix(in srgb,var(--c),#000 45%),0 14px 20px #0006;animation:bob 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.22s)}
-@keyframes bob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -10px;rotate:3deg}}
+.logo span{display:inline-block;color:var(--c);text-shadow:4px 0 var(--lo),-4px 0 var(--lo),0 4px var(--lo),0 -4px var(--lo),3px 3px var(--lo),-3px 3px var(--lo),3px -3px var(--lo),-3px -3px var(--lo),0 10px 0 color-mix(in srgb,var(--c),#000 45%),0 14px 20px #0006}
 #hmasw{animation:float 3s ease-in-out infinite;cursor:pointer}
 @keyframes float{50%{translate:0 -12px}}
 #hmas{width:170px;height:170px;filter:drop-shadow(0 8px 10px #0005)}
@@ -622,7 +621,7 @@ body.lite .lfx .lfh{filter:none}
 body.lite .pr .o i{text-shadow:0 var(--dp) 0 var(--o)}
 body.lite .ban .big1{filter:drop-shadow(0 6px 0 #6b2a00);animation:none}
 body.lite .sp{text-shadow:0 3px 0 #0008}
-@media(prefers-reduced-motion:reduce){.lights i,.eq b{animation:none!important}.logo span,#hmasw,.rays,.shk1,.shk2,.shk3,.pr i,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.lights i,.eq b{animation:none!important}#hmasw,.rays,.shk1,.shk2,.shk3,.pr i,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
 /* ---------- Default theme, play screen: the worlds. Each time the board is cleared completely another one comes (Default's own look, then these),
    changing the background, the blocks (their look and colours) and the board (see below); the buttons and text stay Default's (a light world
    only darkens them). No world's background moves. body[data-world] is set
@@ -733,7 +732,7 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
 
 /* ---------- logo: PLOKKO chữ IN HOA 3D nhiều màu + dòng BLOCK PUZZLE một màu ---------- */
 /* Plokko logo: CAPITAL letters drawn as SVG shapes with a 3D filter (smooth dark side, puffy face, glossy spots).
-   Each letter is its own <span class="lt"> so it can bob on its own without redrawing the filter. */
+   Each letter is its own <span class="lt">, set on a gentle arc; the letters stand still. */
 #logo.sx{position:relative;isolation:isolate;display:flex;align-items:flex-end;line-height:1;gap:0;margin-bottom:var(--mb,18px)}
 /* gentle arc: the letters rise toward the middle */
 #logo.sx>.lt{rotate:var(--ar,0deg);top:var(--at,0px)}
@@ -743,14 +742,13 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
 #logo.sx>.lt:nth-child(4){--ar:2deg;--at:0px}
 #logo.sx>.lt:nth-child(5){--ar:5.5deg;--at:4px}
 #logo.sx>.lt:nth-child(6){--ar:9deg;--at:11px}
-#logo.sx>.lt{position:relative;display:block;margin-left:var(--ov,-6px);text-shadow:none;animation:sxbob 9s ease-in-out infinite;animation-delay:calc(var(--i)*-1s)}
+#logo.sx>.lt{position:relative;display:block;margin-left:var(--ov,-6px);text-shadow:none} /* the letters stand still */
 #logo.sx>.lt:first-child{margin-left:0}
 #logo.sx>.lt svg{display:block;overflow:visible;width:auto}
 #logo.sx .s1{stop-color:color-mix(in srgb,var(--k,var(--c)),#fff 40%)}
 #logo.sx .s2{stop-color:var(--k,var(--c))}
 #logo.sx .s3{stop-color:color-mix(in srgb,var(--k,var(--c)),#000 12%)}
 #logo.sx>.lgdefs{position:absolute;width:0;height:0;overflow:hidden}
-@keyframes sxbob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 
 /* the line under the word: BLOCK PUZZLE in one colour (--tc) */
 #logo.sx{--mb:46px;--tc:var(--acc);top:-72px}
@@ -761,7 +759,6 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
 #logo.sx .t1{stop-color:color-mix(in srgb,var(--tc),#fff 40%)}
 #logo.sx .t2{stop-color:var(--tc)}
 #logo.sx .t3{stop-color:color-mix(in srgb,var(--tc),#000 12%)}
-@media(prefers-reduced-motion:reduce){#logo.sx>.lt{animation:none!important}}
 /* PLOKKO letter colours (same on every theme): red, blue, yellow, pink, orange, purple */
 #logo.sx>.lt:nth-child(1){--k:#FF4545}#logo.sx>.lt:nth-child(2){--k:#2F8CFF}#logo.sx>.lt:nth-child(3){--k:#FFC21A}#logo.sx>.lt:nth-child(4){--k:#FF4FA8}#logo.sx>.lt:nth-child(5){--k:#FF7A1A}#logo.sx>.lt:nth-child(6){--k:#B05CFF}
 
