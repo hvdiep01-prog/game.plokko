@@ -4,7 +4,8 @@
    Videos and video sites (YouTube, TikTok…) are never kept: they always come from the network.
    Change VERSION when files are removed or renamed, so old caches are cleared. */
 const VERSION = 'puzzly-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png',
+  ...Array.from({ length: 24 }, (_, k) => k + 1).flatMap(i => [`./art/${i}.webp`, `./art/${i}-line.webp`]), './art/dragon-shadow.webp', './art/phoenix-shadow.webp', './art/tree-shadow.webp'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
