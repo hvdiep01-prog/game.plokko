@@ -218,6 +218,7 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 #play .srow:has(#sub:not(:empty)){height:76px}
 #play .srow #sub{margin-top:2px}
 #play .info{height:28px}
+#play.nogoal .info{display:none} /* Classic has no goal bar: just the score, then the board */
 .frame{position:relative;padding:8px;border-radius:22px;background:linear-gradient(var(--fr1),var(--fr2));box-shadow:0 0 0 3px var(--fre),0 12px 30px #0007,inset 0 2px 0 #ffffff33}
 #board{position:relative;display:grid;grid-template-columns:repeat(8,48px);grid-template-rows:repeat(8,48px);background:var(--bd);border-radius:3px;touch-action:none}
 /* the gap between blocks is 3 screen pixels across and down alike (1 on the top/left of a cell, 2 on the bottom/right); --u is one screen pixel, set by fit() */
@@ -639,10 +640,10 @@ body[data-world=sand] #play .b:not(.wb)::before,body[data-world=sand] #float .b:
 body[data-world=sand] #play .b:not(.wb)::after,body[data-world=sand] #float .b::after,body[data-world=sand] #thint .b::after,#wpick .wo[data-w=sand] .b.wb::after{content:'';width:auto;height:auto;inset:38%;border-radius:50%;border:1.5px solid #2a10066b;background:none;box-shadow:1px 1px 0 #ffffff40}
 /* ---------- the worlds that have a material of their own (TOUR k:'m'): their own blocks, a still picture behind, their own board and frame,
    their own score colour, break pieces and line preview. Ours are Vietnamese crafts ---------- */
-/* Lacquer (sơn mài): a plain black-red lacquer background with a deep red glow behind the board; gold lives on the frame and the blocks */
-:root{--ws-lacquer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 800' preserveAspectRatio='xMidYMax slice'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='%232e0907'/><stop offset='.55' stop-color='%231c0504'/><stop offset='1' stop-color='%230e0302'/></linearGradient><radialGradient id='h'><stop stop-color='%237a1a10' stop-opacity='.45'/><stop offset='1' stop-color='%237a1a10' stop-opacity='0'/></radialGradient><linearGradient id='d' x2='0' y2='1'><stop stop-color='%233a0d08'/><stop offset='1' stop-color='%23140403'/></linearGradient></defs><rect width='420' height='800' fill='url(%23g)'/><ellipse cx='210' cy='330' rx='300' ry='260' fill='url(%23h)'/></svg>")}
-body[data-world=lacquer]{background:#1a0504}
-body[data-world=lacquer] #app,#wpick .wo[data-w=lacquer]{background:var(--ws-lacquer) center bottom/cover no-repeat,#1a0504}
+/* Lacquer (sơn mài): a plain warm cinnabar-red lacquer background, a brighter glow behind the board; gold lives on the frame and the blocks */
+:root{--ws-lacquer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 800' preserveAspectRatio='xMidYMax slice'><defs><linearGradient id='g' x2='0' y2='1'><stop stop-color='%237a1c14'/><stop offset='.55' stop-color='%235e1510'/><stop offset='1' stop-color='%233e0d0a'/></linearGradient><radialGradient id='h'><stop stop-color='%23b02c1c' stop-opacity='.5'/><stop offset='1' stop-color='%23b02c1c' stop-opacity='0'/></radialGradient></defs><rect width='420' height='800' fill='url(%23g)'/><ellipse cx='210' cy='330' rx='300' ry='260' fill='url(%23h)'/></svg>")}
+body[data-world=lacquer]{background:#3e0d0a}
+body[data-world=lacquer] #app,#wpick .wo[data-w=lacquer]{background:var(--ws-lacquer) center bottom/cover no-repeat,#3e0d0a}
 /* blocks: polished lacquer with a gold rim, a gold inlay square and a mirror shine; the ivory ones are eggshell inlay (khảm trứng) with its fine cracks */
 body[data-world=lacquer] #play .b:not(.wb),body[data-world=lacquer] #float .b,body[data-world=lacquer] #thint .b,#wpick .wo[data-w=lacquer] .b.wb{--lq:radial-gradient(130% 100% at 28% 18%,color-mix(in srgb,var(--c),#fff 22%),var(--c) 48%,color-mix(in srgb,var(--c),#000 38%));border:0;background:var(--lq);box-shadow:inset 0 0 0 1.5px #f0cb6c,inset 0 0 0 2.5px #00000066,0 0 0 1px #140302e6}
 body[data-world=lacquer] #play .b:not(.wb)::before,body[data-world=lacquer] #float .b::before,body[data-world=lacquer] #thint .b::before,#wpick .wo[data-w=lacquer] .b.wb::before{content:'';width:auto;height:auto;inset:17%;border:1.5px solid #e6bf60;background:none;box-shadow:0 0 0 1px #00000040,inset 0 0 0 1px #00000040}
@@ -2092,6 +2093,7 @@ function hud(){
  hp.innerHTML=m==='level'?`${ic('flag')}<span>${t('level')} ${S.lv+1}</span>`:m==='daily'?`${ic('i-cal')}<span>${dayLabel(S.day)}</span>`:`${ic('crown')}<span>${fmt(Math.max(PRG.best[m],S.score))}</span>`;
  hp.classList.toggle('rec',!!S.rb&&(m==='classic'||m==='rush'));
  const easy=m==='classic'&&S.score<CG,goal=m==='classic'?(easy?CG:PRG.best.classic):goalOf();
+ $('play').classList.toggle('nogoal',m==='classic');
  $('bar').style.width=(goal?Math.min(100,S.score/goal*100):100)+'%';
  /* Classic: once the bar is heading for the record and the score gets there, the bar fades away (its room stays, so nothing moves) */
  $('bar').parentNode.classList.toggle('gone',m==='classic'&&!easy&&S.score>=PRG.best.classic);
