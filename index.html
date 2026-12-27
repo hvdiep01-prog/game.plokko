@@ -468,32 +468,14 @@ body[data-skin=pastel] .beam{mix-blend-mode:normal}
 @keyframes beam{from{opacity:1;transform:scale(1,.4)}to{opacity:0;transform:scale(1,1.7)}}
 @keyframes beamv{from{opacity:1;transform:scale(.4,1)}to{opacity:0;transform:scale(1.7,1)}}
 .pr{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center}
-.pr .rays{position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rw);margin:calc(var(--rw)/-2) 0 0 calc(var(--rw)/-2);border-radius:50%;background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 15%,transparent);mask:radial-gradient(closest-side,#000 15%,transparent);animation:spin 4s linear infinite,raysIn var(--dur) ease-out forwards}
 @keyframes spin{to{rotate:360deg}}
 @keyframes raysIn{0%{opacity:0;scale:.2}15%{opacity:1;scale:1}75%{opacity:.9}100%{opacity:0;scale:1.3}}
-.pr .wd{position:relative;display:inline-block;font:800 var(--z)/1 var(--f);animation:prA var(--dur) cubic-bezier(.2,1,.3,1) forwards}
+.pr .wd{position:relative;display:inline-block;animation:prA var(--dur) cubic-bezier(.2,1,.3,1) forwards}
 @keyframes prA{0%{scale:.3;opacity:0}12%{scale:1.15;opacity:1}22%{scale:1}78%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -60px;scale:1.05}}
-.pr.wob .wd{animation:prA var(--dur) cubic-bezier(.2,1,.3,1) forwards,wob .5s ease-in-out 3 alternate}
 @keyframes wob{from{rotate:-4deg}to{rotate:4deg}}
-.pr .o{position:absolute;left:0;top:0;width:100%}
-.pr .f{position:relative;display:block}
-.pr i{font-style:normal;display:inline-block}
-.pr .o i{color:var(--o);-webkit-text-stroke:var(--sw) var(--o);text-shadow:0 var(--dp) 0 var(--o),0 0 var(--gw) var(--gc)}
-.pr .f i{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.pr.let i{animation:letIn .55s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(var(--i)*45ms)}
-@keyframes letIn{from{translate:0 -40px;scale:.2;opacity:0}}
-.t1{--g:linear-gradient(#fff,#d6ecff);--o:#2f55d4;--sw:7px;--dp:3px;--gw:0px;--gc:transparent;--dur:1s}
-.t2{--g:linear-gradient(#e6ffff,#5ee7ff 55%,#14a5e8);--o:#0b3f8f;--sw:8px;--dp:4px;--gw:16px;--gc:#2ec7ff;--dur:1.15s}
-.t3{--g:linear-gradient(#fffbd0,#ffd84a 45%,#ff9a00);--o:#8a3300;--sw:9px;--dp:5px;--gw:22px;--gc:#ffb02e;--dur:1.3s;--rw:250px;--rc:#ffd84a44}
-.t4{--g:linear-gradient(#ffe3f8,#ff6ae0 45%,#9b3cff);--o:#3f0b72;--sw:10px;--dp:5px;--gw:26px;--gc:#ff5ad8;--dur:1.45s;--rw:320px;--rc:#ff9af044}
-.t5{--o:#1e0838;--sw:10px;--dp:6px;--gw:30px;--gc:#ffffffaa;--dur:1.65s;--rw:380px;--rc:#ffffff3a}
-.t5 .f i{background:linear-gradient(#fff,hsl(var(--h) 100% 64%) 45%,hsl(var(--h) 100% 42%));-webkit-background-clip:text;background-clip:text}
-.t6{--g:linear-gradient(100deg,#ffe57a 0%,#ffc21f 25%,#fff 42%,#ffb300 58%,#ff8c00 100%);--o:#6b2a00;--sw:11px;--dp:6px;--gw:34px;--gc:#ffd24a;--dur:2s;--rw:440px;--rc:#fff3a044}
-.t6 .f i{background-size:250% 100%;animation:letIn .55s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*45ms) backwards,shine 1.6s linear infinite}
-@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
-.pr .s2{display:block;font:800 22px/1.2 var(--f);color:#fff;text-shadow:0 2px 0 #6b2a00,0 0 10px #ffb300;margin-top:6px}
-/* "Combo xN" sits in the same block, under the praise word, so the two never cross */
-.pr .cbl{display:block;margin-top:8px;font:800 30px/1 var(--f);color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
+.pr .s2{display:block;font:800 26px/1.2 var(--f);color:#fff;text-shadow:0 2px 0 #6b2a00,0 0 10px #ffb300}
+/* "Combo xN" sits in the same block, under the bonus, so the two never cross */
+.pr .cbl{display:block;margin:4px 0;font:800 30px/1 var(--f);color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
 .pr .cbl.cbx{font-size:42px;color:#ffd83a;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 4px 0 #000}
 .pr .cbl.cbred{color:#ff4a4a}
 .pr .cbl.cbpur{color:#c56cff}
@@ -886,14 +868,13 @@ body[data-dark="1"] .skin[data-k=glass]{background:radial-gradient(75% 55% at 12
 
 /* light effects (Settings, or turned on by itself when effects make frames slow): no spinning rays, flashes or wide glows,
    half the floating background shapes and snowflakes; the particles are thinned out in P() */
-body.lite :is(.pr,.ban) .rays,body.lite .flash,body.lite .lfx :is(.lfo,.lfi){display:none}
+body.lite .ban .rays,body.lite .flash,body.lite .lfx :is(.lfo,.lfi){display:none}
 body.lite .lfx .lfh{filter:none}
-body.lite .pr .o i{text-shadow:0 var(--dp) 0 var(--o)}
 body.lite .ban .big1{filter:drop-shadow(0 6px 0 #6b2a00);animation:none}
 body.lite .sp{text-shadow:0 3px 0 #0008}
 body.lite :is(#bgfx .fl,#snow i):nth-child(2n){display:none}
 body.lite :is(#bgfx .fl,#snow i){box-shadow:none!important}
-@media(prefers-reduced-motion:reduce){.lights i,.hue.auto::before,.eq b,.gsq::after,#gwp.auto,.gau i{animation:none!important}.gsq{translate:none!important}#bgfx,#snow{display:none!important}.logo span,#hmasw,.rays,.shk1,.shk2,.shk3,.pr i,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.lights i,.hue.auto::before,.eq b,.gsq::after,#gwp.auto,.gau i{animation:none!important}.gsq{translate:none!important}#bgfx,#snow{display:none!important}.logo span,#hmasw,.rays,.shk1,.shk2,.shk3,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
 /* ---------- Default theme, play screen: the worlds. Each time the board is cleared completely the next one comes (Default's own look, then these),
    changing the background, the blocks (their look and colours) and the board (see below); the buttons and text stay Default's. body[data-world] is set
    only while playing in the Default theme. The rules name the game's own blocks (board, tray, the block being dragged, the hint), not the
@@ -2222,31 +2203,29 @@ function pullBurst(x,y,c,b){dbRing(x,y,b,b.z*.9);dbRing(x,y,b,b.z*.5,'#fff6c8d0'
 let LNS=null;
 function lineSpark(n){const L=LNS;if(DBK>=6&&!LT&&!worldNow()&&SET.skin!=='duo'&&SET.skin!=='mosaic')return true;if(PBK&&!LT&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ)return true;if(!L||!L.r.length||!(worldNow()||(DBK&&SET.skin!=='duo'&&SET.skin!=='mosaic')))return false;for(let i=0;i<n;i++){const r=L.r[i%L.r.length];P('st',r[0]+rnd(.08,.92)*r[2],r[1]+rnd(.15,.85)*r[3],{vx:0,vy:-rnd(.1,.3)*SC,g:0,s:rnd(.08,.13)*L.z,c:['#fff','#fff6a8','#aef'][i%3],vr:0,dc:rnd(.02,.03),cl:r})}return true}
 function sparkle(x,y,n,R){for(let i=0;i<n;i++){const a=rnd(0,6.28),d=rnd(.3,1)*R;P('st',x+Math.cos(a)*d,y+Math.sin(a)*d*.6,{vx:Math.cos(a)*.6,vy:-rnd(.3,1.2),g:0,s:rnd(5,10)*SC,c:['#fff','#fff6a8','#aef'][i%3],dc:rnd(.015,.025)})}}
-function confetti(x,y,n,pow){const pl=cpal();for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(2,pow)*SC;P('cf',x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s-4*SC,g:.18*SC,dr:.985,s:rnd(8,14)*SC,c:pl[i%7],vr:rnd(-.3,.3),dc:rnd(.008,.014)})}}
 function ring(x,y,R,c,w){P('rg',x,y,{g:0,R,s:w*SC,c,dc:.035,vr:0})}
 function firework(x,y){const c=cpal()[Math.random()*7|0];ring(x,y,90*SC,c,4);for(let i=0;i<28;i++){const a=i/28*6.28,s=rnd(3,6)*SC;P('sp',x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.06*SC,dr:.95,s:3*SC,c,dc:.022})}sparkle(x,y,6,40*SC);SND.pop()}
-function rain(n){const pl=cpal();for(let i=0;i<n;i++)setTimeout(()=>P('cf',rnd(0,innerWidth),-20,{vx:rnd(-1,1),vy:rnd(2,4)*SC,g:.05*SC,s:rnd(8,14)*SC,c:pl[i%7],vr:rnd(-.2,.2),dc:.006}),i*25)}
 
 /* ---------- on-stage effects ---------- */
 function rel(el){const r=el.getBoundingClientRect(),s=$('stage').getBoundingClientRect();return{x:(r.left-s.left)/SC,y:(r.top-s.top)/SC,w:r.width/SC,h:r.height/SC}}
 function fxEl(cls,html,x,y,ms){const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';$('fxl').appendChild(e);setTimeout(()=>e.remove(),ms);return e}
 const PRW=[[],['Good!','Nice!'],['Great!','Cool!','Sweet!'],['Excellent!','Awesome!','Brilliant!'],['Amazing!','Fantastic!','Superb!'],['Incredible!','Unbelievable!','Legendary!'],['Perfect!']];
-const PSZ=[0,40,48,56,62,68,76],PDUR=[0,1000,1150,1300,1450,1650,2000];
+const PDUR=[0,1000,1150,1300,1450,1650,2000];
 let lastW='';
 function pickWord(k){const ws=PRW[k].filter(w=>w!==lastW);return lastW=ws[Math.random()*ws.length|0]||PRW[k][0]}
 const tierOf=(n,c,pf)=>{if(pf)return 6;const p=n*1.2+(c-1)*.6;return p>=6?5:p>=4.5?4:p>=3?3:p>=1.8?2:1};
-/* the praise word, with "All Clear +500" and "Combo xN" under it, is one block: where it will sit is known before it shows,
-   so the score that pops up can keep clear of it (pBox), and a newer praise replaces the last one instead of landing on it */
-const pTxt=(w,k)=>k===6&&w!=='CLEAR!'?'PERFECT!':w;
-function pBox(w,k,c){const b=rel($('board')),txt=pTxt(w,k),z=Math.min(PSZ[k],390/(txt.length*.56)),y=b.y+b.h*.4,pad=z*.12+10;
- return{b,txt,z,y,top:y-z/2-pad,bot:y+z/2+(k===6?33:0)+(c>1?(c>=7?53:38):0)+pad}}
+/* what shows on the board after lines clear: "All Clear +500" (k 6) and "Combo xN"; nothing for an ordinary clear. The praise words themselves
+   are only spoken, not written. Where the block will sit is known before it shows, so the score that pops up can keep clear of it (cBox),
+   and a newer one replaces the last instead of landing on it */
+function cBox(k,c){
+ const h=(k===6?31:0)+(c>1?(c>=7?50:38):0);if(!h)return null;
+ const b=rel($('board')),y=b.y+b.h*.4;return{y,top:y-h/2-8,bot:y+h/2+8};
+}
 let praiseUntil=0;
-function praise(w,k,c=0){
- hush('.pr,.ban,.toast');
- const{b,txt,z,y}=pBox(w,k,c);
- const L=[...txt].map((ch,i)=>`<i style="--i:${i};--h:${(i*42+200)%360}">${ch}</i>`).join('');
- const e=fxEl(`pr t${k}${k>=3?' let':''}${k>=4?' wob':''}`,`${k>=3?'<div class="rays"></div>':''}<div class="wd" style="--z:${z}px"><span class="o" aria-hidden="true">${L}</span><span class="f">${L}</span>${k===6?'<span class="s2">All Clear +500</span>':''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,y-z/2,PDUR[k]+150);
- e.style.transform='translateX(-50%)';e.setAttribute('role','status');
+function callout(k,c,box){
+ hush('.pr,.ban,.toast');if(!box)return;
+ const b=rel($('board'));
+ fxEl('pr',`<div class="wd" style="--dur:${PDUR[k]}ms">${k===6?'<span class="s2">All Clear +500</span>':''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,box.y,PDUR[k]+150).setAttribute('role','status');
  praiseUntil=performance.now()+PDUR[k]*.8;
 }
 /* messages a newer one replaces fade out quickly instead of staying underneath it */
@@ -2255,15 +2234,16 @@ const SPZ=[28,34,42,54],SPR=[70,70,70,90];
 function scorePop(pts,x,y,box){
  const lv=pts<100?0:pts<300?1:pts<700?2:3,txt='+'+fmt(pts),h=SPZ[lv]*1.25,gap=8;let rise=SPR[lv];
  hush('.sp');
- if(box){const b=box.b,w=txt.length*SPZ[lv]*.56;x=Math.min(b.x+b.w-w/2-4,Math.max(b.x+w/2+4,x));
-  if(y+h/2+gap<=box.top){}                                   /* above the praise: rising takes it further away */
-  else if(y-h/2-gap>=box.bot)rise=Math.min(rise,y-h/2-gap-box.bot); /* below: rise only up to the praise */
+ const b=rel($('board')),w=txt.length*SPZ[lv]*.56;x=Math.min(b.x+b.w-w/2-4,Math.max(b.x+w/2+4,x));
+ if(box){
+  if(y+h/2+gap<=box.top){}                                   /* above the combo: rising takes it further away */
+  else if(y-h/2-gap>=box.bot)rise=Math.min(rise,y-h/2-gap-box.bot); /* below: rise only up to the combo */
   else if(box.bot+gap+h<=b.y+b.h){y=box.bot+gap+h/2;rise=0}    /* on it: just under it, where it stays */
   else y=box.top-gap-h/2;}                                    /* no room under it: just above it */
  const e=fxEl('sp l'+lv,txt,x,y,1600);e.style.setProperty('--rise',Math.max(0,rise)+'px');
  const s=$('stage').getBoundingClientRect(),X=s.left+x*SC,Y=s.top+y*SC;
  if(lv>=2&&!lineSpark(lv*4))sparkle(X,Y,lv*6,40*SC*lv);
- if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5);confetti(X,Y,24,7)}
+ if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5)}
  if(lv>=2)SND.coin();
  const sc=$('score');sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
 }
@@ -2279,14 +2259,13 @@ function tapFx(x,y){
  let h='';for(let i=0;i<5;i++){const a=i/5*6.28+rnd(-.3,.3),d=rnd(26,42)*Math.max(.6,SC);h+=`<i style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;background:${pl[Math.random()*7|0]}"></i>`}
  e.innerHTML=h;$('taps').appendChild(e);setTimeout(()=>e.remove(),600);
 }
-/* o.open: the Classic opening puzzle was wiped clean ("CLEAR!") - calmer: no fireworks, little confetti */
+/* o.open: the Classic opening puzzle was wiped clean ("CLEAR!") - calmer: no fireworks */
 function tierFx(k,o={}){
  const b=$('board').getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height*.4;
  if(k>=2&&!lineSpark(4+k*2))sparkle(X,Y,6+k*4,b.width*.32);
- if(k>=3){confetti(X,Y,o.open?18:14+k*8,5+k);shake(k>=5?3:k>=4?2:1)}
+ if(k>=3)shake(k>=5?3:k>=4?2:1);
  if(k>=4){ring(X,Y,b.width*.6,'#ffffff',6);flash(k>=5?.75:.45)}
  if(k>=5&&!o.open)for(let j=0;j<(k>=6?6:3);j++)setTimeout(()=>firework(b.left+b.width*rnd(.15,.85),b.top+b.height*rnd(.1,.6)),180+j*200);
- if(k>=6)rain(o.open?30:90);
 }
 function beams(rows,cols,c){
  const fr=$('frame'),cf=typeof c==='function'?c:()=>c;
@@ -2310,7 +2289,7 @@ function mileFx(v){
  const sc=$('score');sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
  const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px'; /* clear of the score while it swells to 1.5x */
  const s=sc.getBoundingClientRect(),X=s.left+s.width/2,Y=s.top+s.height/2;
- ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);confetti(X,Y,24,6);
+ ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);
  [84,88,91,96].forEach((m,i)=>bell(m,i*.07,.1,.5));SND.coin();
  buzz([30,40,30,40,90]);
 }
@@ -2318,7 +2297,7 @@ function mileFx(v){
 function bigMile(v){
  const b=rel($('board')),br=$('board').getBoundingClientRect(),txt=fmt(v),z=Math.min(100,390/(txt.length*.6));
  banner('bigm',`<div class="big1" style="--z:${z}px">${txt}</div><div class="stars">${ic('star')}${ic('star')}${ic('star')}</div>`,b.y+b.h*.42,2.6,560,'#fff3a050');
- flash(.8);shake(3);rain(130);ring(br.left+br.width/2,br.top+br.height*.42,br.width*.8,'#ffd84a',8);
+ flash(.8);shake(3);ring(br.left+br.width/2,br.top+br.height*.42,br.width*.8,'#ffd84a',8);
  for(let j=0;j<8;j++)setTimeout(()=>firework(rnd(.1,.9)*innerWidth,rnd(.1,.55)*innerHeight),150+j*200);
  SND.praise(6);setTimeout(()=>SND.win(),300);say(v.toLocaleString('en-US')+' points!',6);
  buzz([80,40,80,40,220]);
@@ -2328,7 +2307,7 @@ function recordFx(){
  const b=rel($('board')),br=$('board').getBoundingClientRect(),txt=t('newBest'),z=Math.min(64,380/(txt.length*.56));
  banner('rec',`<svg class="crn"><use href="#crown"/></svg><div class="big1" style="--z:${z}px">${txt}</div>`,b.y+b.h*.4,2.6,460,'#ffe46a44');
  const hp=$('hpill');hp.classList.remove('bump');void hp.offsetWidth;hp.classList.add('bump');
- rain(90);for(let j=0;j<3;j++)setTimeout(()=>firework(br.left+br.width*rnd(.15,.85),br.top+br.height*rnd(.1,.5)),250+j*260);
+ for(let j=0;j<3;j++)setTimeout(()=>firework(br.left+br.width*rnd(.15,.85),br.top+br.height*rnd(.1,.5)),250+j*260);
  SND.win();say('New record!',5);buzz([50,40,50,40,140]);
 }
 function scoreEvents(b,n){
@@ -2639,9 +2618,9 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
   cols.forEach(x=>pullBurst(br.left+(x+.5)*cs,br.top+br.height/2,cf,{v:true,z:cs,r:[br.left+x*cs,br.top,cs,br.height]}))},380)}
  SND.clear(n,S.combo);if(S.combo>1)SND.combo(S.combo);
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
- const cmb=S.combo,box=pBox(w,k,cmb);praiseUntil=performance.now()+140+PDUR[k]*.8;
- setTimeout(()=>{praise(w,k,cmb);SND.praise(k);tierFx(k,{open})},140);
- const b=box.b,m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;
+ const cmb=S.combo,box=cBox(k,cmb);if(box)praiseUntil=performance.now()+140+PDUR[k]*.8;
+ setTimeout(()=>{callout(k,cmb,box);SND.praise(k);tierFx(k,{open})},140);
+ const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;
  setTimeout(()=>scorePop(pts,px,py,box),60);
  mood('joy');
  setTimeout(()=>{if(SCR==='play'&&S&&!D)drawBoard()},420);
@@ -2663,7 +2642,7 @@ function runTimer(){
   if(S.left<=0){S.left=0;htime();timeUp()}else htime()},100);
 }
 function stopTimer(){clearInterval(tIv);tIv=0}
-function celebrate(){SND.win();mood('joy',2500);for(let k=0;k<6;k++)setTimeout(()=>firework(rnd(.15,.85)*innerWidth,rnd(.12,.4)*innerHeight),200+k*220);setTimeout(()=>rain(70),300)}
+function celebrate(){SND.win();mood('joy',2500);for(let k=0;k<6;k++)setTimeout(()=>firework(rnd(.15,.85)*innerWidth,rnd(.12,.4)*innerHeight),200+k*220)}
 const starsRow=st=>`<div class="est">${[0,1,2].map(i=>`<svg class="${i<st?'on':''}" style="--i:${i}"><use href="#star"/></svg>`).join('')}</div>`;
 function finish(kind){
  if(!S||S.phase==='done')return;
