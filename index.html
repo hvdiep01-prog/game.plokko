@@ -219,6 +219,7 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 #play .srow #sub{margin-top:2px}
 #play .info{height:28px}
 #play.nogoal .info{display:none} /* Classic has no goal bar: just the score, then the board */
+#play.nogoal .tray{margin-top:28px} /* the board moves up into the bar's room, the tray and the world picker stay where they were */
 .frame{position:relative;padding:8px;border-radius:22px;background:linear-gradient(var(--fr1),var(--fr2));box-shadow:0 0 0 3px var(--fre),0 12px 30px #0007,inset 0 2px 0 #ffffff33}
 #board{position:relative;display:grid;grid-template-columns:repeat(8,48px);grid-template-rows:repeat(8,48px);background:var(--bd);border-radius:3px;touch-action:none}
 /* the gap between blocks is 3 screen pixels across and down alike (1 on the top/left of a cell, 2 on the bottom/right); --u is one screen pixel, set by fit() */
