@@ -9,7 +9,7 @@
      so the game's background runs up behind them (black-translucent + viewport-fit=cover) and the game itself
      stays clear of the notch and the home bar (see #sap and fit()). -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#170d3a">
+<meta name="theme-color" content="#3d2fc4">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 svg{display:block}
 
 /* ---------- skins ---------- */
-body[data-skin=candy]{--bg1:#170d3a;--bg2:#3f2794;--bg3:#2a1666;--ink:#fff;--ink2:#cbbcff;--acc:#ffd21f;--fr1:#4c3b93;--fr2:#2a1d63;--fre:#120a30;--bd:#140b36;--gl:#ffffff10;--pn1:#3b2a86;--pn2:#22175a;--pnb:#6b55d6;--chip:#ffffff1c;--m1:#ff7ab8;--lo:#fff}
+body[data-skin=candy]{--bg1:#3d2fc4;--bg2:#4652cc;--bg3:#4570d4;--ink:#fff;--ink2:#dcdcff;--acc:#ffd21f;--fr1:#4447bd;--fr2:#272a86;--fre:#120f4c;--bd:#191a5a;--gl:#ffffff10;--pn1:#4a54d0;--pn2:#3338a8;--pnb:#8f9dff;--chip:#ffffff1c;--m1:#ff7ab8;--lo:#fff}
 
 body[data-skin=photo],body[data-skin=duo]{--bg1:#140e2c;--bg2:transparent;--bg3:transparent;--ink:#fff;--ink2:#eee6ff;--acc:#ffd21f;--fr1:#ffffff38;--fr2:#ffffff14;--fre:#00000070;--bd:#0d0a24c4;--gl:#ffffff16;--pn1:#2a1f5ef0;--pn2:#18113ef0;--pnb:#ffffff70;--chip:#0000005c;--m1:#ff7ab8;--lo:#fff}
 /* video mode: the video sits on top, the game below, in whatever theme is chosen */
@@ -119,7 +119,8 @@ body[data-skin=photo] .frame,body[data-skin=duo] .frame{-webkit-backdrop-filter:
 body[data-skin=photo] #score,body[data-skin=photo] #sub,body[data-skin=duo] #score,body[data-skin=duo] #sub{text-shadow:0 2px 6px #000c}
 #app{position:fixed;inset:0;height:var(--fh,auto);overflow:hidden;background:radial-gradient(130% 75% at 50% -5%,var(--bg2),transparent 70%),radial-gradient(90% 60% at 0 105%,var(--bg3),transparent 70%),var(--bg1)}
 #app::before,#app::after{content:'';position:absolute;inset:0;pointer-events:none}
-body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 100px,#fff,transparent),radial-gradient(2px 2px at 140px 50px,#ffe9a8,transparent),radial-gradient(1.2px 1.2px at 60px 150px,#fff,transparent);background-size:180px 180px;opacity:.55}
+/* the Default look's background: blue-violet at the top, lighter blue low down; plain, nothing moves */
+body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#3d2fc4,#4f8ade)}
 #dim{position:absolute;inset:0;background:#0009}
 
 /* ---------- stage & screens ---------- */
@@ -684,7 +685,7 @@ body[data-world] #app::before{display:none}
 #wpick .wo{position:relative;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:10px;display:grid;place-items:center;cursor:pointer;
  box-shadow:0 0 0 1.5px #ffffff45,0 3px 8px #0006;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
 #wpick .wo .b{width:17px;height:17px;pointer-events:none}
-#wpick .wo[data-w=def]{background:radial-gradient(120% 80% at 50% 0,#3f2794,transparent 75%),#170d3a}
+#wpick .wo[data-w=def]{background:linear-gradient(#3d2fc4,#4f8ade)}
 #wpick .wo[data-w=rnd]{background:linear-gradient(#0000004d,#0000004d),conic-gradient(from 30deg,#ff5f9e,#ffb84d,#ffe14d,#5fd068,#3cc9e8,#5b7dff,#a45cff,#ff5f9e)}
 #wpick .wo svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #0008)}
 #wpick .wo[aria-checked=true]{box-shadow:0 0 0 2.5px #fff,0 0 12px #ffffffa0,0 3px 8px #0006;transform:scale(1.12)}
@@ -1115,7 +1116,7 @@ function hueWorld(k){
  /* blocks: light to deep shades, the deepest still well above the board (black: silver to grey) */
  const p=(g?[90,80,71,63,55,48,41]:[86,77,68,59,51,43,36]).map((l,i)=>hslx(Math.round(h0+sh*i/6),g?10:s0,y?Math.round(l*.6+38):l)),b0=c(s,lb,-4);
  return{id:k,hue:1,k:'s',ic:2,pal:p,bg:`radial-gradient(95% 55% at 50% 40%,${c(s,lt+7)},transparent 72%),linear-gradient(${c(s,lt)},${b0})`,b0,
-  fr:[c(s*.8,lb+12),c(s*.8,lb-2),c(s*.7,g?5:8),c(s*.55,g?7:11),'#ffffff12'],lf:g?['#f4f6fa','#c3c9d6','#8e97aa']:[p[0],p[2],p[4]]}
+  fr:[c(s*.8,lb+12),c(s*.8,lb-2),c(s*.7,g?5:8),c(s*.55,g?7:11),'#ffffff12'],lf:g?['#f4f6fa','#c3c9d6','#8e97aa']:[p[0],p[2],p[4]],pn:[c(s*.85,lb+12),c(s*.85,lb),c(s*.75,Math.min(lt+26,78)),c(s*.5,90)]}
 }
 /* the worlds of the Default theme's play screen, besides Default's own look (world 0); SET.tri is the world now, kept from one game to the next.
    Two kinds, the way the big block games do it:
@@ -1125,19 +1126,19 @@ function hueWorld(k){
    l:1 a light world (sc: its score colour). lf: light, middle and deep colour of the preview round lines about to go (in place of the rainbow).
    ic: which colour of the palette the world's button shows. The colour worlds (hue) are made by hueWorld and named by CN */
 const TOUR=[
- {id:'wood',k:'m',ic:1,pal:['#c2553f','#d98a3d','#e0b84f','#7fa65a','#4b9a96','#4f72a8','#8a64a8'],lf:['#ffe2b0','#e8a560','#b9692c']},
- {id:'sand',k:'m',l:1,sc:'#7a3414',ic:2,pal:['#d4553f','#e98a3a','#f0c24a','#8fb35a','#3fa8a0','#4a78b8','#9a68b0'],lf:['#fff0c8','#f5c26a','#e07a3a']},
- {id:'lacquer',k:'m',ic:0,pal:['#c0392b','#d9a441','#efe4c8','#5a2a1b','#9c2222','#d9a441','#efe4c8'],lf:['#fff1b8','#f0c860','#c8902c']},
- {id:'ceramic',k:'m',l:1,sc:'#24509c',ic:1,pal:['#f3f0e7','#2d5bab','#86a9dd','#a9cdb9','#f3f0e7','#2d5bab','#86a9dd'],lf:['#e8f1ff','#7fb0ff','#2d5bab']},
- {id:'lantern',k:'m',ic:0,pal:['#e23b33','#f08a2c','#f5c542','#d9418f','#e23b33','#f08a2c','#f5c542'],lf:['#fff0b0','#ffb03a','#ff4a3a']},
- {id:'mint',k:'s',l:1,sc:'#1d6b4f',ic:0,pal:['#36b37e','#1f9e94','#86d46b','#36b37e','#1f9e94','#5fc48f','#86d46b'],bg:'linear-gradient(#c8f0dd,#9fdcc0)',b0:'#9fdcc0',fr:['#e9f8f0','#cdeedd','#8fd1b2','#b5e2cc','#e6f7ee'],lf:['#c4ffe6','#4fe0a8','#16b4a0']},
- {id:'peach',k:'s',l:1,sc:'#b0413a',ic:0,pal:['#f0655a','#f59e52','#e2507c','#f0655a','#f59e52','#ec8468','#e2507c'],bg:'linear-gradient(#ffe3d3,#ffc6b1)',b0:'#ffc6b1',fr:['#fff3ec','#ffe2d5','#f2a98f','#f6c9b8','#fff0e8'],lf:['#ffd6c0','#ff8a70','#f0507a']},
- {id:'sky',k:'s',l:1,sc:'#1d5aa3',ic:0,pal:['#3b7be0','#22b0d8','#f5bf3a','#3b7be0','#22b0d8','#5d98ee','#f5bf3a'],bg:'linear-gradient(#d4efff,#a6d8fb)',b0:'#a6d8fb',fr:['#f0f9ff','#dcefff','#8ec3ee','#bcdcf5','#ecf7ff'],lf:['#d8f2ff','#5ac8ff','#3b7be0']},
- {id:'lilac',k:'s',ic:0,pal:['#a98af5','#7b52e8','#ee86cc','#a98af5','#7b52e8','#c7aefc','#ee86cc'],bg:'linear-gradient(#c2adf0,#8f74d6)',b0:'#8f74d6',fr:['#7a5fc4','#5a43a0','#3a2878','#3e2c7c','#ffffff17'],lf:['#f3d8ff','#c79bff','#ff9ad8']},
- {id:'night',k:'s',ic:0,pal:['#4f86ea','#3ec3dc','#c7d4ea','#4f86ea','#3ec3dc','#7fa6f5','#c7d4ea'],bg:'radial-gradient(120% 70% at 50% 0,#1c2b5a,#0a1128 70%)',b0:'#0a1128',fr:['#22325f','#141f42','#0a0f24','#0b1129','#ffffff0f'],lf:['#d8ecff','#7cc4ff','#4f86ea']},
- {id:'coffee',k:'s',ic:0,pal:['#c98a4a','#ead6b6','#8a5434','#c98a4a','#ead6b6','#b2713c','#8a5434'],bg:'linear-gradient(#4a2e1f,#2a1810)',b0:'#2a1810',fr:['#6a4430','#43281a','#1e110a','#1d120b','#ffffff10'],lf:['#fff0d6','#e8b87a','#b97a42']},
- {id:'lime',k:'s',l:1,sc:'#4b6b14',ic:0,pal:['#86c43c','#f2bf2a','#3c9a4c','#86c43c','#f2bf2a','#5fb24a','#3c9a4c'],bg:'linear-gradient(#f2fab8,#cdea78)',b0:'#cdea78',fr:['#fbfde8','#eef6c8','#b5d465','#d5e89a','#f7fbe0'],lf:['#f4ff9a','#c8ef4a','#7ccf3a']},
- {id:'sunset',k:'s',ic:1,pal:['#ff8a3d','#ff5f8f','#ffc94a','#a066d6','#ff8a3d','#ff5f8f','#ffc94a'],bg:'linear-gradient(#ffb36b,#f0707a 45%,#8a4a9c 85%,#5a3378)',b0:'#5a3378',fr:['#6a3a86','#45245e','#2a1240','#2c1540','#ffffff14'],lf:['#ffe3a0','#ff9a6a','#ff5f9f']},
+ {id:'wood',pn:['#7a4a26','#4f2e15','#c8925a','#f3dcc0'],k:'m',ic:1,pal:['#c2553f','#d98a3d','#e0b84f','#7fa65a','#4b9a96','#4f72a8','#8a64a8'],lf:['#ffe2b0','#e8a560','#b9692c']},
+ {id:'sand',pn:['#c0682f','#8f4320','#f3c27e','#ffe6c4'],k:'m',l:1,sc:'#7a3414',ic:2,pal:['#d4553f','#e98a3a','#f0c24a','#8fb35a','#3fa8a0','#4a78b8','#9a68b0'],lf:['#fff0c8','#f5c26a','#e07a3a']},
+ {id:'lacquer',pn:['#8a1c14','#4e0d09','#e6b955','#f8dca0'],k:'m',ic:0,pal:['#c0392b','#d9a441','#efe4c8','#5a2a1b','#9c2222','#d9a441','#efe4c8'],lf:['#fff1b8','#f0c860','#c8902c']},
+ {id:'ceramic',pn:['#3566b8','#1f4286','#e8eef8','#dce8ff'],k:'m',l:1,sc:'#24509c',ic:1,pal:['#f3f0e7','#2d5bab','#86a9dd','#a9cdb9','#f3f0e7','#2d5bab','#86a9dd'],lf:['#e8f1ff','#7fb0ff','#2d5bab']},
+ {id:'lantern',pn:['#3a2470','#1e123f','#f0a640','#ffe2b0'],k:'m',ic:0,pal:['#e23b33','#f08a2c','#f5c542','#d9418f','#e23b33','#f08a2c','#f5c542'],lf:['#fff0b0','#ffb03a','#ff4a3a']},
+ {id:'mint',pn:['#2f9a72','#1d6b4f','#a6e8cc','#d8fff0'],k:'s',l:1,sc:'#1d6b4f',ic:0,pal:['#36b37e','#1f9e94','#86d46b','#36b37e','#1f9e94','#5fc48f','#86d46b'],bg:'linear-gradient(#c8f0dd,#9fdcc0)',b0:'#9fdcc0',fr:['#e9f8f0','#cdeedd','#8fd1b2','#b5e2cc','#e6f7ee'],lf:['#c4ffe6','#4fe0a8','#16b4a0']},
+ {id:'peach',pn:['#e0705f','#b0413a','#ffd0b8','#ffe6dc'],k:'s',l:1,sc:'#b0413a',ic:0,pal:['#f0655a','#f59e52','#e2507c','#f0655a','#f59e52','#ec8468','#e2507c'],bg:'linear-gradient(#ffe3d3,#ffc6b1)',b0:'#ffc6b1',fr:['#fff3ec','#ffe2d5','#f2a98f','#f6c9b8','#fff0e8'],lf:['#ffd6c0','#ff8a70','#f0507a']},
+ {id:'sky',pn:['#3a7fd6','#1d5aa3','#b8dcff','#dcefff'],k:'s',l:1,sc:'#1d5aa3',ic:0,pal:['#3b7be0','#22b0d8','#f5bf3a','#3b7be0','#22b0d8','#5d98ee','#f5bf3a'],bg:'linear-gradient(#d4efff,#a6d8fb)',b0:'#a6d8fb',fr:['#f0f9ff','#dcefff','#8ec3ee','#bcdcf5','#ecf7ff'],lf:['#d8f2ff','#5ac8ff','#3b7be0']},
+ {id:'lilac',pn:['#7f62d6','#5338a8','#c7aefc','#eee4ff'],k:'s',ic:0,pal:['#a98af5','#7b52e8','#ee86cc','#a98af5','#7b52e8','#c7aefc','#ee86cc'],bg:'linear-gradient(#c2adf0,#8f74d6)',b0:'#8f74d6',fr:['#7a5fc4','#5a43a0','#3a2878','#3e2c7c','#ffffff17'],lf:['#f3d8ff','#c79bff','#ff9ad8']},
+ {id:'night',pn:['#22325f','#121c3e','#4f86ea','#c8d8f5'],k:'s',ic:0,pal:['#4f86ea','#3ec3dc','#c7d4ea','#4f86ea','#3ec3dc','#7fa6f5','#c7d4ea'],bg:'radial-gradient(120% 70% at 50% 0,#1c2b5a,#0a1128 70%)',b0:'#0a1128',fr:['#22325f','#141f42','#0a0f24','#0b1129','#ffffff0f'],lf:['#d8ecff','#7cc4ff','#4f86ea']},
+ {id:'coffee',pn:['#6a4228','#3e2414','#c98a4a','#f0dcc4'],k:'s',ic:0,pal:['#c98a4a','#ead6b6','#8a5434','#c98a4a','#ead6b6','#b2713c','#8a5434'],bg:'linear-gradient(#4a2e1f,#2a1810)',b0:'#2a1810',fr:['#6a4430','#43281a','#1e110a','#1d120b','#ffffff10'],lf:['#fff0d6','#e8b87a','#b97a42']},
+ {id:'lime',pn:['#6f9a2a','#4b6b14','#d4ee8a','#f0ffd0'],k:'s',l:1,sc:'#4b6b14',ic:0,pal:['#86c43c','#f2bf2a','#3c9a4c','#86c43c','#f2bf2a','#5fb24a','#3c9a4c'],bg:'linear-gradient(#f2fab8,#cdea78)',b0:'#cdea78',fr:['#fbfde8','#eef6c8','#b5d465','#d5e89a','#f7fbe0'],lf:['#f4ff9a','#c8ef4a','#7ccf3a']},
+ {id:'sunset',pn:['#b8407a','#6a2a6a','#ffb07a','#ffe0d0'],k:'s',ic:1,pal:['#ff8a3d','#ff5f8f','#ffc94a','#a066d6','#ff8a3d','#ff5f8f','#ffc94a'],bg:'linear-gradient(#ffb36b,#f0707a 45%,#8a4a9c 85%,#5a3378)',b0:'#5a3378',fr:['#6a3a86','#45245e','#2a1240','#2c1540','#ffffff14'],lf:['#ffe3a0','#ff9a6a','#ff5f9f']},
  ...HUES.map(([k])=>hueWorld(k))
 ];
 /* the worlds used to be numbered differently: a world saved by its old number is found again by its name (one gone: Default's own look, or random).
@@ -1148,12 +1149,13 @@ if(SET.tv!==3){const OLD=SET.tv===2?['','wood','sand','lacquer','ceramic','tile'
  if(SET.skin==='color'){const j=TOUR.findIndex(w=>w.hue&&w.id===SET.hue);if(j>=0)SET.tri=SET.tsel=j+1}
  if(['pastel','neon','glass','snow','color','auto'].includes(SET.skin))SET.skin='candy';
  delete SET.hue;SET.tbag=[];SET.tv=3;sv(KS,SET)}
-/* what each world's colours make: the simple worlds' backgrounds and boards, the light worlds' score, and every world's line preview */
+/* what each world's colours make: the simple worlds' backgrounds and boards, the light worlds' score, every world's panels (Settings, end of game, notes) and line preview */
 {const hx=(a,t)=>{const h=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),x=h(a);return'#'+x.map(v=>Math.round(v+(255-v)*t).toString(16).padStart(2,'0')).join('')};
  const g=(c,t)=>`${hx(c[0],t)},${hx(c[1],t)} 35%,${hx(c[2],t)} 70%,${hx(c[0],t)}`;
  const st=document.createElement('style');st.id='wcss';
  st.textContent=TOUR.map(w=>(w.k==='s'?`body[data-world=${w.id}],#wpick .wo[data-w=${w.id}]{--wbg:${w.bg};--wb0:${w.b0}}body[data-world=${w.id}] .frame{--fr1:${w.fr[0]};--fr2:${w.fr[1]};--fre:${w.fr[2]};--bd:${w.fr[3]};--gl:${w.fr[4]}}`:'')+
   (w.l?`body[data-world=${w.id}]{--wsc:${w.sc}}`:'')+
+  `body[data-world=${w.id}]{--pn1:${w.pn[0]};--pn2:${w.pn[1]};--pnb:${w.pn[2]};--ink2:${w.pn[3]}}`+
   `body[data-world=${w.id}] .lfx:not(.own){--ga:${g(w.lf,.35)};--gb:${g(w.lf,0)};--gc:${g(w.lf,.72)}}`).join('\n');
  document.head.appendChild(st)}
 const tourI=()=>{const n=TOUR.length+1;return((SET.tri|0)%n+n)%n};
@@ -2525,7 +2527,7 @@ function doRestart(){
 /* one theme card in Settings; the photo cards show the player's own photo */
 function skinCard(s){
  const id=s.id,bgP=id==='photo'||id==='duo',tiles=id==='mosaic'||id==='duo',need=OWN.includes(id)&&!PHOTO,on=SET.skin===id;
- const bg=need?'repeating-linear-gradient(45deg,#ffffff14 0 8px,transparent 8px 16px),#3a2d78':bgP?`url(${PHOTO}) center/cover`:s.bg;
+ const bg=need?'repeating-linear-gradient(45deg,#ffffff14 0 8px,transparent 8px 16px),color-mix(in srgb,var(--pn2),#000 18%)':bgP?`url(${PHOTO}) center/cover`:s.bg;
  const art=need?`<span class="add">${ic('i-img')}</span>`:tiles?'<span class="mq"><i></i><i></i><i></i><i></i></span>':`<span class="mb">${[0,4,2,5].map(c=>`<i class="b k-${id}" style="--c:${s.pal[c]}"></i>`).join('')}</span>`;
  return`<button class="skin pv${on?' sel':''}" data-act="${need?'pick':'skin'}" data-k="${id}" style="background:${bg}" aria-pressed="${on}">${art}<span class="nm">${t('sk_'+id)}</span>${on?`<b class="ck">${ic('i-check')}</b>`:''}</button>`;
 }
