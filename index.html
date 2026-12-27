@@ -227,6 +227,8 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 /* tray slots have no box behind them in any theme: the blocks sit straight on the background */
 .slot{display:grid;place-items:center;border-radius:20px;background:none;touch-action:none;cursor:grab}
 .pc{display:grid;pointer-events:none;animation:pin .45s cubic-bezier(.3,1.6,.5,1) backwards}
+/* the pieces waiting in the tray cast a soft shadow on the background below them, so they stand off it in every world */
+#tray .pc{filter:drop-shadow(0 4px 3px #00000059) drop-shadow(0 1px 1px #00000040)}
 @keyframes pin{from{transform:translateY(40px) scale(.3);opacity:0}}
 .pc .cell{width:24px;height:24px;padding:.45px}
 .slot.dragging .pc{visibility:hidden}
@@ -1094,20 +1096,21 @@ const SKINS=[
  {id:'mosaic',pal:['#ff4d5e','#ff9a2e','#ffd23a','#5fd65a','#2fb6ff','#ff5fc8','#8f6bff'],bg:'linear-gradient(#2d3c8f,#121733)',wave:'triangle'},
  {id:'duo',pal:['#ff4d5e','#ff9a2e','#ffd23a','#5fd65a','#2fb6ff','#ff5fc8','#8f6bff'],bg:'',wave:'sine'}
 ];
-/* ---------- the colour worlds: Default's blocks in light-to-dark shades of one colour, on a dark ground and board tinted with that colour.
+/* ---------- the colour worlds: Default's blocks in light-to-dark shades of one colour, on a still background full of that colour
+   (brighter at the top, deeper at the foot, never black) and a dark board of the same colour.
    (They were the colour themes of Settings.) Every colour is worked out here as #rrggbb, so the effects can lighten it ---------- */
 const HUES=[['red',0,84,0],['orange',24,95,-8],['yellow',50,95,-18],['green',135,58,0],['cyan',185,75,0],['blue',215,85,0],['purple',270,68,0],['pink',330,82,0],['black',225,10,0]];
 const CN={en:['Red','Orange','Yellow','Green','Cyan','Blue','Purple','Pink','Black'],vi:['Đỏ','Cam','Vàng','Xanh lá','Xanh ngọc','Xanh dương','Tím','Hồng','Đen'],es:['Rojo','Naranja','Amarillo','Verde','Turquesa','Azul','Morado','Rosa','Negro'],pt:['Vermelho','Laranja','Amarelo','Verde','Turquesa','Azul','Roxo','Rosa','Preto'],fr:['Rouge','Orange','Jaune','Vert','Turquoise','Bleu','Violet','Rose','Noir'],de:['Rot','Orange','Gelb','Grün','Türkis','Blau','Lila','Rosa','Schwarz'],id:['Merah','Oranye','Kuning','Hijau','Toska','Biru','Ungu','Merah muda','Hitam'],ja:['赤','オレンジ','黄','緑','ターコイズ','青','紫','ピンク','黒'],ko:['빨강','주황','노랑','초록','청록','파랑','보라','분홍','검정'],zh:['红','橙','黄','绿','青','蓝','紫','粉','黑']};
-const HL=[84,74,65,56,47,38,29];
 const hueOf=k=>HUES.find(h=>h[0]===k)||HUES[5];
-/* black: deep charcoal-to-ink shades */
-const HLK=[38,32,27,22,18,14,11];
 const hslx=(h,s,l)=>{h=(h%360+360)%360;s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)};
-const huePal=k=>{const[,h,s,sh]=hueOf(k),y=k==='yellow',g=k==='black';return(g?HLK:HL).map((l,i)=>hslx(Math.round(h+sh*i/6),s,Math.round(y?l*.62+36:l)))};
 function hueWorld(k){
- const[,h0,s0,sh]=hueOf(k),g=k==='black',h=Math.round(h0+sh*.4),s=Math.min(s0,62),c=(S2,l)=>hslx(h,Math.round(S2),l),p=huePal(k),b1=c(s*.75,g?6:10);
- return{id:k,hue:1,k:'s',ic:2,pal:p,bg:`radial-gradient(130% 75% at 50% -5%,${c(s,g?22:32)},transparent 70%),radial-gradient(90% 60% at 0 105%,${c(s*.85,g?13:20)},transparent 70%),${b1}`,b0:b1,
-  fr:[c(s*.8,g?34:36),c(s*.8,g?15:20),c(s*.7,g?4:7),c(s*.7,g?7:11),'#ffffff10'],lf:g?['#f4f6fa','#c3c9d6','#8e97aa']:[p[0],p[2],p[4]]}
+ /* the background's colour, saturation and lightness at the top and at the foot (yellow goes to a warm turmeric gold, black to a cool charcoal) */
+ const B={red:[356,62,44,24],orange:[22,76,48,27],yellow:[40,80,50,30],green:[142,46,36,17],cyan:[188,60,36,17],blue:[217,62,44,21],purple:[268,48,42,21],pink:[330,60,46,23],black:[224,14,27,10]};
+ const[,h0,s0,sh]=hueOf(k),g=k==='black',y=k==='yellow',[h,s,lt,lb]=B[k],c=(S,l,dh=0)=>hslx(h+dh,Math.round(S),Math.round(l));
+ /* blocks: light to deep shades, the deepest still well above the board (black: silver to grey) */
+ const p=(g?[90,80,71,63,55,48,41]:[86,77,68,59,51,43,36]).map((l,i)=>hslx(Math.round(h0+sh*i/6),g?10:s0,y?Math.round(l*.6+38):l)),b0=c(s,lb,-4);
+ return{id:k,hue:1,k:'s',ic:2,pal:p,bg:`radial-gradient(95% 55% at 50% 40%,${c(s,lt+7)},transparent 72%),linear-gradient(${c(s,lt)},${b0})`,b0,
+  fr:[c(s*.8,lb+12),c(s*.8,lb-2),c(s*.7,g?5:8),c(s*.55,g?7:11),'#ffffff12'],lf:g?['#f4f6fa','#c3c9d6','#8e97aa']:[p[0],p[2],p[4]]}
 }
 /* the worlds of the Default theme's play screen, besides Default's own look (world 0); SET.tri is the world now, kept from one game to the next.
    Two kinds, the way the big block games do it:
