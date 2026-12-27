@@ -227,8 +227,8 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 /* tray slots have no box behind them in any theme: the blocks sit straight on the background */
 .slot{display:grid;place-items:center;border-radius:20px;background:none;touch-action:none;cursor:grab}
 .pc{display:grid;pointer-events:none;animation:pin .45s cubic-bezier(.3,1.6,.5,1) backwards}
-/* the pieces waiting in the tray cast a soft shadow on the background below them, so they stand off it in every world */
-#tray .pc{filter:drop-shadow(0 4px 3px #00000059) drop-shadow(0 1px 1px #00000040)}
+/* the pieces waiting in the tray cast a hard shadow down and to the right on the background, so they stand off it in every world */
+#tray .pc{filter:drop-shadow(4px 4px 0 #0000004d)}
 @keyframes pin{from{transform:translateY(40px) scale(.3);opacity:0}}
 .pc .cell{width:24px;height:24px;padding:.45px}
 .slot.dragging .pc{visibility:hidden}
