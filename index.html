@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plokko">
 <script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has 10 levels with pre-placed blocks, a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, a two-minute Time Rush, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, nine single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
+<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has 10 levels with pre-placed blocks, a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, nine single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -2409,14 +2409,13 @@ function dailyBtn(){
  return`<button class="big dl" data-act="daily">${calIc()}<span>${t('daily')}<small>${sub}</small></span></button>`;
 }
 function renderHome(){
- const g=ld(KG,null),ok=g&&Array.isArray(g.grid)&&g.grid.length===N&&['classic','rush','level','daily'].includes(g.mode)&&(g.phase==='play'||g.phase==='paused');
+ const g=ld(KG,null),ok=g&&Array.isArray(g.grid)&&g.grid.length===N&&['classic','level','daily'].includes(g.mode)&&(g.phase==='play'||g.phase==='paused');
  $('hbest').textContent=fmt(PRG.best.classic);
  [...$('logo').children].forEach((s,i)=>{const P=pal();s.style.setProperty('--c',P[i%P.length]);s.style.setProperty('--i',i)});
  $('menu').innerHTML=(ok?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
   dailyBtn()+
   `<button class="big" data-act="levels">${ic('i-grid')}<span>${t('levels')}<small>${t('levelsD')}</small></span></button>`+
-  `<button class="big p" data-act="classic">${ic('i-inf')}<span>${t('classic')}</span></button>`+
-  `<button class="big k" data-act="rush">${ic('i-bolt')}<span>${t('rush')}<small>${t('rushD')}</small></span></button>`;
+  `<button class="big p" data-act="classic">${ic('i-inf')}<span>${t('classic')}</span></button>`;
 }
 const mini=p=>p.map(r=>[...r].map(ch=>ch==='.'?'<i></i>':`<i style="background:${pal()[+ch-1]}"></i>`).join('')).join('');
 function renderLevels(){
@@ -2506,7 +2505,7 @@ function startGame(mode,lv=0){
  else if(mode==='daily')setTimeout(()=>toast(t('daily'),t('goal',{n:fmt(S.goal)}),t('par',{n:S.par})),300);
  else if(mode==='rush')setTimeout(()=>toast(t('rush'),t('rushD'),''),300);
 }
-function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid))return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
+function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid)||g.mode==='rush')return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
 function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go('home')}
 
 /* ---------- settings & dialogs ---------- */
@@ -2594,7 +2593,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset.act,k=b.dataset.k;
  if(a==='levels')go('levels');
  else if(a==='back')go('home');
- else if(a==='classic'||a==='rush'||a==='daily')startGame(a);
+ else if(a==='classic'||a==='daily')startGame(a);
  else if(a==='lv')startGame('level',+k);
  else if(a==='locked'){SND.lock();buzz(30);b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}
  else if(a==='cont')contGame();
