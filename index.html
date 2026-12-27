@@ -117,7 +117,7 @@ body.vmode #home .hero{flex:1;min-height:0}
 body[data-scr=home] #app{--wpo:linear-gradient(#0000,#0000)}
 body[data-skin=photo] .frame,body[data-skin=duo] .frame{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body[data-skin=photo] #score,body[data-skin=photo] #sub,body[data-skin=duo] #score,body[data-skin=duo] #sub{text-shadow:0 2px 6px #000c}
-#app{position:fixed;inset:0;height:var(--fh,auto);overflow:hidden;background:radial-gradient(130% 75% at 50% -5%,var(--bg2),transparent 70%),radial-gradient(90% 60% at 0 105%,var(--bg3),transparent 70%),var(--bg1)}
+#app{position:fixed;inset:0;height:var(--fh,auto);overflow:hidden;overflow:clip;background:radial-gradient(130% 75% at 50% -5%,var(--bg2),transparent 70%),radial-gradient(90% 60% at 0 105%,var(--bg3),transparent 70%),var(--bg1)}
 #app::before,#app::after{content:'';position:absolute;inset:0;pointer-events:none}
 body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 100px,#fff,transparent),radial-gradient(2px 2px at 140px 50px,#ffe9a8,transparent),radial-gradient(1.2px 1.2px at 60px 150px,#fff,transparent);background-size:180px 180px;opacity:.55}
 #dim{position:absolute;inset:0;background:#0009}
@@ -239,8 +239,7 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .amy .dark div{box-shadow:none}
 .abig .bgp.all{height:468px}
 .bgp.all div{box-shadow:none}
-.bgp img{position:absolute;inset:0;width:100%;height:100%;opacity:.3}
-.bgp .on img{opacity:1}
+.bgp img{position:absolute;inset:0;width:100%;height:100%}
 /* finished: the pictures overlap by a hair, so no line shows between them */
 .bgp.all img{inset:-.5px;width:calc(100% + 1px);height:calc(100% + 1px)}
 .bgp .new::after{content:'';position:absolute;inset:0;background:#fff;animation:jnew .7s both}
@@ -2682,7 +2681,7 @@ function renderHome(){
    Every level cleared gives one jigsaw piece. Ten pieces (PN) make a small picture; which of the eight (NP) comes next, and in what order
    its pieces turn up, is drawn at random once for each player. The player puts each piece in place by hand on the Collection screen (opened from Levels), over a
    black line drawing of the picture (art/N-line.webp). Each picture done can be put, by hand again,
-   into the one big picture at once; the rest of it is only a dark shape until all eight are done.
+   into the one big picture at once; the rest of it is only a dark shape, and it has no name until it is whole.
    Pieces are counted from the levels cleared (PRG.lv), so levels won before there was an album count too.
    The 81st piece and later ones are spare, kept for pictures still to come: add files to art/ and raise NP (and the big picture's POS). */
 Object.entries({
@@ -2744,11 +2743,11 @@ function pcSVG(i,p){
  const id='jc'+ ++jid;
  return`<svg class="jpc" viewBox="${p%5*PW-KN} ${(p/5|0)*PH-KN} ${PW+2*KN} ${PH+2*KN}" aria-hidden="true"><clipPath id="${id}"><path d="${JP[p]}"/></clipPath>${jimg(i,` clip-path="url(#${id})"`)}<path class="o" d="${JP[p]}"/></svg>`;
 }
-/* the one made of all eight: the pictures put in so far, over its dark shape; once all eight are done the rest is a faint copy instead */
-const bigHTML=(nw=-1)=>{const dark=curPic()<NP;return`<div class="bgp${bigFull()?' all':dark?' dark':''}">${Array.from({length:NP},(_,k)=>{const p=POS.findIndex(([c,r])=>r*2+c===k),on=AL.b>>p&1;return`<div class="${on?'on':''}${p===nw?' new':''}">${on||!dark?`<img src="${art(p)}" alt="">`:''}</div>`}).join('')}</div>`};
+/* the one made of all eight: the pictures put in so far, over its dark shape */
+const bigHTML=(nw=-1)=>{return`<div class="bgp ${bigFull()?'all':'dark'}">${Array.from({length:NP},(_,k)=>{const p=POS.findIndex(([c,r])=>r*2+c===k),on=AL.b>>p&1;return`<div class="${on?'on':''}${p===nw?' new':''}">${on?`<img src="${art(p)}" alt="">`:''}</div>`}).join('')}</div>`};
 function renderAlbum(nw=-1){
  if(AD)albDrop();
- const n=curPic(),done=n===NP,c=cleared(),all=bigFull(),name=done?t('tabB'):'???';if(VW===1&&done)VW=2;
+ const n=curPic(),done=n===NP,c=cleared(),all=bigFull(),name=all?t('tabB'):'???';if(VW===1&&done)VW=2;
  const extra=c>NP*PN?`<p class="asay">${t('extra',{n:c-NP*PN})}</p>`:'';let h='';
  if(!VW){
   /* one compact card for a set of pictures; more sets can go under it */
@@ -2760,7 +2759,7 @@ function renderAlbum(nw=-1){
    (ps.length?`<div class="atray">${ps.map(p=>`<div class="alp" data-p="${p}">${pcSVG(n,p)}</div>`).join('')}</div>`:`<div class="atray none"><button class="big c" data-act="levels">${ic('i-grid')}${t('levels')}</button></div>`);
  }else{
   const ps=bigLoose();
-  h=`<${all?'button data-act="pic" data-k="-1"':'div'} class="apn abig">${bigHTML(nw)}</${all?'button':'div'}><p class="asay">${done?all?`<b>${t('doneB')}</b>`:t('dragB'):`<b>${n}/${NP}</b><br>${t(ps.length?'dragB':'lockB')}`}</p>`+
+  h=`<${all?'button data-act="pic" data-k="-1"':'div'} class="apn abig">${bigHTML(nw)}</${all?'button':'div'}><p class="asay">${all?`<b>${t('doneB')}</b>`:`<b>${n}/${NP}</b><br>${t(ps.length?'dragB':'lockB')}`}</p>`+
    (ps.length?`<div class="atray t8">${ps.map(p=>`<div class="alp" data-p="${p}"><img src="${art(p)}" alt="" draggable="false"></div>`).join('')}</div>`:done?'':`<div class="atray none"><button class="big c" data-act="av" data-k="1">${ic('piece')}${t('tabS')}</button></div>`);
  }
  $('alt').textContent=VW===1?`${t('picN',{n:n+1})} · ${bits(AL.d[n])}/${PN}`:VW?name:t('album');
