@@ -275,8 +275,6 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 #stage #play:has(#goals:not([hidden])) .srow{height:84px}
 #play:has(#goals:not([hidden])) .mid{padding-top:8px}
 .toast.lvt .how{margin-top:9px;font-size:14.500px}
-.mvl{padding:2px 11px 1px;border-radius:99px;background:#0000003d;font-size:16px;line-height:1.250;color:#fff}
-.mvl.low{background:#d8281a;--bs:1.080;animation:bump .8s infinite}
 .gfly{position:absolute;left:0;top:0;width:32px;height:32px}
 .gfly svg{width:32px;height:32px;filter:drop-shadow(2px 3px 0 #0000004d)}
 .ovl{position:absolute;left:11%;top:11%;width:78%;height:78%;z-index:2;display:block;filter:drop-shadow(0 1px 0 #0000004d)}
@@ -291,7 +289,6 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 .toast.lvt{animation-duration:3.200s;padding:14px 22px 16px}
 .toast.lvt span{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;font-size:18px}
 .toast.lvt span svg{width:27px;height:27px;flex:none}
-.toast.lvt .mvn{color:var(--acc);font-weight:800}
 .srow{width:100%;height:90px;display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;flex:none}
 #pmas{width:86px;height:86px;filter:drop-shadow(0 4px 5px #0005)}
 .sbox{display:grid;justify-items:center}
@@ -811,7 +808,6 @@ body[data-wl] #score{color:var(--wsc,#fff);text-shadow:0 3px 0 #ffffff8c}
 body[data-wl] .prog{background:#0000002b}
 body[data-wl] #sub{color:var(--wsc,#fff)}
 body[data-wl] .gl{background:#0000007a}
-body[data-wl] .mvl:not(.low){background:#0000007a}
 body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000002a,inset 0 2px 0 #ffffff66}
 
 /* ---------- logo: PUZZLY chữ IN HOA 3D nhiều màu + dòng BLOCK PUZZLE một màu ---------- */
@@ -844,7 +840,7 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
 #logo.sx .t1{stop-color:color-mix(in srgb,var(--tc),#fff 40%)}
 #logo.sx .t2{stop-color:var(--tc)}
 #logo.sx .t3{stop-color:color-mix(in srgb,var(--tc),#000 12%)}
-@media(prefers-reduced-motion:reduce){.jwr.fin::after{display:none}.wpc svg,.gl.pp,.hurry .ovl,.mvl.low,.ath.now,.amy.now,.jig .new,.bgp .new{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.jwr.fin::after{display:none}.wpc svg,.gl.pp,.hurry .ovl,.ath.now,.amy.now,.jig .new,.bgp .new{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#logo.sx>.lt{animation:none!important}}
 /* PUZZLY letter colours (same on every theme) */
 #logo.sx>.lt:nth-child(1){--k:#FF4545}#logo.sx>.lt:nth-child(2){--k:#2F8CFF}#logo.sx>.lt:nth-child(3){--k:#FFC21A}#logo.sx>.lt:nth-child(4){--k:#33CF5A}#logo.sx>.lt:nth-child(5){--k:#FF7A1A}#logo.sx>.lt:nth-child(6){--k:#B05CFF}
@@ -1403,114 +1399,114 @@ const sz=s=>[Math.max(...s.map(p=>p[0]))+1,Math.max(...s.map(p=>p[1]))+1];
 const idxOf=s=>{const k=JSON.stringify(norm(s)),i=SH.findIndex(x=>JSON.stringify(x)===k);return i<0?0:i};
 
 /* ---------- levels ----------
-   Each one: [goals, board, moves allowed (0 = any number), first bomb's countdown, first three blocks].
+   Each one: [goals, board, first bomb's countdown, first three blocks].
    Goals, all of them to be met: s points, A B C gems of one kind, i ice layers, c crates, l lines, m times two or more lines at once,
    x a combo that long, b bombs. Board, row by row: 1-7 a block, A B C a gem on a block, X a crate, O a bomb,
    * ice, # thick ice (two layers), a-g a block 1-7 lying on ice.
    Every level is about equally hard; each fifth one (HARD) is clearly harder than the four before it. The numbers were set by letting
    a bot of average skill play each level thousands of times: it wins 67-83% of the normal levels and about half of the hard ones. */
 const LV=[
- ['s300','......../......../......../......../......../..6..6../12345.67/7.654321',0,0,[[[0,0]],[[0,0]],[[0,0],[0,1],[1,0],[1,1]]]],
+ ['s300','......../......../......../......../......../..6..6../12345.67/7.654321',0,[[[0,0]],[[0,0]],[[0,0],[0,1],[1,0],[1,1]]]],
  ['C9','......../......../5......5/5......C/5..33..C/5..3C..5/C......5/55....55'],
  ['l12','......../.11.11../1111111./1111111./.11111../..111.../...1..../........'],
  ['i20','...44.../......../...44.../444..444/444**444/..*dd*../.**dd**./***dd***'],
- ['B3,A3','...66.../..B..6../.6....A./A......B/A......B/.6....A./..B..6../...66...',30],
+ ['B3,A3','...66.../..B..6../.6....A./A......B/A......B/.6....A./..B..6../...66...'],
  ['c10','..3..X../..X..3../XXX..XXX/......../..3..3../..X..X../......../........'],
  ['B6,A4','7B777.B7/7......7/7......7/......../B......B/7......7/A......A/7A.777A7'],
  ['m1,s1400','.42..24./.777777./......../......../......../......../.777777./.42..24.'],
- ['b4,s1600','......../......../......../2O....12/2O....12/.O....O./.1.22.1./14.22.41',0,10],
+ ['b4,s1600','......../......../......../2O....12/2O....12/.O....O./.1.22.1./14.22.41',10],
  ['c10,l8','X2.22.22/X......2/.25XX52./.X....5./.X....5./.25XX52./X......2/X2.22.22'],
  ['x7,s2400','55.66.55/5..66..5/...66.../666..666/666..666/...66.../5..66..5/55.66.55'],
- ['s700','......../......../......../..6666../6......6/6......6/666..666/........',18],
+ ['s1300','......../......../......../..6666../6......6/6......6/666..666/........'],
  ['C8,i20','....22.C/..*..*.2/.ggbb**./.******./..****../.7Cbb.../.......2/....CC.2'],
- ['c8','......../..3XX3../..3..X../..X..X../..XX7X../......../......../........',24],
- ['b4,B4','1111.111/O......1/1.O333.1/1.3..3../..3..3.1/1.O333.1/O......1/111.1111',0,14],
+ ['c8,s900','......../..3XX3../..3..X../..X..X../..XX7X../......../......../........'],
+ ['b4,B4','1111.111/O......1/1.O333.1/1.3..3../..3..3.1/1.O333.1/O......1/111.1111',14],
  ['s2000','...44.../.222222./......../......../......../......../.222222./...44...'],
  ['C4,A4,B4','6......6/6......6/CB....66/.6....A./.A....6./66....BC/6......6/6......6'],
- ['l14','.666666./..6..6../......../......../......../.16..61./..6..6../..6..6..',37],
+ ['l14','.666666./..6..6../......../......../......../.16..61./..6..6../..6..6..'],
  ['i18,s2400','.155335./......../..**e*../..*#e*../..*#e*../..**e*../......../.155335.'],
- ['i24','......../.***ff*./.f5555*./.f5**5*./.*5**5f./.*5555f./.*ff***./........',26],
- ['b2,A4','13....31/14....O1/.4....4./..3333../......../......../3O....13/31....13',0,12],
+ ['i24,m2','......../.***ff*./.f5555*./.f5**5*./.*5**5f./.*5555f./.*ff***./........'],
+ ['b2,A4','13....31/14....O1/.4....4./..3333../......../......../3O....13/31....13',12],
  ['c10,l12','...XX.../1......1/......../1......1/..XXXX../.X3XX3X./......../..1..1..'],
- ['i12','dd..44dd/*44....*/......../......../......../......../*44....*/dd..44dd',32],
- ['A3,C3','..7..C../......../......../......../...AC.../...C3.../.3.A3.C./.A....A.',24],
- ['s1600','..1111../111..111/...77.../......../......../......../..7..7../........',25],
- ['b2,s700','1.....4./1.....55/......../......O5/......O5/......../1.....55/1.....4.',0,12],
+ ['i12','dd..44dd/*44....*/......../......../......../......../*44....*/dd..44dd'],
+ ['A5,C5','..7..C../......../......../......../...AC.../...C3.../.3.A3.C./.A....A.'],
+ ['s2000,m2','..1111../111..111/...77.../......../......../......../..7..7../........'],
+ ['b2,s700','1.....4./1.....55/......../......O5/......O5/......../1.....55/1.....4.',12],
  ['C13','......../...7..../C5CC7.../...77.../...77.../C5CC7.../...7..../........'],
  ['l15','...77.../..7777../57....75/......../......../......../7......7/7......7'],
  ['i20','..1111../.131131./1111111./..333.../..3*c.../..ccc*../.******./********'],
- ['b2,s2400','......3./3O...4O./.4....../......../......../......4./.54...53/.3......',0,10],
+ ['b2,s2400','......3./3O...4O./.4....../......../......../......4./.54...53/.3......',10],
  ['c8','......../1.....1./X.....1./XX...X1./.XX11X../..1X1.../......../........'],
  ['C7,B7','...33.../......../.3....3./.B....B./.C....C./.C....C./......../...BB...'],
  ['m1,s2000','3...3333/3......./3......./3......./.......3/.......3/.......3/3333...3'],
- ['b2,s800','......../......../6......6/O.5555.O/......../...66.../..2662../..2..2..',0,14],
- ['m2,l7','..4774../...77.../......../.777777./.777777./......../...77.../..4774..',33],
+ ['b2,s800','......../......../6......6/O.5555.O/......../...66.../..2662../..2..2..',14],
+ ['m3,l7','..4774../...77.../......../.777777./.777777./......../...77.../..4774..'],
  ['x5','4......4/.4....4./..4444../......../......../..2222../.2....2./2......2'],
- ['s700','......../......../.3....3./.3....3./4......4/43....34/.3....3./........',20],
+ ['s1200','......../......../.3....3./.3....3./4......4/43....34/.3....3./........'],
  ['A6,i28','4..**.../A..aaA4./...**.../********/********/...**.../A..aaA4./4..**...'],
- ['c10','7X....../.X....../.X....X./......7./......X./.X....X./.X....../XX......',30],
+ ['c10,s1200','7X....../.X....../.X....X./......7./......X./.X....X./.X....../XX......'],
  ['c10,B14','B......B/......../..X..X../..X..X../.BX..XX./..X..X../......../..B..X..'],
  ['s1400','..446.../..63..../......64/6.....34/43.....6/46....../....36../...644..'],
  ['B5,A5,C5','......../......../..A..B../..AB66../......../...CC.../...11.../...11...'],
- ['l12','7777777./.77777../..777.../...7..../..7.7.../.7...7../7777777./........',31],
+ ['l12','7777777./.77777../..777.../...7..../..7.7.../.7...7../7777777./........'],
  ['i13,s1600','.......2/44.*4..2/..**d.../.*****../..***.../...*4.../44..4..2/.......2'],
  ['B10,i12','**...Bd*/d...44.*/44B..2../.4....../......B./..B..244/*.44...d/*d4...**'],
- ['b2,A4','......../......../.477O7O./......../..6..6../..6..6../..6..6../........',0,14],
+ ['b2,A4','......../......../.477O7O./......../..6..6../..6..6../..6..6../........',14],
  ['c16,l14','...XXXX./...X..5./...X..X./...X..X./.XX.XXX./.5X.5X../......../........'],
- ['i20','55....55/5......5/......../...33.../...cc.../..****../5******5/ee****ee',38],
- ['B5,A3','B...AA../5......5/.....5.5/.....B.5/.....B.5/.....5.5/5......5/B...AA..',24],
- ['l12','..7..7../.677776./.6.22.6./22....22/......../......../......../...77...',28],
- ['b4','2.3..3.2/2......2/23O..O32/.32..23./.O....O./......../......../........',0,16],
+ ['i20','55....55/5......5/......../...33.../...cc.../..****../5******5/ee****ee'],
+ ['B8,A6','B...AA../5......5/.....5.5/.....B.5/.....B.5/.....5.5/5......5/B...AA..'],
+ ['l14,m2','..7..7../.677776./.6.22.6./22....22/......../......../......../...77...'],
+ ['b4','2.3..3.2/2......2/23O..O32/.32..23./.O....O./......../......../........',16],
  ['B8','...3..../...33.../...3B3../...333B./...3..../1.11B1B./.1B11B1./........'],
  ['l14','1......1/1......1/......../......../......../......../.7.66.7./.776677.'],
  ['i16','a1....2b/1*....*2/1.*..*.2/...**.../...**.../3.*..*.4/3*....*4/c3....4d'],
- ['C6,A4','......../...AA.../...11.../......../..1..1../4.C..C.4/4.1..1.4/........',28],
+ ['C12,A9','......../...AA.../...11.../......../..1..1../4.C..C.4/4.1..1.4/........'],
  ['c8','.3X3..../3...3.../X...3XX3/X...3.3./.XXX..../......../......../........'],
  ['A7,B7','...5..../..5AB.../..5BA.../..555.../.1B55A../.1.B.1../...A..../........'],
  ['m1,s1800','......../......../444..444/......../44....44/33....33/......../........'],
- ['b2,s1000','222...../222...../22O..333/.....333/666..333/66O...../666...../........',0,8],
+ ['b2,s1000','222...../222...../22O..333/.....333/666..333/66O...../666...../........',8],
  ['c16,l12','7...X..X/...X1.../...X..../X1.XXX7./.7XXX.1X/....7.../...XX.../7..X...X'],
  ['x5','...11.../..1111../.111111./..3..3../..3..3../..3773../..3773../........'],
- ['s1350','......../......../77....77/.7....7./44....44/44....44/4......4/........',25],
+ ['s1350','......../......../77....77/.7....7./44....44/44....44/4......4/........'],
  ['B8,i20','...B..../..dB4*../.ddddd*./.*ddd**./.Bdddd../...b*.../...B..../........'],
- ['c8','...X7.../...X7.../...77.../......../..4..4../XXX..XX3/X......7/........',24],
- ['b4,B6','6......6/6O....O6/...66.../......../......../......../6..OO..6/6..66..6',0,7],
+ ['c8,l10','...X7.../...X7.../...77.../......../..4..4../XXX..XX3/X......7/........'],
+ ['b4,B6','6......6/6O....O6/...66.../......../......../......../6..OO..6/6..66..6',7],
  ['s900','......../.444444./......../......../..2..2../..2..2../......../4......4'],
  ['C5,A5,B5','......../......../......../......../1B1..1CC/..A..4../......../AB....11'],
- ['l10','.......7/.......7/.22..77./222...../222...../.22..77./.......7/.......7',27],
+ ['l10','.......7/.......7/.22..77./222...../222...../.22..77./.......7/.......7'],
  ['i13,s800','......../.5.*..5./11*ee.11/.*****../..*ee.../...*..../......../..5..5..'],
- ['i20','..*.3c../..*..d../cdc.3c**/3.344.../...443.3/**c3.cdc/..d..*../..c3.*..',34],
- ['b4,C4','...4..../..444.../.444OO../OO44444./..444.../..444.../......../........',0,14],
+ ['i20','..*.3c../..*..d../cdc.3c**/3.344.../...443.3/**c3.cdc/..d..*../..c3.*..'],
+ ['b4,C4','...4..../..444.../.444OO../OO44444./..444.../..444.../......../........',14],
  ['c8,l10','.5.X55../..XXX..5/5.5...../......../......../5.5...../..XXX..5/.5.X55..'],
- ['i16','.66..66./.**..**./7**..**7/7......7/......../.gg11gg./.*f..f*./........',36],
- ['A3,B3','B4A..44A/......../.B....B./.1....B./.A4..41./..4..A../..4..4../........',26],
- ['s2000','..21..../..211.../......../......22/......22/......../..211.../..21....',28],
- ['b3','....O5../..555.../...44.../.5....../.O....../...44.../..O55.../....55..',0,14],
+ ['i16','.66..66./.**..**./7**..**7/7......7/......../.gg11gg./.*f..f*./........'],
+ ['A3,B3','B4A..44A/......../.B....B./.1....B./.A4..41./..4..A../..4..4../........'],
+ ['s2400,m3','..21..../..211.../......../......22/......22/......../..211.../..21....'],
+ ['b3','....O5../..555.../...44.../.5....../.O....../...44.../..O55.../....55..',14],
  ['C8','......../66....66/C6....CC/.66CC66./.6....6./.C....6./66....66/........'],
  ['l15','.22..22./..2662../6.2..2.6/..2..2../......../55....55/......../........'],
  ['i20','..*11*../..*11*../***..***/11....11/11....11/***..***/..*11*../..*11*..'],
- ['b2,s1800','4......4/......../..O112../...22.../22.22.22/...2O.../..2222../........',0,14],
+ ['b2,s1800','4......4/......../..O112../...22.../22.22.22/...2O.../..2222../........',14],
  ['c12','......../.X....X./.X....X./.XX..XX./.41..14./..X..X../..4XX4../........'],
  ['B3,C3','B56.5..B/.C5...C5/......56/5......./.......5/65....../5B...CB./C..5.655'],
  ['m2','......../22....22/77....77/......../......../......../......../..3333..'],
- ['b4,s1600','..11O.../...33.../...3...1/33...33O/133...3O/1...3.../...33.../...3O1..',0,10],
- ['m1,l5','......../7......7/7......7/...77.../6..77..6/677..776/6......6/........',24],
+ ['b4,s1600','..11O.../...33.../...3...1/33...33O/133...3O/1...3.../...33.../...3O1..',10],
+ ['m2,l10','......../7......7/7......7/...77.../6..77..6/677..776/6......6/........'],
  ['x7,s2000','...11.../5......5/..7777../......../......../..7777../5......5/...11...'],
- ['s700','55....55/...55.../5......5/......../..6..6../..6..6../...66.../........',18],
+ ['s700','55....55/...55.../5......5/......../..6..6../..6..6../...66.../........'],
  ['B10,i20','B......B/66f..f66/.******./.******./.5****5./...**.../......../...BB...'],
- ['c8','X7...6XX/.....XX6/......33/......../......../......33/.....666/XX...66X',28],
+ ['c8,l9','X7...6XX/.....XX6/......33/......../......../......33/.....666/XX...66X'],
  ['c8,B8','......../......../X.B3XX.X/.X.B6.X./......../.B....6./..X..3../..X..B..'],
  ['s1000','.66666../.6...66./.6...6.6/.6...66./.66666../..666.../......../........'],
  ['A3,C3,B3','......../22....22/......../......../2.7CC7.2/A..77..A/B7.77.7B/27....72'],
- ['l10','..3333../.3....3./3......3/3......3/3......3/3......3/.3....3./..3333..',31],
+ ['l10','..3333../.3....3./3......3/3......3/3......3/3......3/.3....3./..3333..'],
  ['i14,s1000','......../554*.455/..***.../.*e#*e../..***.../.47g774./......../55....55'],
  ['C14,i20','..dC.*../..*7.g../*gg7.g*d/.....7C7/7C7...../d*g.7gg*/..g.7*../..*.Cd..'],
- ['b4,C4','..3333../1......1/......../3O1..1O3/......../......../O3....3O/3......3',0,8],
+ ['b4,C4','..3333../1......1/......../3O1..1O3/......../......../O3....3O/3......3',8],
  ['c12,l8','......../......../......../......../.5XXXX5./X5.XX.5X/2..XX..2/X......X'],
- ['i16','......../.1.66.1./.1*ff*1./.1****1./..****../.1aaaa1./......../........',38],
- ['A3,C3','..4..4../..4..4../224..42C/......../42....2A/4......A/4......4/4......C',32],
- ['A4,B4,C4','.AA..AA./B..BB..B/B......B/B......B/.C....C./..C..C../...CC.../........',40]
-].map(([g,p,mv=0,bt=0,tr])=>({g:g.split(',').map(x=>[x[0],+x.slice(1)]),p:p.split('/'),mv,bt,tr}));
+ ['i16','......../.1.66.1./.1*ff*1./.1****1./..****../.1aaaa1./......../........'],
+ ['A5,C5','..4..4../..4..4../224..42C/......../42....2A/4......A/4......4/4......C'],
+ ['A4,B4,C4','.AA..AA./B..BB..B/B......B/B......B/.C....C./..C..C../...CC.../........']
+].map(([g,p,bt=0,tr])=>({g:g.split(',').map(x=>[x[0],+x.slice(1)]),p:p.split('/'),bt,tr}));
 const HARD=lv=>lv%5===4;
 const GEMS='ABC',GEMC={A:2,B:6,C:1,X:1,O:0};
 const starsFor=(n,L)=>n<=L.par?3:n<=Math.ceil(L.par*1.5)?2:1;
@@ -2351,7 +2347,7 @@ function hud(){
  $('bar').parentNode.classList.toggle('gone',m==='classic'&&!easy&&S.score>=PRG.best.classic);
  $('ptxt').innerHTML=`${ic(m==='classic'&&!easy?'crown':'target')}${fmt(S.score)} / ${fmt(Math.max(goal,S.score))}`;
  $('goals').hidden=m!=='level';$('bar').parentNode.hidden=m==='level';
- if(m==='level'){const L=LV[S.lv],left=L.mv-S.placed;$('sub').innerHTML=L.mv?`<span class="mvl${left<=5?' low':''}">${t('mvLeft',{n:left})}</span>`:t('moves',{n:S.placed});drawGoals()}
+ if(m==='level'){$('sub').textContent='';drawGoals()}
  else if(m==='daily'){const st=starsFor(S.placed,{par:S.par});$('sub').innerHTML=`${t('moves',{n:S.placed})}<span class="ms">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span>`}
  else $('sub').textContent='';
  $('timer').hidden=m!=='rush';if(m==='rush')htime();else $('pmas')?.classList.remove('low');
@@ -2407,7 +2403,6 @@ function place(i,r,c){
  const goal=goalOf();
  if(S.gp?lvDone():goal&&S.score>=goal){S.phase='end';stopTimer();return setTimeout(()=>finish('win'),n?1300:500)}
  if(boom){S.phase='end';setTimeout(()=>{if(!S||S.phase!=='end')return;explode();SND.lose();setTimeout(()=>finish('bomb'),1100)},n?700:300);return}
- if(S.gp&&LV[S.lv].mv&&S.placed>=LV[S.lv].mv){S.phase='end';setTimeout(()=>{if(!S||S.phase!=='end')return;mood('dead');SND.lose();buzz([60,40,60]);setTimeout(()=>finish('moves'),600)},n?1100:400);return}
  if(!S.tray.some(x=>x&&anyFit(x.s))){S.phase='end';stopTimer();setTimeout(stuck,n?900:450)}
 }
 function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
@@ -2479,10 +2474,10 @@ function finish(kind){
    if(!old)setTimeout(()=>{SND.star(0);buzz(25)},900);
    /* the pieces won: they go to the picture album, where the player puts them in place */
    const won=old?'':`<div class="wpc">${Array.from({length:PPL},(_,x)=>c-PPL+x).map(j=>j<NP*PN?pcSVG(j/PN|0,AL.q[j/PN|0][j%PN]):ic('piece')).join('')}</div><p class="win">${c<=NP*PN?t('gotPc'):t('extra',{n:c-NP*PN})}</p>`;
-   h=`${mas('','joy')}<h2>${t('complete')}</h2>${won}<div class="escore" data-n="${S.score}">0</div><p>${t('moves',{n:S.placed})}</p>${all&&!old?`<p class="win">${t('allClear')}</p>`:''}
+   h=`${mas('','joy')}<h2>${t('complete')}</h2>${won}<div class="escore" data-n="${S.score}">0</div>${all&&!old?`<p class="win">${t('allClear')}</p>`:''}
     <div class="row2"><button class="big c p" data-act="toalbum">${ic('i-pic')}${t('putPc')}</button>${last?`<button class="big c" data-act="tolevels">${ic('i-grid')}${t('levels')}</button>`:`<button class="big c" data-act="next">${t('next')}${ic('i-next')}</button>`}</div><div class="lnks"><button class="lnk" data-act="retry">${t('retry')}</button>${last?'':`<button class="lnk" data-act="tolevels">${t('levels')}</button>`}</div>`;
   }else{
-   h=`${mas('','dead')}<h2>${t(kind==='bomb'?'boom':kind==='moves'?'noMoves':'noSpace')}</h2><p>${t('failed')}</p><div class="gls end">${$('goals').innerHTML}</div>
+   h=`${mas('','dead')}<h2>${t(kind==='bomb'?'boom':'noSpace')}</h2><p>${t('failed')}</p><div class="gls end">${$('goals').innerHTML}</div>
     <div class="row2"><button class="big c p" data-act="tolevels">${ic('i-grid')}${t('levels')}</button><button class="big c" data-act="retry">${ic('i-retry')}${t('retry')}</button></div>`;
   }
  }else if(m==='daily'){
@@ -2699,17 +2694,17 @@ function renderHome(){
    one more line in SETS, its name in the table below, and the files in sw.js. */
 Object.entries({en:'Exit',vi:'Thoát',es:'Salir',pt:'Sair',fr:'Quitter',de:'Verlassen',id:'Keluar',ja:'やめる',ko:'나가기',zh:'退出'}).forEach(([l,v])=>T[l].exit=v);
 Object.entries({
- en:['Collection','Build the picture','Dragon','Phoenix','Tree village','Picture {n}','Picture complete!','Drag the pieces to where they belong','Clear levels to win more pieces','{n} more pieces are waiting for the next pictures','{n} spare pieces, kept for new pictures','You won 2 puzzle pieces!','Place it','Finish a picture, then put it in here','Drag each finished picture to where it belongs','The mystery is solved!','All 8 done! Uncover the mystery','Finished pictures','In {n} moves','{n} moves left','Out of moves!','The bomb went off!','Collect {n} gems','Break {n} layers of ice','Smash {n} crates','Clear {n} lines','{n}× clear 2+ lines at once','Reach a combo of x{n}','Defuse {n} bombs in time','All pictures complete','Clear the lines that run through them','Uncover it'],
- vi:['Bộ sưu tập','Ghép ảnh','Rồng','Phượng hoàng','Làng trên cây','Ảnh {n}','Đã ghép xong ảnh!','Kéo từng mảnh vào đúng chỗ của nó','Qua màn để nhận thêm mảnh ghép','Còn {n} mảnh để dành cho các ảnh sau','{n} mảnh dư, để dành cho tranh mới','Bạn nhận được 2 mảnh ghép!','Ghép ảnh','Ghép xong ảnh nào thì đặt ảnh đó vào đây','Kéo ảnh đã ghép vào đúng chỗ của nó','Bí ẩn đã lộ diện!','Đủ 8 ảnh! Khám phá bí ẩn','Ảnh đã ghép xong','Trong {n} lượt','Còn {n} lượt','Hết lượt rồi!','Bom nổ rồi!','Gom {n} viên đá quý','Phá {n} lớp băng','Phá {n} thùng gỗ','Xóa {n} hàng hoặc cột','{n} lần xóa 2 hàng trở lên cùng lúc','Nối chuỗi combo x{n}','Gỡ {n} quả bom trước khi nổ','Đã ghép xong tất cả','Xóa hàng hoặc cột đi qua chúng','Khám phá'],
- es:['Colección','Montar la imagen','Dragón','Fénix','Aldea del árbol','Imagen {n}','¡Imagen completa!','Arrastra cada pieza a su sitio','Supera niveles para ganar más piezas','{n} piezas más esperan a las próximas imágenes','{n} piezas de reserva para nuevas imágenes','¡Has ganado 2 piezas!','Colocarla','Termina una imagen y colócala aquí','Arrastra cada imagen terminada a su sitio','¡Misterio resuelto!','¡Ya están las 8! Descubre el misterio','Imágenes terminadas','En {n} jugadas','Quedan {n} jugadas','¡Sin jugadas!','¡La bomba explotó!','Reúne {n} gemas','Rompe {n} capas de hielo','Rompe {n} cajas','Elimina {n} líneas','{n}× elimina 2+ líneas a la vez','Logra un combo x{n}','Desactiva {n} bombas a tiempo','Todas las imágenes completas','Elimina las líneas que pasan por ellos','Descubrir'],
- pt:['Coleção','Montar a imagem','Dragão','Fênix','Vila da árvore','Imagem {n}','Imagem completa!','Arraste cada peça para o lugar certo','Vença níveis para ganhar mais peças','Mais {n} peças esperam as próximas imagens','{n} peças guardadas para novas imagens','Você ganhou 2 peças!','Encaixar','Termine uma imagem e coloque-a aqui','Arraste cada imagem pronta para o lugar certo','Mistério resolvido!','As 8 estão prontas! Revele o mistério','Imagens prontas','Em {n} jogadas','Restam {n} jogadas','Acabaram as jogadas!','A bomba explodiu!','Junte {n} gemas','Quebre {n} camadas de gelo','Quebre {n} caixas','Limpe {n} linhas','{n}× limpe 2+ linhas de uma vez','Faça um combo x{n}','Desarme {n} bombas a tempo','Todas as imagens completas','Limpe as linhas que passam por eles','Revelar'],
- fr:['Collection','Assembler l’image','Dragon','Phénix','Village perché','Image {n}','Image terminée !','Faites glisser chaque pièce à sa place','Réussissez des niveaux pour gagner des pièces','{n} autres pièces attendent les prochaines images','{n} pièces gardées pour de nouvelles images','Vous gagnez 2 pièces !','La placer','Terminez une image, puis placez-la ici','Faites glisser chaque image finie à sa place','Mystère résolu !','Les 8 sont là ! Percez le mystère','Images terminées','En {n} coups','{n} coups restants','Plus de coups !','La bombe a explosé !','Récoltez {n} gemmes','Brisez {n} couches de glace','Brisez {n} caisses','Effacez {n} lignes','{n}× effacez 2+ lignes d’un coup','Atteignez un combo x{n}','Désamorcez {n} bombes à temps','Toutes les images sont terminées','Effacez les lignes qui les traversent','Découvrir'],
- de:['Sammlung','Bild legen','Drache','Phönix','Baumdorf','Bild {n}','Bild fertig!','Zieh jedes Teil an seinen Platz','Schaffe Level, um mehr Teile zu gewinnen','{n} weitere Teile warten auf die nächsten Bilder','{n} Teile aufgehoben für neue Bilder','Du hast 2 Puzzleteile gewonnen!','Einsetzen','Mach ein Bild fertig und setz es hier ein','Zieh jedes fertige Bild an seinen Platz','Rätsel gelöst!','Alle 8 fertig! Lüfte das Geheimnis','Fertige Bilder','In {n} Zügen','Noch {n} Züge','Keine Züge mehr!','Die Bombe ist explodiert!','Sammle {n} Edelsteine','Brich {n} Eisschichten','Zerschlage {n} Kisten','Räume {n} Reihen ab','{n}× 2+ Reihen auf einmal','Schaffe eine Combo x{n}','Entschärfe {n} Bomben rechtzeitig','Alle Bilder fertig','Räume die Reihen ab, in denen sie liegen','Aufdecken'],
- id:['Koleksi','Susun gambar','Naga','Feniks','Desa pohon','Gambar {n}','Gambar lengkap!','Seret tiap kepingan ke tempatnya','Selesaikan level untuk mendapat kepingan','{n} kepingan lagi menunggu gambar berikutnya','{n} kepingan disimpan untuk gambar baru','Kamu dapat 2 kepingan!','Pasang','Selesaikan satu gambar, lalu taruh di sini','Seret tiap gambar yang selesai ke tempatnya','Misteri terpecahkan!','Sudah 8! Ungkap misterinya','Gambar selesai','Dalam {n} langkah','Sisa {n} langkah','Langkah habis!','Bomnya meledak!','Kumpulkan {n} permata','Pecahkan {n} lapis es','Hancurkan {n} peti','Hapus {n} garis','{n}× hapus 2+ garis sekaligus','Capai combo x{n}','Jinakkan {n} bom tepat waktu','Semua gambar lengkap','Hapus garis yang melewatinya','Ungkap'],
- ja:['コレクション','絵を作る','ドラゴン','鳳凰','大樹の村','絵 {n}','絵が完成！','ピースを正しい場所へドラッグ','ステージをクリアしてピースを集めよう','あと{n}個は次の絵のピース','予備のピース{n}個（新しい絵のために保管）','ピースを2個ゲット！','はめる','絵を完成させたら、ここに置こう','完成した絵を正しい場所へドラッグ','正体が明らかに！','8枚そろった！正体を確かめよう','完成した絵','{n}手以内','残り{n}手','手数切れ！','爆弾が爆発！','宝石を{n}個集める','氷を{n}層こわす','木箱を{n}個こわす','{n}列を消す','2列以上の同時消しを{n}回','コンボx{n}を達成','爆弾{n}個を時間内に解除','すべての絵が完成','それがある行や列をそろえて消そう','確かめる'],
- ko:['컬렉션','그림 맞추기','용','봉황','나무 위 마을','그림 {n}','그림 완성!','조각을 제자리로 끌어다 놓으세요','레벨을 클리어하면 조각을 더 얻어요','다음 그림의 조각 {n}개가 기다려요','여분 조각 {n}개, 새 그림을 위해 보관 중','퍼즐 조각 2개를 얻었어요!','맞추기','그림을 완성하면 여기에 놓을 수 있어요','완성한 그림을 제자리로 끌어다 놓으세요','정체가 드러났어요!','8개 완성! 정체를 밝혀 보세요','완성한 그림','{n}수 안에','{n}수 남음','수를 다 썼어요!','폭탄이 터졌어요!','보석 {n}개 모으기','얼음 {n}겹 깨기','나무 상자 {n}개 부수기','{n}줄 지우기','2줄 이상 한 번에 지우기 {n}회','콤보 x{n} 달성','폭탄 {n}개를 제때 해체','모든 그림 완성','그것이 놓인 줄을 지우세요','밝히기'],
- zh:['收藏','拼图片','龙','凤凰','树上村庄','图画 {n}','拼图完成！','把每块拼图拖到正确的位置','过关可获得更多拼图块','还有{n}块留给后面的图画','多出{n}块，留给新图画','你获得了2块拼图！','去拼图','拼好一张图画，就能放到这里','把拼好的图画拖到正确的位置','谜底揭晓！','8张齐了！去揭开谜底','已完成的图画','限{n}步','剩余{n}步','步数用完了！','炸弹爆炸了！','收集{n}颗宝石','打碎{n}层冰','砸开{n}个木箱','消除{n}行或列','{n}次同时消除2行以上','达成连击x{n}','及时拆除{n}个炸弹','所有图画已完成','消除它们所在的行或列','揭开谜底']
-}).forEach(([l,v])=>['album','tabS','tabB','tabB2','tabB3','picN','picDone','drag','need','wait','extra','gotPc','putPc','lockB','dragB','doneB','goB','coll','mvIn','mvLeft','noMoves','boom','gA','gi','gc','gl','gm','gx','gb','albAll','how','seeB'].forEach((k,i)=>T[l][k]=v[i]));
+ en:['Collection','Build the picture','Dragon','Phoenix','Tree village','Picture {n}','Picture complete!','Drag the pieces to where they belong','Clear levels to win more pieces','{n} more pieces are waiting for the next pictures','{n} spare pieces, kept for new pictures','You won 2 puzzle pieces!','Place it','Finish a picture, then put it in here','Drag each finished picture to where it belongs','The mystery is solved!','All 8 done! Uncover the mystery','Finished pictures','In {n} moves','Collect {n} gems','Break {n} layers of ice','Smash {n} crates','Clear {n} lines','{n}× clear 2+ lines at once','Reach a combo of x{n}','Defuse {n} bombs in time','All pictures complete','Clear the lines that run through them','Uncover it'],
+ vi:['Bộ sưu tập','Ghép ảnh','Rồng','Phượng hoàng','Làng trên cây','Ảnh {n}','Đã ghép xong ảnh!','Kéo từng mảnh vào đúng chỗ của nó','Qua màn để nhận thêm mảnh ghép','Còn {n} mảnh để dành cho các ảnh sau','{n} mảnh dư, để dành cho tranh mới','Bạn nhận được 2 mảnh ghép!','Ghép ảnh','Ghép xong ảnh nào thì đặt ảnh đó vào đây','Kéo ảnh đã ghép vào đúng chỗ của nó','Bí ẩn đã lộ diện!','Đủ 8 ảnh! Khám phá bí ẩn','Ảnh đã ghép xong','Trong {n} lượt','Gom {n} viên đá quý','Phá {n} lớp băng','Phá {n} thùng gỗ','Xóa {n} hàng hoặc cột','{n} lần xóa 2 hàng trở lên cùng lúc','Nối chuỗi combo x{n}','Gỡ {n} quả bom trước khi nổ','Đã ghép xong tất cả','Xóa hàng hoặc cột đi qua chúng','Khám phá'],
+ es:['Colección','Montar la imagen','Dragón','Fénix','Aldea del árbol','Imagen {n}','¡Imagen completa!','Arrastra cada pieza a su sitio','Supera niveles para ganar más piezas','{n} piezas más esperan a las próximas imágenes','{n} piezas de reserva para nuevas imágenes','¡Has ganado 2 piezas!','Colocarla','Termina una imagen y colócala aquí','Arrastra cada imagen terminada a su sitio','¡Misterio resuelto!','¡Ya están las 8! Descubre el misterio','Imágenes terminadas','En {n} jugadas','Reúne {n} gemas','Rompe {n} capas de hielo','Rompe {n} cajas','Elimina {n} líneas','{n}× elimina 2+ líneas a la vez','Logra un combo x{n}','Desactiva {n} bombas a tiempo','Todas las imágenes completas','Elimina las líneas que pasan por ellos','Descubrir'],
+ pt:['Coleção','Montar a imagem','Dragão','Fênix','Vila da árvore','Imagem {n}','Imagem completa!','Arraste cada peça para o lugar certo','Vença níveis para ganhar mais peças','Mais {n} peças esperam as próximas imagens','{n} peças guardadas para novas imagens','Você ganhou 2 peças!','Encaixar','Termine uma imagem e coloque-a aqui','Arraste cada imagem pronta para o lugar certo','Mistério resolvido!','As 8 estão prontas! Revele o mistério','Imagens prontas','Em {n} jogadas','Junte {n} gemas','Quebre {n} camadas de gelo','Quebre {n} caixas','Limpe {n} linhas','{n}× limpe 2+ linhas de uma vez','Faça um combo x{n}','Desarme {n} bombas a tempo','Todas as imagens completas','Limpe as linhas que passam por eles','Revelar'],
+ fr:['Collection','Assembler l’image','Dragon','Phénix','Village perché','Image {n}','Image terminée !','Faites glisser chaque pièce à sa place','Réussissez des niveaux pour gagner des pièces','{n} autres pièces attendent les prochaines images','{n} pièces gardées pour de nouvelles images','Vous gagnez 2 pièces !','La placer','Terminez une image, puis placez-la ici','Faites glisser chaque image finie à sa place','Mystère résolu !','Les 8 sont là ! Percez le mystère','Images terminées','En {n} coups','Récoltez {n} gemmes','Brisez {n} couches de glace','Brisez {n} caisses','Effacez {n} lignes','{n}× effacez 2+ lignes d’un coup','Atteignez un combo x{n}','Désamorcez {n} bombes à temps','Toutes les images sont terminées','Effacez les lignes qui les traversent','Découvrir'],
+ de:['Sammlung','Bild legen','Drache','Phönix','Baumdorf','Bild {n}','Bild fertig!','Zieh jedes Teil an seinen Platz','Schaffe Level, um mehr Teile zu gewinnen','{n} weitere Teile warten auf die nächsten Bilder','{n} Teile aufgehoben für neue Bilder','Du hast 2 Puzzleteile gewonnen!','Einsetzen','Mach ein Bild fertig und setz es hier ein','Zieh jedes fertige Bild an seinen Platz','Rätsel gelöst!','Alle 8 fertig! Lüfte das Geheimnis','Fertige Bilder','In {n} Zügen','Sammle {n} Edelsteine','Brich {n} Eisschichten','Zerschlage {n} Kisten','Räume {n} Reihen ab','{n}× 2+ Reihen auf einmal','Schaffe eine Combo x{n}','Entschärfe {n} Bomben rechtzeitig','Alle Bilder fertig','Räume die Reihen ab, in denen sie liegen','Aufdecken'],
+ id:['Koleksi','Susun gambar','Naga','Feniks','Desa pohon','Gambar {n}','Gambar lengkap!','Seret tiap kepingan ke tempatnya','Selesaikan level untuk mendapat kepingan','{n} kepingan lagi menunggu gambar berikutnya','{n} kepingan disimpan untuk gambar baru','Kamu dapat 2 kepingan!','Pasang','Selesaikan satu gambar, lalu taruh di sini','Seret tiap gambar yang selesai ke tempatnya','Misteri terpecahkan!','Sudah 8! Ungkap misterinya','Gambar selesai','Dalam {n} langkah','Kumpulkan {n} permata','Pecahkan {n} lapis es','Hancurkan {n} peti','Hapus {n} garis','{n}× hapus 2+ garis sekaligus','Capai combo x{n}','Jinakkan {n} bom tepat waktu','Semua gambar lengkap','Hapus garis yang melewatinya','Ungkap'],
+ ja:['コレクション','絵を作る','ドラゴン','鳳凰','大樹の村','絵 {n}','絵が完成！','ピースを正しい場所へドラッグ','ステージをクリアしてピースを集めよう','あと{n}個は次の絵のピース','予備のピース{n}個（新しい絵のために保管）','ピースを2個ゲット！','はめる','絵を完成させたら、ここに置こう','完成した絵を正しい場所へドラッグ','正体が明らかに！','8枚そろった！正体を確かめよう','完成した絵','{n}手以内','宝石を{n}個集める','氷を{n}層こわす','木箱を{n}個こわす','{n}列を消す','2列以上の同時消しを{n}回','コンボx{n}を達成','爆弾{n}個を時間内に解除','すべての絵が完成','それがある行や列をそろえて消そう','確かめる'],
+ ko:['컬렉션','그림 맞추기','용','봉황','나무 위 마을','그림 {n}','그림 완성!','조각을 제자리로 끌어다 놓으세요','레벨을 클리어하면 조각을 더 얻어요','다음 그림의 조각 {n}개가 기다려요','여분 조각 {n}개, 새 그림을 위해 보관 중','퍼즐 조각 2개를 얻었어요!','맞추기','그림을 완성하면 여기에 놓을 수 있어요','완성한 그림을 제자리로 끌어다 놓으세요','정체가 드러났어요!','8개 완성! 정체를 밝혀 보세요','완성한 그림','{n}수 안에','보석 {n}개 모으기','얼음 {n}겹 깨기','나무 상자 {n}개 부수기','{n}줄 지우기','2줄 이상 한 번에 지우기 {n}회','콤보 x{n} 달성','폭탄 {n}개를 제때 해체','모든 그림 완성','그것이 놓인 줄을 지우세요','밝히기'],
+ zh:['收藏','拼图片','龙','凤凰','树上村庄','图画 {n}','拼图完成！','把每块拼图拖到正确的位置','过关可获得更多拼图块','还有{n}块留给后面的图画','多出{n}块，留给新图画','你获得了2块拼图！','去拼图','拼好一张图画，就能放到这里','把拼好的图画拖到正确的位置','谜底揭晓！','8张齐了！去揭开谜底','已完成的图画','限{n}步','收集{n}颗宝石','打碎{n}层冰','砸开{n}个木箱','消除{n}行或列','{n}次同时消除2行以上','达成连击x{n}','及时拆除{n}个炸弹','所有图画已完成','消除它们所在的行或列','揭开谜底']
+}).forEach(([l,v])=>['album','tabS','tabB','tabB2','tabB3','picN','picDone','drag','need','wait','extra','gotPc','putPc','lockB','dragB','doneB','goB','coll','boom','gA','gi','gc','gl','gm','gx','gb','albAll','how','seeB'].forEach((k,i)=>T[l][k]=v[i]));
 const KA='puzzly-album-v1',PN=8,SN=8,PC=4,PW=125,PH=150,FULL=(1<<PN)-1;
 const art=i=>`art/${i+1}.webp`,ink=i=>`art/${i+1}-line.webp`;   // ink: the same picture as a black line drawing
 /* the sets: the name of the big picture, and its dark shape. Pictures 0-7 belong to the first, 8-15 to the second, and so on */
@@ -2946,7 +2941,7 @@ function startGame(mode,lv=0){
 /* what this level asks for, in words; shown at the start and when the goals above the board are tapped */
 function lvToast(){
  if(!S||S.mode!=='level'||SCR!=='play')return;const L=LV[S.lv],bd=rel($('board'));hush('.toast');
- fxEl('toast lvt',`<b>${t('level')} ${S.lv+1}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.mv?`<span class="mvn">${t('mvIn',{n:L.mv})}</span>`:''}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
+ fxEl('toast lvt',`<b>${t('level')} ${S.lv+1}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
 }
 function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid)||g.mode==='level'&&!g.gp)return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
 function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go(S&&S.mode==='level'?'levels':'home')}
