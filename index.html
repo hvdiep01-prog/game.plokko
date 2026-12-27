@@ -904,6 +904,7 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ffe14d"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 2 0 2-2z" fill="#fff6c0"/></symbol>
  <symbol id="flag" viewBox="0 0 32 32"><path d="M8 4v25" stroke="#7a4a1a" stroke-width="3" stroke-linecap="round"/><path d="M9 5h16l-4 5 4 5H9z" fill="#ff4f6a" stroke="#a3102a" stroke-width="2" stroke-linejoin="round"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 24 24"><path d="M11.500 3.500H18a2.500 2.500 0 0 1 2.500 2.500v12a2.500 2.500 0 0 1-2.500 2.500h-6.500M14 12H3.500M8 7.200 3.200 12 8 16.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="currentColor"><rect x="10" y="1" width="4" height="6" rx="1.3"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(45 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(90 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(135 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(180 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(225 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(270 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="5.3" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
  <symbol id="i-pic" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4" fill="#fff"/><path d="M5.500 9.500a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="#6fd0ff"/><circle cx="11" cy="12.500" r="2.600" fill="#ffd21f"/><path d="M5.500 21l6-6 4.500 4.500 4-3.500 6.500 6v.5a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="#2fae5a"/></symbol>
@@ -1005,7 +1006,7 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
    <div id="albb"></div>
   </section>
   <section id="play" class="scr" hidden>
-   <div class="top"><button class="ib" data-act="home" data-tl="home"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
+   <div class="top"><button class="ib" data-act="home" data-tl="home" id="hexit"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
    <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
    <div class="info"><div class="prog"><i id="bar"></i><span id="ptxt"></span></div><button class="gls" id="goals" data-act="goals" hidden></button><div id="timer" hidden><svg><use href="#i-clock"/></svg><b>2:00</b></div></div>
    <div class="mid" id="mid"><div class="frame" id="frame"><div class="lights" id="lights" aria-hidden="true"></div><div id="board"></div></div><div class="tray" id="tray"></div><div id="wpick" role="radiogroup" hidden></div></div>
@@ -2339,6 +2340,8 @@ function hud(){
  if(!S)return;const m=S.mode;
  const hp=$('hpill');
  hp.innerHTML=m==='level'?`${ic('flag')}<span>${t('level')} ${S.lv+1}</span>`:m==='daily'?`${ic('i-cal')}<span>${dayLabel(S.day)}</span>`:`${ic('crown')}<span>${fmt(Math.max(PRG.best[m],S.score))}</span>`;
+ /* in a level the corner button leads out to the list of levels, elsewhere to the home screen */
+ const ex=$('hexit'),et=m==='level'?'exit':'home';if(ex.dataset.tl!==et){ex.dataset.tl=et;ex.innerHTML=ic('i-'+et)}ex.setAttribute('aria-label',t(et));
  hp.classList.toggle('rec',!!S.rb&&(m==='classic'||m==='rush'));
  const easy=m==='classic'&&S.score<CG,goal=m==='classic'?(easy?CG:PRG.best.classic):goalOf();
  $('bar').style.width=(goal?Math.min(100,S.score/goal*100):100)+'%';
@@ -2668,11 +2671,16 @@ function dailyBtn(){
  const sub=done?`<span class="ok">${ic('i-check')}${t('dDone')}${dd.streak>1?` · ${t('streak',{n:dd.streak})}`:''}</span>`:`${t('goal',{n:fmt(p.goal)})}${alive&&dd.streak?` · ${t('streak',{n:dd.streak})}`:''}`;
  return`<button class="big dl" data-act="daily">${calIc()}<span>${t('daily')}<small>${sub}</small></span></button>`;
 }
-function renderHome(){
+/* the game left unfinished, if it can still be played on */
+function savedGame(){
  const g=ld(KG,null),ok=g&&Array.isArray(g.grid)&&g.grid.length===N&&['classic','rush','level','daily'].includes(g.mode)&&(g.mode!=='level'||g.gp&&LV[g.lv]&&g.gp.length===LV[g.lv].g.length)&&(g.phase==='play'||g.phase==='paused');
+ return ok?g:null;
+}
+function renderHome(){
+ const g=savedGame();
  $('hbest').textContent=fmt(PRG.best.classic);
  [...$('logo').children].forEach((s,i)=>{const P=pal();s.style.setProperty('--c',P[i%P.length]);s.style.setProperty('--i',i)});
- $('menu').innerHTML=(ok?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
+ $('menu').innerHTML=(g?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
   dailyBtn()+
   `<button class="big" data-act="levels">${ic('i-grid')}<span>${t('levels')}<small>${t('levelsD')}</small></span></button>`+
   `<button class="big p" data-act="classic">${ic('i-inf')}<span>${t('classic')}</span></button>`+
@@ -2687,6 +2695,7 @@ function renderHome(){
    Pieces are counted from the levels cleared (PRG.lv), so levels won before there was an album count too.
    Pieces past the last set are spare, kept for pictures still to come. To add a set: its eight pictures and its shadow in art/, cut as POS says,
    one more line in SETS, its name in the table below, and the files in sw.js. */
+Object.entries({en:'Exit',vi:'Thoát',es:'Salir',pt:'Sair',fr:'Quitter',de:'Verlassen',id:'Keluar',ja:'やめる',ko:'나가기',zh:'退出'}).forEach(([l,v])=>T[l].exit=v);
 Object.entries({
  en:['Collection','Build the picture','Dragon','Phoenix','Tree village','Picture {n}','Picture complete!','Drag the pieces to where they belong','Clear levels to win more pieces','{n} more pieces are waiting for the next pictures','{n} spare pieces, kept for new pictures','You won 2 puzzle pieces!','Place it','Finish a picture, then put it in here','Drag each finished picture to where it belongs','The mystery is solved!','All 8 done! Uncover the mystery','Finished pictures','In {n} moves','{n} moves left','Out of moves!','The bomb went off!','Collect {n} gems','Break {n} layers of ice','Smash {n} crates','Clear {n} lines','{n}× clear 2+ lines at once','Reach a combo of x{n}','Defuse {n} bombs in time','All pictures complete','Clear the lines that run through them','Uncover it'],
  vi:['Bộ sưu tập','Ghép ảnh','Rồng','Phượng hoàng','Làng trên cây','Ảnh {n}','Đã ghép xong ảnh!','Kéo từng mảnh vào đúng chỗ của nó','Qua màn để nhận thêm mảnh ghép','Còn {n} mảnh để dành cho các ảnh sau','{n} mảnh dư, để dành cho tranh mới','Bạn nhận được 2 mảnh ghép!','Ghép ảnh','Ghép xong ảnh nào thì đặt ảnh đó vào đây','Kéo ảnh đã ghép vào đúng chỗ của nó','Bí ẩn đã lộ diện!','Đủ 8 ảnh! Khám phá bí ẩn','Ảnh đã ghép xong','Trong {n} lượt','Còn {n} lượt','Hết lượt rồi!','Bom nổ rồi!','Gom {n} viên đá quý','Phá {n} lớp băng','Phá {n} thùng gỗ','Xóa {n} hàng hoặc cột','{n} lần xóa 2 hàng trở lên cùng lúc','Nối chuỗi combo x{n}','Gỡ {n} quả bom trước khi nổ','Đã ghép xong tất cả','Xóa hàng hoặc cột đi qua chúng','Khám phá'],
@@ -2933,7 +2942,7 @@ function lvToast(){
  fxEl('toast lvt',`<b>${t('level')} ${S.lv+1}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.mv?`<span class="mvn">${t('mvIn',{n:L.mv})}</span>`:''}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
 }
 function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid)||g.mode==='level'&&!g.gp)return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
-function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go('home')}
+function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go(S&&S.mode==='level'?'levels':'home')}
 
 /* ---------- settings & dialogs ---------- */
 function modal(h,quiet){const m=$('modal');m.innerHTML=h;m.hidden=false;$('dim').hidden=false;if(!quiet)SND.whoosh();m.querySelector('button')?.focus({preventScroll:true})}
@@ -3021,7 +3030,8 @@ document.addEventListener('click',e=>{
  if(a==='levels')go('levels');
  else if(a==='back')go('home');
  else if(a==='classic'||a==='rush'||a==='daily')startGame(a);
- else if(a==='lv')startGame('level',+k);
+ /* a level left half-way goes on where it was; its retry button starts it afresh */
+ else if(a==='lv'){const g=savedGame();if(g&&g.mode==='level'&&g.lv===+k)contGame();else startGame('level',+k)}
  else if(a==='pic')openPic(+k);
  else if(a==='album')go('album');
  else if(a==='toalbum'){closeModal();go('album',1)}
