@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Puzzly">
 <script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<meta name="claude:search" content="Puzzly is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has 10 levels with pre-placed blocks, a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, a two-minute Time Rush, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, nine single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
+<meta name="claude:search" content="Puzzly is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has 100 levels with pre-placed blocks and goals that change from one level to the next (points, gems, ice, crates, bombs, lines, combos, limited moves), where every win gives a jigsaw piece to put into place by hand in a picture album (ten pieces make a picture, eight pictures make one big one), a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, a two-minute Time Rush, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, nine single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@ body.vmode #home .hero{flex:1;min-height:0}
 body[data-scr=home] #app{--wpo:linear-gradient(#0000,#0000)}
 body[data-skin=photo] .frame,body[data-skin=duo] .frame{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body[data-skin=photo] #score,body[data-skin=photo] #sub,body[data-skin=duo] #score,body[data-skin=duo] #sub{text-shadow:0 2px 6px #000c}
-#app{position:fixed;inset:0;height:var(--fh,auto);overflow:hidden;background:radial-gradient(130% 75% at 50% -5%,var(--bg2),transparent 70%),radial-gradient(90% 60% at 0 105%,var(--bg3),transparent 70%),var(--bg1)}
+#app{position:fixed;inset:0;height:var(--fh,auto);overflow:hidden;overflow:clip;background:radial-gradient(130% 75% at 50% -5%,var(--bg2),transparent 70%),radial-gradient(90% 60% at 0 105%,var(--bg3),transparent 70%),var(--bg1)}
 #app::before,#app::after{content:'';position:absolute;inset:0;pointer-events:none}
 body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 100px,#fff,transparent),radial-gradient(2px 2px at 140px 50px,#ffe9a8,transparent),radial-gradient(1.2px 1.2px at 60px 150px,#fff,transparent);background-size:180px 180px;opacity:.55}
 #dim{position:absolute;inset:0;background:#0009}
@@ -166,27 +166,131 @@ body[data-skin=candy] #app::before{background:radial-gradient(1.6px 1.6px at 20p
 
 /* levels */
 .ttl{margin:0;font:800 32px/1 var(--f)}
-.lvs{margin:10px 0 0}
-#lvgrid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:18px;align-content:start;padding:0 4px}
-.lvc{position:relative;height:110px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:22px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;text-align:left;color:var(--ink);transition:transform .12s}
-.lvc .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 19px/1 var(--f);background:linear-gradient(#ffe14d,#ffae1f);color:#3b2400;box-shadow:0 3px 0 #b36a0b}
-.lvc.lock .num{background:linear-gradient(#c9c3e6,#8f89ad);color:#fff;box-shadow:0 3px 0 #5a5478}
-.mw{position:relative;flex:none}
-.mini{display:grid;grid-template-columns:repeat(8,8px);grid-auto-rows:8px;gap:1px;padding:4px;border-radius:9px;background:var(--bd);flex:none;box-shadow:inset 0 0 0 1px #ffffff14}
-.mini i{border-radius:2px;background:var(--gl)}
-.lvi{display:grid;gap:6px;justify-items:start}
-.lvi .st{display:flex;gap:2px}
-.lvi .st svg{width:24px;height:24px;fill:#0000003a}
-.lvi .st svg.on{fill:#ffd21f;filter:drop-shadow(0 1.5px 0 #a86a00)}
-.lvi small{display:flex;align-items:center;gap:4px;font:800 16px/1 var(--f);color:var(--ink2)}
-.lvi small svg{width:17px;height:17px}
-.lvc.lock .mini,.lvc.lock .st,.lvc.lock small{opacity:.4;filter:grayscale(.8)}
+.lvs{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 2px;flex:none}
+.lvs .pill{height:48px;font-size:19px;padding:0 14px 0 9px}
+.lvs .big{flex:1;min-width:0;min-height:58px;padding:5px 12px;gap:10px;font-size:21px}
+.lvs .big>svg{width:32px;height:32px}
+.lvs .big small{font-size:13px}
+.big.v{--b1:#ffb36a;--b2:#f4702a;--b3:#9a3a0c;--bt:#fff}
+.bdg{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#e5233d;color:#fff;font:800 18px/1 var(--f);box-shadow:0 0 0 3px #fff}
+/* the list scrolls inside the screen; the side and top padding leaves room for the glow of the current level */
+#lvgrid{position:relative;width:calc(100% + 20px);flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:8px;align-content:start;padding:10px 14px 14px}
+#lvgrid::-webkit-scrollbar{display:none}
+.lvc{position:relative;height:136px;display:grid;grid-template-rows:26px minmax(0,1fr) 20px;justify-items:center;gap:6px;padding:8px 8px 9px;border-radius:20px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;color:var(--ink);transition:transform .12s;content-visibility:auto;contain-intrinsic-size:auto 136px}
+.lvh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;font:800 20px/1 var(--f)}
+.lvh svg{width:24px;height:24px}
+.lps{display:flex}
+.lps svg+svg{margin-left:-7px}
+.lvh .no{opacity:.28;filter:grayscale(1)}
+.mini{height:100%;aspect-ratio:1;display:block;border-radius:5px;background:#0000002e}
+.lvg{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px/1 var(--f);color:var(--ink2)}
+.lvg span{display:flex;align-items:center;gap:2px}
+.lvg svg{width:17px;height:17px}
+.lvc.lock .mini,.lvc.lock .lvg,.lvc.lock .lvh{opacity:.4;filter:grayscale(.8)}
 .lvc .lk{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;color:#fff;filter:drop-shadow(0 2px 3px #000b)}
 .lvc.cur{animation:glow 1.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 5px 0 #0000003a,0 0 0 4px var(--acc),0 0 22px var(--acc)}}
 .lvc.nope{animation:sh .35s}
 
+/* the picture album */
+/* a tall phone has room to spare; on a short one the loose pieces get smaller, and if even that is not enough the screen scrolls */
+#albb{width:calc(100% + 20px);flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 10px 4px;margin-bottom:-4px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+#albb::-webkit-scrollbar{display:none}
+.apn{border-radius:22px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;color:var(--ink)}
+.apic{width:100%;flex:none;padding:7px}
+.jig{display:block;width:100%;height:auto;border-radius:13px;overflow:hidden;background:#231c47}
+.jig .slot0{fill:none;stroke:#7b3ff2;stroke-width:1.800;stroke-dasharray:7 5;opacity:.75}
+.jig .seam{fill:none;stroke:#fff;stroke-width:1.500;opacity:.5}
+.jig .new{fill:#fff;animation:jnew .7s both}
+@keyframes jnew{from{opacity:.85}to{opacity:0}}
+.jpc{display:block;overflow:visible}
+.jpc .o{fill:none;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.asay{min-height:20px;margin:0;font:700 15.500px/1.250 var(--f);color:var(--ink2);text-align:center;text-wrap:balance;flex:none}
+.asay b{color:var(--acc)}
+.atray{width:100%;height:264px;flex:0 1 auto;min-height:136px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:2px}
+.alp{display:grid;place-items:center;touch-action:none;cursor:grab;min-width:0;min-height:0;filter:drop-shadow(3px 4px 0 #0000004d)}
+.alp .jpc{height:min(124px,100%);width:auto;min-height:0}
+.alp.drag{visibility:hidden}
+.atray.none{height:auto;min-height:0;flex:none;display:block;padding:14px 0}
+.atray .big{max-width:300px;margin:0 auto}
+#aflt{position:fixed;left:0;top:0;z-index:50;pointer-events:none;transform-origin:0 0;filter:drop-shadow(8px 10px 0 #00000040);will-change:transform}
+#aflt .jpc,#aflt img{display:block;width:100%;height:100%}
+/* the shelf: one compact card for each set of pictures, the one they build on the left */
+.aset{width:100%;flex:none;display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px 11px;padding:10px}
+.amy{position:relative;border-radius:13px;transition:transform .12s;align-self:center}
+.amy:active,.ath:is(.on,.now):active{transform:scale(.95)}
+.amy .bgp{height:auto;width:100%;box-shadow:0 0 0 2px #ffffff52}
+.asr{display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0}
+.asr h3{margin:0;padding:2px 2px 0;font:800 19px/1 var(--f);color:var(--ink);display:flex;justify-content:space-between}
+.asr h3 span:last-child{color:var(--ink2);font-size:16px}
+.agr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.aset .big{grid-column:1/-1;min-height:52px;font-size:20px}
+.aset .big span{flex:none}
+.aset .big small{font-size:13px}
+.ath{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#0000003d;display:grid;place-items:center;color:#ffffff9c;font:800 24px/1 var(--f);box-shadow:inset 0 0 0 2px #ffffff38}
+.ath img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ath span{position:relative;padding:4px 6px;border-radius:9px;background:#1b142bd9;font-size:14px;color:#fff}
+.ath.on{box-shadow:0 0 0 2px #fff,0 3px 8px #0006}
+.amy .bdg{position:absolute;right:-6px;top:-7px;margin:0}
+.ath.now,.amy.now{animation:glow 1.4s ease-in-out infinite}
+.abig{padding:7px;flex:none}
+.bgp{position:relative;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:5/6;height:420px;border-radius:13px;overflow:hidden;background:#231c47}
+.bgp div{position:relative;min-width:0;min-height:0;box-shadow:inset 0 0 0 .7px #ffffff66}
+.bgp.dark{background:#231c47 0 0/100% 100%}
+.amy .dark div{box-shadow:none}
+.abig .bgp.all{height:468px}
+.bgp.all div{box-shadow:none}
+.bgp img{position:absolute;inset:0;width:100%;height:100%}
+/* finished: the pictures overlap by a hair, so no line shows between them */
+.bgp.all img{inset:-.5px;width:calc(100% + 1px);height:calc(100% + 1px)}
+.bgp .new::after{content:'';position:absolute;inset:0;background:#fff;animation:jnew .7s both}
+.atray.t8{height:134px;flex:none;grid-template-columns:repeat(4,1fr);gap:7px}
+.atray.t8 .alp img{width:100%;border-radius:7px;display:block;box-shadow:0 0 0 2px #fff}
+.sheet .bgp{height:auto!important;width:100%}
+.jwr{position:relative;overflow:hidden;border-radius:13px}
+.jwr.fin::after{content:'';position:absolute;inset:-20% auto -20% -45%;width:34%;background:linear-gradient(90deg,#fff0,#ffffffb8,#fff0);rotate:14deg;animation:jshine 1s .5s ease-in-out both}
+@keyframes jshine{to{left:125%}}
+/* the piece won, on the sheet at the end of a level */
+.wpc{height:132px;display:flex;justify-content:center;align-items:center;gap:4px}
+.wpc svg{height:132px;width:auto;filter:drop-shadow(5px 5px 0 #0000004d);animation:wpc .7s .35s cubic-bezier(.3,1.5,.5,1) backwards}
+.wpc svg+svg{animation-delay:.55s}
+@keyframes wpc{from{transform:translateY(-50px) scale(1.700) rotate(-24deg);opacity:0}}
+.lnks{display:flex;justify-content:center;gap:18px}
+
 /* play */
+/* Levels: what is asked for, one chip per goal, where the other modes show their progress bar */
+.gls{flex:1;display:flex;justify-content:center;gap:7px;height:34px;color:#fff}
+.gls[hidden]{display:none}
+.gl{position:relative;flex:0 1 150px;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 10px 0 7px;border-radius:99px;background:#00000047;box-shadow:inset 0 2px 4px #0004;overflow:hidden}
+.gl>svg{position:relative;z-index:1;width:25px;height:25px;flex:none}
+.gl b{position:relative;z-index:1;display:flex;align-items:baseline;font:800 19px/1 var(--f);text-shadow:0 1px 2px #000a}
+.gl b small{font-size:14px;opacity:.85}
+.gl b svg{width:23px;height:23px;align-self:center}
+.gl>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#4fae22,#7fd42a);opacity:.75;transition:width .4s}
+.gl.ok>i{opacity:1}
+.gl.pp{animation:bump .3s;--bs:1.100}
+.gls.end{flex:none;flex-wrap:wrap;height:auto}
+#play .info:has(#goals:not([hidden])){height:36px;margin-top:5px}
+#stage #play:has(#goals:not([hidden])) .srow{height:84px}
+#play:has(#goals:not([hidden])) .mid{padding-top:8px}
+.toast.lvt .how{margin-top:9px;font-size:14.500px}
+.mvl{padding:2px 11px 1px;border-radius:99px;background:#0000003d;font-size:16px;line-height:1.250;color:#fff}
+.mvl.low{background:#d8281a;--bs:1.080;animation:bump .8s infinite}
+.gfly{position:absolute;left:0;top:0;width:32px;height:32px}
+.gfly svg{width:32px;height:32px;filter:drop-shadow(2px 3px 0 #0000004d)}
+.ovl{position:absolute;left:11%;top:11%;width:78%;height:78%;z-index:2;display:block;filter:drop-shadow(0 1px 0 #0000004d)}
+.ovl.cr{left:0;top:0;width:100%;height:100%;filter:none}
+.ovl text{font:800 15px/1 var(--f);fill:#fff;text-anchor:middle}
+.hurry .ovl{animation:hurry .45s infinite alternate}
+.hurry .ovl text{fill:#ff6a5a}
+@keyframes hurry{to{transform:scale(1.140)}}
+/* ice: lies over the cell, and over a block standing on it */
+.cell.ice1::after,.cell.ice2::after{content:'';position:absolute;inset:1px;z-index:3;pointer-events:none;border-radius:5px;background:linear-gradient(135deg,#ffffffa8 0 14%,#ffffff1f 15% 34%,#ffffff70 35% 42%,#ffffff1f 43%),#45beff6b;box-shadow:inset 0 0 0 2px #d9f5ffd9,inset 0 0 9px #ffffffa0}
+.cell.ice2::after{background:linear-gradient(45deg,#0000 47%,#ffffffd0 48% 51%,#0000 52%),linear-gradient(135deg,#ffffffc8 0 18%,#ffffff40 19% 34%,#ffffff9c 35% 44%,#ffffff40 45%),#4fb9f0a0;box-shadow:inset 0 0 0 3px #f2fcff,inset 0 0 12px #ffffffc0}
+.toast.lvt{animation-duration:3.200s;padding:14px 22px 16px}
+.toast.lvt span{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;font-size:18px}
+.toast.lvt span svg{width:27px;height:27px;flex:none}
+.toast.lvt .mvn{color:var(--acc);font-weight:800}
 .srow{width:100%;height:90px;display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;flex:none}
 #pmas{width:86px;height:86px;filter:drop-shadow(0 4px 5px #0005)}
 .sbox{display:grid;justify-items:center}
@@ -345,32 +449,14 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 @keyframes beam{from{opacity:1;transform:scale(1,.4)}to{opacity:0;transform:scale(1,1.7)}}
 @keyframes beamv{from{opacity:1;transform:scale(.4,1)}to{opacity:0;transform:scale(1.7,1)}}
 .pr{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center}
-.pr .rays{position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rw);margin:calc(var(--rw)/-2) 0 0 calc(var(--rw)/-2);border-radius:50%;background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 15%,transparent);mask:radial-gradient(closest-side,#000 15%,transparent);animation:spin 4s linear infinite,raysIn var(--dur) ease-out forwards}
 @keyframes spin{to{rotate:360deg}}
 @keyframes raysIn{0%{opacity:0;scale:.2}15%{opacity:1;scale:1}75%{opacity:.9}100%{opacity:0;scale:1.3}}
-.pr .wd{position:relative;display:inline-block;font:800 var(--z)/1 var(--f);animation:prA var(--dur) cubic-bezier(.2,1,.3,1) forwards}
+.pr .wd{position:relative;display:inline-block;animation:prA var(--dur) cubic-bezier(.2,1,.3,1) forwards}
 @keyframes prA{0%{scale:.3;opacity:0}12%{scale:1.15;opacity:1}22%{scale:1}78%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -60px;scale:1.05}}
-.pr.wob .wd{animation:prA var(--dur) cubic-bezier(.2,1,.3,1) forwards,wob .5s ease-in-out 3 alternate}
 @keyframes wob{from{rotate:-4deg}to{rotate:4deg}}
-.pr .o{position:absolute;left:0;top:0;width:100%}
-.pr .f{position:relative;display:block}
-.pr i{font-style:normal;display:inline-block}
-.pr .o i{color:var(--o);-webkit-text-stroke:var(--sw) var(--o);text-shadow:0 var(--dp) 0 var(--o),0 0 var(--gw) var(--gc)}
-.pr .f i{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.pr.let i{animation:letIn .55s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(var(--i)*45ms)}
-@keyframes letIn{from{translate:0 -40px;scale:.2;opacity:0}}
-.t1{--g:linear-gradient(#fff,#d6ecff);--o:#2f55d4;--sw:7px;--dp:3px;--gw:0px;--gc:transparent;--dur:1s}
-.t2{--g:linear-gradient(#e6ffff,#5ee7ff 55%,#14a5e8);--o:#0b3f8f;--sw:8px;--dp:4px;--gw:16px;--gc:#2ec7ff;--dur:1.15s}
-.t3{--g:linear-gradient(#fffbd0,#ffd84a 45%,#ff9a00);--o:#8a3300;--sw:9px;--dp:5px;--gw:22px;--gc:#ffb02e;--dur:1.3s;--rw:250px;--rc:#ffd84a44}
-.t4{--g:linear-gradient(#ffe3f8,#ff6ae0 45%,#9b3cff);--o:#3f0b72;--sw:10px;--dp:5px;--gw:26px;--gc:#ff5ad8;--dur:1.45s;--rw:320px;--rc:#ff9af044}
-.t5{--o:#1e0838;--sw:10px;--dp:6px;--gw:30px;--gc:#ffffffaa;--dur:1.65s;--rw:380px;--rc:#ffffff3a}
-.t5 .f i{background:linear-gradient(#fff,hsl(var(--h) 100% 64%) 45%,hsl(var(--h) 100% 42%));-webkit-background-clip:text;background-clip:text}
-.t6{--g:linear-gradient(100deg,#ffe57a 0%,#ffc21f 25%,#fff 42%,#ffb300 58%,#ff8c00 100%);--o:#6b2a00;--sw:11px;--dp:6px;--gw:34px;--gc:#ffd24a;--dur:2s;--rw:440px;--rc:#fff3a044}
-.t6 .f i{background-size:250% 100%;animation:letIn .55s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*45ms) backwards,shine 1.6s linear infinite}
-@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
-.pr .s2{display:block;font:800 22px/1.2 var(--f);color:#fff;text-shadow:0 2px 0 #6b2a00,0 0 10px #ffb300;margin-top:6px}
-/* "Combo xN" sits in the same block, under the praise word, so the two never cross */
-.pr .cbl{display:block;margin-top:8px;font:800 30px/1 var(--f);color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
+.pr .s2{display:block;font:800 26px/1.2 var(--f);color:#fff;text-shadow:0 2px 0 #6b2a00,0 0 10px #ffb300}
+/* "Combo xN" sits in the same block, under the bonus, so the two never cross */
+.pr .cbl{display:block;margin:4px 0;font:800 30px/1 var(--f);color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
 .pr .cbl.cbx{font-size:42px;color:#ffd83a;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 4px 0 #000}
 .pr .cbl.cbred{color:#ff4a4a}
 .pr .cbl.cbpur{color:#c56cff}
@@ -612,12 +698,11 @@ body[data-skin=mosaic] .lights,body[data-skin=duo] .lights{display:block}
 
 /* light effects (Settings, or turned on by itself when effects make frames slow): no spinning rays, flashes or wide glows;
    the particles are thinned out in P() */
-body.lite :is(.pr,.ban) .rays,body.lite .flash,body.lite .lfx :is(.lfo,.lfi){display:none}
+body.lite .ban .rays,body.lite .flash,body.lite .lfx :is(.lfo,.lfi){display:none}
 body.lite .lfx .lfh{filter:none}
-body.lite .pr .o i{text-shadow:0 var(--dp) 0 var(--o)}
 body.lite .ban .big1{filter:drop-shadow(0 6px 0 #6b2a00);animation:none}
 body.lite .sp{text-shadow:0 3px 0 #0008}
-@media(prefers-reduced-motion:reduce){.lights i,.eq b{animation:none!important}.logo span,#hmasw,.rays,.shk1,.shk2,.shk3,.pr i,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.lights i,.eq b{animation:none!important}.logo span,#hmasw,.rays,.shk1,.shk2,.shk3,.mas,.mas .ey,.lvc.cur,#app::before,#app::after,#timer.low{animation:none!important}}
 /* ---------- Default theme, play screen: the worlds. Each time the board is cleared completely another one comes (Default's own look, then these),
    changing the background, the blocks (their look and colours) and the board (see below); the buttons and text stay Default's (a light world
    only darkens them). No world's background moves. body[data-world] is set
@@ -723,6 +808,9 @@ body[data-wk=s] #app{background:var(--wbg)}
 body[data-wl] #play .ib,body[data-wl] #play .pill{background:#0000002e}
 body[data-wl] #score{color:var(--wsc,#fff);text-shadow:0 3px 0 #ffffff8c}
 body[data-wl] .prog{background:#0000002b}
+body[data-wl] #sub{color:var(--wsc,#fff)}
+body[data-wl] .gl{background:#0000007a}
+body[data-wl] .mvl:not(.low){background:#0000007a}
 body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000002a,inset 0 2px 0 #ffffff66}
 
 /* ---------- logo: PUZZLY chữ IN HOA 3D nhiều màu + dòng BLOCK PUZZLE một màu ---------- */
@@ -755,6 +843,7 @@ body[data-wk=s][data-wl] .frame{box-shadow:0 0 0 3px var(--fre),0 8px 20px #0000
 #logo.sx .t1{stop-color:color-mix(in srgb,var(--tc),#fff 40%)}
 #logo.sx .t2{stop-color:var(--tc)}
 #logo.sx .t3{stop-color:color-mix(in srgb,var(--tc),#000 12%)}
+@media(prefers-reduced-motion:reduce){.jwr.fin::after{display:none}.wpc svg,.gl.pp,.hurry .ovl,.mvl.low,.ath.now,.amy.now,.jig .new,.bgp .new{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#logo.sx>.lt{animation:none!important}}
 /* PUZZLY letter colours (same on every theme) */
 #logo.sx>.lt:nth-child(1){--k:#FF4545}#logo.sx>.lt:nth-child(2){--k:#2F8CFF}#logo.sx>.lt:nth-child(3){--k:#FFC21A}#logo.sx>.lt:nth-child(4){--k:#33CF5A}#logo.sx>.lt:nth-child(5){--k:#FF7A1A}#logo.sx>.lt:nth-child(6){--k:#B05CFF}
@@ -808,14 +897,26 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
 <body data-skin="candy">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs><linearGradient id="pzg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><clipPath id="pzc"><rect x="12" y="20" width="96" height="82" rx="7"/></clipPath></defs>
+ <symbol id="piece" viewBox="0 0 24 24"><path d="M3 7.500h5.200c-1.500-3.200.3-5.500 2.800-5.500s4.300 2.300 2.800 5.500H19v5c3-1.400 4.500.6 4.500 2.700S22 19.300 19 18v4.500H3v-5c2.600 1.200 4.200-.6 4.200-2.500S5.600 11.300 3 12.500z" fill="#4fd1ff" stroke="#14639c" stroke-width="1.500" stroke-linejoin="round"/></symbol>
  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5 1.3-7.1L1.8 9.2l7.1-.9z"/></symbol>
  <symbol id="crown" viewBox="0 0 32 32"><path d="M4 24L2 9l8 6 6-10 6 10 8-6-2 15z" fill="#ffd21f" stroke="#a86a00" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="24" width="24" height="4" rx="1" fill="#f0a800" stroke="#a86a00" stroke-width="1.5"/><circle cx="16" cy="18" r="2.5" fill="#ff3b3b"/></symbol>
  <symbol id="target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#ff3b3b" stroke="#8a1010" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="#fff"/><circle cx="16" cy="16" r="4.5" fill="#ff3b3b"/></symbol>
  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ffe14d"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 2 0 2-2z" fill="#fff6c0"/></symbol>
  <symbol id="flag" viewBox="0 0 32 32"><path d="M8 4v25" stroke="#7a4a1a" stroke-width="3" stroke-linecap="round"/><path d="M9 5h16l-4 5 4 5H9z" fill="#ff4f6a" stroke="#a3102a" stroke-width="2" stroke-linejoin="round"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 24 24"><path d="M11.500 3.500H18a2.500 2.500 0 0 1 2.500 2.500v12a2.500 2.500 0 0 1-2.500 2.500h-6.500M14 12H3.500M8 7.200 3.200 12 8 16.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="currentColor"><rect x="10" y="1" width="4" height="6" rx="1.3"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(45 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(90 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(135 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(180 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(225 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(270 12 12)"/><rect x="10" y="1" width="4" height="6" rx="1.3" transform="rotate(315 12 12)"/></g><circle cx="12" cy="12" r="5.3" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+ <symbol id="i-pic" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4" fill="#fff"/><path d="M5.500 9.500a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="#6fd0ff"/><circle cx="11" cy="12.500" r="2.600" fill="#ffd21f"/><path d="M5.500 21l6-6 4.500 4.500 4-3.500 6.500 6v.5a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z" fill="#2fae5a"/></symbol>
+ <symbol id="g-A" viewBox="0 0 32 32"><path d="M16 2.500l11.700 6.750v13.500L16 29.500 4.300 22.750V9.250z" fill="#ff2f55" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/><path d="M16 4.500l9.800 5.700-4.600 2.700-5.200-3-5.200 3-4.600-2.700z" fill="#ff9db0"/><path d="M6.200 10.800l4.600 2.700v5l-4.600 2.800z" fill="#ff6683"/><path d="M25.800 10.800l-4.600 2.700v5l4.600 2.800zM16 27.400l-9.300-5.300 4.600-2.700 4.700 2.700 4.700-2.700 4.600 2.700z" fill="#c4103a"/></symbol>
+ <symbol id="g-B" viewBox="0 0 32 32"><path d="M10.500 2.500h11L27 8v16l-5.500 5.500h-11L5 24V8z" fill="#14b866" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/><path d="M11.200 4.500h9.600L18.800 9h-5.600zM7 8.800l2.600 2.300v9.800L7 23.200z" fill="#8ff2bd"/><path d="M25 8.800l-2.600 2.300v9.800l2.600 2.300zM11.200 27.500h9.600l-2-4.500h-5.600z" fill="#0a7a41"/><rect x="11.500" y="10.500" width="9" height="11" rx="1" fill="#3fdc8c"/></symbol>
+ <symbol id="g-C" viewBox="0 0 32 32"><path d="M8.500 4h15L30 12 16 29.500 2 12z" fill="#2f8bff" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/><path d="M9.300 6h13.400l2.300 5H7z" fill="#b5dcff"/><path d="M4.500 13h6.300L15 25.500z" fill="#6fb4ff"/><path d="M27.500 13h-6.300L17 25.500z" fill="#1259c4"/></symbol>
+ <symbol id="g-c" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="3" fill="#b8763a" stroke="#6b3d17" stroke-width="2"/><path d="M8 7h16v18H8z" fill="#d79a58"/><path d="M8 13h16M8 19h16" stroke="#9a5f2a" stroke-width="1.500"/><path d="M7 25L25 7" stroke="#6b3d17" stroke-width="6.500"/><path d="M7 25L25 7" stroke="#c98a4a" stroke-width="4"/><path d="M2.500 7.500h27M2.500 24.500h27" stroke="#6b3d17" stroke-width="1.400"/><g fill="#f3d9b0"><circle cx="5" cy="4.700" r="1.200"/><circle cx="27" cy="4.700" r="1.200"/><circle cx="5" cy="27.300" r="1.200"/><circle cx="27" cy="27.300" r="1.200"/></g></symbol>
+ <symbol id="g-b" viewBox="0 0 32 32"><path d="M20 9c1.500-4 4.500-5 7-3.500" fill="none" stroke="#fff" stroke-width="4.600" stroke-linecap="round"/><path d="M20 9c1.500-4 4.500-5 7-3.500" fill="none" stroke="#a9743f" stroke-width="2.200" stroke-linecap="round"/><circle cx="15" cy="18.500" r="11.800" fill="#2b2d3d" stroke="#fff" stroke-width="2"/><path d="M8 13.500a8.500 8.500 0 0 1 5-3.600" fill="none" stroke="#8a90b0" stroke-width="2.200" stroke-linecap="round"/><path d="M27.500 1l1 3 3 .8-2.700 1.500.2 3-2.300-2-2.900 1 1.200-2.800-1.700-2.500 3 .4z" fill="#ffc42e"/></symbol>
+ <symbol id="g-i" viewBox="0 0 32 32"><rect x="2.500" y="2.500" width="27" height="27" rx="5" fill="#a9e6ff" stroke="#fff" stroke-width="2.600"/><path d="M6 17L17 6M8 25L25 8" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".85"/><path d="M15 27l3-5 5-1 4-5" fill="none" stroke="#3f9fd6" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+ <symbol id="g-l" viewBox="0 0 32 32"><g fill="#ffffff40"><rect x="2" y="2" width="28" height="7" rx="2"/><rect x="2" y="23" width="28" height="7" rx="2"/></g><rect x="1" y="11" width="30" height="10" rx="3" fill="#fff"/><g fill="#ff9d2e"><rect x="3" y="13" width="5.500" height="6" rx="1"/><rect x="9.800" y="13" width="5.500" height="6" rx="1"/><rect x="16.700" y="13" width="5.500" height="6" rx="1"/><rect x="23.500" y="13" width="5.500" height="6" rx="1"/></g></symbol>
+ <symbol id="g-m" viewBox="0 0 32 32"><rect x="1" y="3" width="30" height="11" rx="3" fill="#fff"/><rect x="1" y="18" width="30" height="11" rx="3" fill="#fff"/><g fill="#ff4fa0"><rect x="3" y="5" width="5.500" height="7" rx="1"/><rect x="9.800" y="5" width="5.500" height="7" rx="1"/><rect x="16.700" y="5" width="5.500" height="7" rx="1"/><rect x="23.500" y="5" width="5.500" height="7" rx="1"/></g><g fill="#35b8ff"><rect x="3" y="20" width="5.500" height="7" rx="1"/><rect x="9.800" y="20" width="5.500" height="7" rx="1"/><rect x="16.700" y="20" width="5.500" height="7" rx="1"/><rect x="23.500" y="20" width="5.500" height="7" rx="1"/></g></symbol>
+ <symbol id="g-x" viewBox="0 0 24 24"><path d="M12 1c1.200 4.500 7 6.500 7 13a7 7 0 0 1-14 0c0-3.500 2.300-5.800 3.500-7 0 2.300 1.200 3.500 2.300 3.500 0-3.500-1.200-7 1.200-9.500z" fill="#ff7a1f" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 2 0 2-2z" fill="#ffe14d"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></symbol>
  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5"/><rect x="2" y="13" width="9" height="9" rx="2.5"/><rect x="13" y="13" width="9" height="9" rx="2.5" opacity=".5"/></g></symbol>
@@ -897,13 +998,17 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
   </section>
   <section id="levels" class="scr" hidden>
    <div class="top"><button class="ib" data-act="back" data-tl="home"><svg><use href="#i-back"/></svg></button><h1 class="ttl" data-t="levels">Levels</h1><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div>
-   <div class="pill lvs"><svg class="sy"><use href="#star"/></svg><span id="lstars">0/30</span></div>
+   <div class="lvs"><div class="pill"><svg><use href="#flag"/></svg><span id="lpcs">0/100</span></div><button class="big v" data-act="album" id="lalb"></button></div>
    <div id="lvgrid"></div>
   </section>
+  <section id="album" class="scr" hidden>
+   <div class="top"><button class="ib" data-act="albback" data-tl="levels"><svg><use href="#i-back"/></svg></button><h1 class="ttl" id="alt">Collection</h1><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div>
+   <div id="albb"></div>
+  </section>
   <section id="play" class="scr" hidden>
-   <div class="top"><button class="ib" data-act="home" data-tl="home"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
+   <div class="top"><button class="ib" data-act="home" data-tl="home" id="hexit"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
    <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
-   <div class="info"><div class="prog"><i id="bar"></i><span id="ptxt"></span></div><div id="timer" hidden><svg><use href="#i-clock"/></svg><b>2:00</b></div></div>
+   <div class="info"><div class="prog"><i id="bar"></i><span id="ptxt"></span></div><button class="gls" id="goals" data-act="goals" hidden></button><div id="timer" hidden><svg><use href="#i-clock"/></svg><b>2:00</b></div></div>
    <div class="mid" id="mid"><div class="frame" id="frame"><div class="lights" id="lights" aria-hidden="true"></div><div id="board"></div></div><div class="tray" id="tray"></div><div id="wpick" role="radiogroup" hidden></div></div>
    <div id="tut" hidden><div class="tx"><b id="tuT"></b><span id="tuS"></span></div><button id="tuSkip"></button></div>
   </section>
@@ -916,6 +1021,7 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
 <div id="taps"></div>
 <div id="thint" hidden></div>
 <div id="float" hidden></div>
+<div id="aflt" hidden></div>
 <input type="file" id="phf" accept="image/*" hidden>
 <input type="file" id="pkf" accept="image/*" multiple hidden>
 <input type="file" id="vpf" accept="video/*,.mp4,.m4v,.webm,.mov" hidden>
@@ -938,16 +1044,16 @@ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANGS=[['en','English'],['vi','Tiếng Việt'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['id','Bahasa Indonesia'],['ja','日本語'],['ko','한국어'],['zh','中文']];
 const LOC={en:'en-US',vi:'vi-VN',es:'es-ES',pt:'pt-BR',fr:'fr-FR',de:'de-DE',id:'id-ID',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
 const T={
-en:{levels:'Levels',classic:'Classic',rush:'Time Rush',cont:'Continue',best:'Best',level:'Level',target:'Target',settings:'Settings',sfx:'Sound',music:'Music',voice:'Voice',vib:'Vibration',theme:'Theme',lang:'Language',done:'Done',levelsD:'10 puzzles, win stars',classicD:'Easy blocks to 3,000, then random',mixT:'Random blocks!',mixD:'Any shape can appear now',sk_photo:'Photo',pick:'Choose photo',crop:'Crop photo',cropH:'Drag to move · pinch or scroll to zoom',cropR:'Reset',cropZ:'Zoom',photoErr:"This photo couldn't be used",rushD:'Score 1,000 in 2 minutes',goal:'Reach {n} points',noSpace:'Out of space!',timeUp:"Time's up!",complete:'Level complete!',won:'Challenge complete!',failed:'Level failed',newBest:'New best!',retry:'Retry',next:'Next',home:'Home',again:'Play again',moves:'Moves: {n}',par:'3 stars: {n} moves or fewer',score:'Score',timeLeft:'{n}s left',allClear:'You cleared every level!',lost:'Combo lost',rushStars:'3 stars: 60s left · 2 stars: 30s left',sk_candy:'Candy',},
-vi:{levels:'Màn chơi',classic:'Cổ điển',rush:'Đua giờ',cont:'Chơi tiếp',best:'Kỷ lục',level:'Màn',target:'Mục tiêu',settings:'Cài đặt',sfx:'Âm thanh',music:'Nhạc nền',voice:'Giọng đọc',vib:'Rung',theme:'Giao diện',lang:'Ngôn ngữ',done:'Xong',levelsD:'10 màn xếp sẵn, săn sao',classicD:'Khối dễ đến 3.000 điểm, sau đó ngẫu nhiên',mixT:'Khối ngẫu nhiên!',mixD:'Từ giờ mọi loại khối đều có thể ra',sk_photo:'Ảnh riêng',pick:'Chọn ảnh',crop:'Cắt ảnh',cropH:'Kéo để di chuyển · chụm hoặc lăn chuột để phóng to',cropR:'Đặt lại',cropZ:'Thu phóng',photoErr:'Không dùng được ảnh này',rushD:'Đạt 1.000 điểm trong 2 phút',goal:'Đạt {n} điểm',noSpace:'Hết chỗ rồi!',timeUp:'Hết giờ!',complete:'Qua màn!',won:'Hoàn thành thử thách!',failed:'Chưa qua màn',newBest:'Kỷ lục mới!',retry:'Chơi lại',next:'Màn tiếp',home:'Trang chủ',again:'Chơi lại',moves:'Lượt: {n}',par:'3 sao: tối đa {n} lượt',score:'Điểm',timeLeft:'còn {n} giây',allClear:'Bạn đã phá đảo tất cả các màn!',lost:'Mất combo',rushStars:'3 sao: còn 60 giây · 2 sao: còn 30 giây',sk_candy:'Kẹo ngọt',},
-es:{levels:'Niveles',classic:'Clásico',rush:'Contrarreloj',cont:'Continuar',best:'Récord',level:'Nivel',target:'Meta',settings:'Ajustes',sfx:'Sonido',music:'Música',voice:'Voz',vib:'Vibración',theme:'Tema',lang:'Idioma',done:'Listo',levelsD:'10 puzles, gana estrellas',classicD:'Bloques fáciles hasta 3.000, luego al azar',mixT:'¡Bloques al azar!',mixD:'Ahora puede salir cualquier forma',sk_photo:'Foto',pick:'Elegir foto',crop:'Recortar foto',cropH:'Arrastra para mover · pellizca o usa la rueda para hacer zoom',cropR:'Restablecer',cropZ:'Zoom',photoErr:'No se pudo usar esta foto',rushD:'Logra 1.000 puntos en 2 minutos',goal:'Llega a {n} puntos',noSpace:'¡Sin espacio!',timeUp:'¡Se acabó el tiempo!',complete:'¡Nivel superado!',won:'¡Reto superado!',failed:'Nivel fallido',newBest:'¡Nuevo récord!',retry:'Reintentar',next:'Siguiente',home:'Inicio',again:'Jugar otra vez',moves:'Jugadas: {n}',par:'3 estrellas: {n} jugadas o menos',score:'Puntos',timeLeft:'quedan {n} s',allClear:'¡Superaste todos los niveles!',lost:'Combo perdido',rushStars:'3 estrellas: quedan 60 s · 2 estrellas: 30 s',sk_candy:'Caramelo',},
-pt:{levels:'Níveis',classic:'Clássico',rush:'Contra o tempo',cont:'Continuar',best:'Recorde',level:'Nível',target:'Meta',settings:'Ajustes',sfx:'Som',music:'Música',voice:'Voz',vib:'Vibração',theme:'Tema',lang:'Idioma',done:'Pronto',levelsD:'10 quebra-cabeças com estrelas',classicD:'Blocos fáceis até 3.000, depois aleatórios',mixT:'Blocos aleatórios!',mixD:'Agora qualquer forma pode aparecer',sk_photo:'Foto',pick:'Escolher foto',crop:'Recortar foto',cropH:'Arraste para mover · faça pinça ou role para dar zoom',cropR:'Redefinir',cropZ:'Zoom',photoErr:'Não foi possível usar esta foto',rushD:'Faça 1.000 pontos em 2 minutos',goal:'Alcance {n} pontos',noSpace:'Sem espaço!',timeUp:'Tempo esgotado!',complete:'Nível concluído!',won:'Desafio concluído!',failed:'Nível não concluído',newBest:'Novo recorde!',retry:'Tentar de novo',next:'Próximo',home:'Início',again:'Jogar de novo',moves:'Jogadas: {n}',par:'3 estrelas: até {n} jogadas',score:'Pontos',timeLeft:'restam {n} s',allClear:'Você venceu todos os níveis!',lost:'Combo perdido',rushStars:'3 estrelas: restam 60 s · 2 estrelas: 30 s',sk_candy:'Doce',},
-fr:{levels:'Niveaux',classic:'Classique',rush:'Contre-la-montre',cont:'Continuer',best:'Record',level:'Niveau',target:'Objectif',settings:'Réglages',sfx:'Sons',music:'Musique',voice:'Voix',vib:'Vibration',theme:'Thème',lang:'Langue',done:'OK',levelsD:'10 puzzles, gagnez des étoiles',classicD:"Blocs faciles jusqu'à 3 000, puis au hasard",mixT:'Blocs au hasard !',mixD:'Toutes les formes peuvent apparaître',sk_photo:'Photo',pick:'Choisir une photo',crop:'Recadrer la photo',cropH:'Glissez pour déplacer · pincez ou faites défiler pour zoomer',cropR:'Réinitialiser',cropZ:'Zoom',photoErr:"Impossible d'utiliser cette photo",rushD:'1 000 points en 2 minutes',goal:'Atteignez {n} points',noSpace:'Plus de place !',timeUp:'Temps écoulé !',complete:'Niveau réussi !',won:'Défi réussi !',failed:'Niveau échoué',newBest:'Nouveau record !',retry:'Réessayer',next:'Suivant',home:'Accueil',again:'Rejouer',moves:'Coups : {n}',par:'3 étoiles : {n} coups max',score:'Score',timeLeft:'{n} s restantes',allClear:'Tous les niveaux sont réussis !',lost:'Combo perdu',rushStars:'3 étoiles : 60 s restantes · 2 étoiles : 30 s',sk_candy:'Bonbon',},
-de:{levels:'Level',classic:'Klassisch',rush:'Zeitrennen',cont:'Weiter',best:'Rekord',level:'Level',target:'Ziel',settings:'Einstellungen',sfx:'Sound',music:'Musik',voice:'Stimme',vib:'Vibration',theme:'Design',lang:'Sprache',done:'Fertig',levelsD:'10 Rätsel, sammle Sterne',classicD:'Leichte Blöcke bis 3.000, dann zufällig',mixT:'Zufällige Blöcke!',mixD:'Jetzt kann jede Form kommen',sk_photo:'Foto',pick:'Foto wählen',crop:'Foto zuschneiden',cropH:'Ziehen zum Verschieben · Finger spreizen oder scrollen zum Zoomen',cropR:'Zurücksetzen',cropZ:'Zoom',photoErr:'Dieses Foto geht leider nicht',rushD:'1.000 Punkte in 2 Minuten',goal:'Erreiche {n} Punkte',noSpace:'Kein Platz mehr!',timeUp:'Zeit abgelaufen!',complete:'Level geschafft!',won:'Herausforderung geschafft!',failed:'Level verloren',newBest:'Neuer Rekord!',retry:'Nochmal',next:'Weiter',home:'Start',again:'Nochmal spielen',moves:'Züge: {n}',par:'3 Sterne: höchstens {n} Züge',score:'Punkte',timeLeft:'noch {n} s',allClear:'Du hast alle Level geschafft!',lost:'Combo verloren',rushStars:'3 Sterne: 60 s übrig · 2 Sterne: 30 s',sk_candy:'Bonbon',},
-id:{levels:'Level',classic:'Klasik',rush:'Lomba Waktu',cont:'Lanjutkan',best:'Rekor',level:'Level',target:'Target',settings:'Pengaturan',sfx:'Efek',music:'Musik',voice:'Suara',vib:'Getar',theme:'Tema',lang:'Bahasa',done:'Selesai',levelsD:'10 teka-teki, kumpulkan bintang',classicD:'Blok mudah sampai 3.000, lalu acak',mixT:'Blok acak!',mixD:'Sekarang semua bentuk bisa muncul',sk_photo:'Foto',pick:'Pilih foto',crop:'Potong foto',cropH:'Geser untuk memindah · cubit atau gulir untuk zoom',cropR:'Atur ulang',cropZ:'Zoom',photoErr:'Foto ini tidak bisa dipakai',rushD:'Raih 1.000 poin dalam 2 menit',goal:'Capai {n} poin',noSpace:'Tidak ada tempat!',timeUp:'Waktu habis!',complete:'Level selesai!',won:'Tantangan selesai!',failed:'Level gagal',newBest:'Rekor baru!',retry:'Ulangi',next:'Lanjut',home:'Beranda',again:'Main lagi',moves:'Langkah: {n}',par:'3 bintang: maks. {n} langkah',score:'Skor',timeLeft:'sisa {n} detik',allClear:'Semua level selesai!',lost:'Kombo putus',rushStars:'3 bintang: sisa 60 dtk · 2 bintang: sisa 30 dtk',sk_candy:'Permen',},
-ja:{levels:'ステージ',classic:'クラシック',rush:'タイムラッシュ',cont:'つづきから',best:'ベスト',level:'ステージ',target:'目標',settings:'設定',sfx:'効果音',music:'BGM',voice:'ボイス',vib:'バイブ',theme:'テーマ',lang:'言語',done:'完了',levelsD:'10のパズルで星を集めよう',classicD:'3,000点まではかんたん、その後はランダム',mixT:'ランダムブロック！',mixD:'ここからはどんな形も出るよ',sk_photo:'写真',pick:'写真を選ぶ',crop:'写真を切り抜く',cropH:'ドラッグで移動・ピンチかスクロールで拡大',cropR:'リセット',cropZ:'ズーム',photoErr:'この写真は使えません',rushD:'2分で1,000点を目指そう',goal:'{n}点を目指そう',noSpace:'置ける場所がない！',timeUp:'タイムアップ！',complete:'ステージクリア！',won:'チャレンジ達成！',failed:'クリアならず',newBest:'ベスト更新！',retry:'リトライ',next:'次へ',home:'ホーム',again:'もう一度',moves:'{n}手',par:'星3つ：{n}手以内',score:'スコア',timeLeft:'残り{n}秒',allClear:'全ステージクリア！',lost:'コンボ終了',rushStars:'星3つ：残り60秒 · 星2つ：残り30秒',sk_candy:'キャンディ',},
-ko:{levels:'레벨',classic:'클래식',rush:'타임 러시',cont:'이어하기',best:'최고 기록',level:'레벨',target:'목표',settings:'설정',sfx:'효과음',music:'배경음악',voice:'음성',vib:'진동',theme:'테마',lang:'언어',done:'완료',levelsD:'10개의 퍼즐, 별을 모으세요',classicD:'3,000점까지 쉬운 블록, 그다음은 랜덤',mixT:'랜덤 블록!',mixD:'이제 모든 모양이 나와요',sk_photo:'사진',pick:'사진 선택',crop:'사진 자르기',cropH:'드래그해서 이동 · 핀치 또는 스크롤로 확대',cropR:'초기화',cropZ:'확대',photoErr:'이 사진은 사용할 수 없어요',rushD:'2분 안에 1,000점',goal:'{n}점 달성',noSpace:'놓을 곳이 없어요!',timeUp:'시간 종료!',complete:'레벨 클리어!',won:'도전 성공!',failed:'레벨 실패',newBest:'최고 기록 경신!',retry:'다시 하기',next:'다음',home:'홈',again:'다시 하기',moves:'{n}수',par:'별 3개: {n}수 이내',score:'점수',timeLeft:'{n}초 남음',allClear:'모든 레벨을 클리어했어요!',lost:'콤보 끊김',rushStars:'별 3개: 60초 남김 · 별 2개: 30초 남김',sk_candy:'캔디',},
-zh:{levels:'关卡',classic:'经典',rush:'限时挑战',cont:'继续',best:'最高分',level:'关卡',target:'目标',settings:'设置',sfx:'音效',music:'音乐',voice:'语音',vib:'振动',theme:'主题',lang:'语言',done:'完成',levelsD:'10个谜题，收集星星',classicD:'3000分前是简单方块，之后随机',mixT:'随机方块！',mixD:'现在任何形状都会出现',sk_photo:'照片',pick:'选择照片',crop:'裁剪照片',cropH:'拖动移动 · 双指或滚轮缩放',cropR:'重置',cropZ:'缩放',photoErr:'无法使用这张照片',rushD:'2分钟内得到1000分',goal:'达到{n}分',noSpace:'没有空位了！',timeUp:'时间到！',complete:'过关！',won:'挑战成功！',failed:'未能过关',newBest:'新纪录！',retry:'重试',next:'下一关',home:'主页',again:'再玩一次',moves:'{n}步',par:'3星：{n}步以内',score:'得分',timeLeft:'剩余{n}秒',allClear:'你已通过全部关卡！',lost:'连击中断',rushStars:'3星：剩余60秒 · 2星：剩余30秒',sk_candy:'糖果',}
+en:{levels:'Levels',classic:'Classic',rush:'Time Rush',cont:'Continue',best:'Best',level:'Level',target:'Target',settings:'Settings',sfx:'Sound',music:'Music',voice:'Voice',vib:'Vibration',theme:'Theme',lang:'Language',done:'Done',levelsD:'100 levels, a new goal each time',classicD:'Easy blocks to 3,000, then random',mixT:'Random blocks!',mixD:'Any shape can appear now',sk_photo:'Photo',pick:'Choose photo',crop:'Crop photo',cropH:'Drag to move · pinch or scroll to zoom',cropR:'Reset',cropZ:'Zoom',photoErr:"This photo couldn't be used",rushD:'Score 1,000 in 2 minutes',goal:'Reach {n} points',noSpace:'Out of space!',timeUp:"Time's up!",complete:'Level complete!',won:'Challenge complete!',failed:'Level failed',newBest:'New best!',retry:'Retry',next:'Next',home:'Home',again:'Play again',moves:'Moves: {n}',par:'3 stars: {n} moves or fewer',score:'Score',timeLeft:'{n}s left',allClear:'You cleared every level!',lost:'Combo lost',rushStars:'3 stars: 60s left · 2 stars: 30s left',sk_candy:'Candy',},
+vi:{levels:'Màn chơi',classic:'Cổ điển',rush:'Đua giờ',cont:'Chơi tiếp',best:'Kỷ lục',level:'Màn',target:'Mục tiêu',settings:'Cài đặt',sfx:'Âm thanh',music:'Nhạc nền',voice:'Giọng đọc',vib:'Rung',theme:'Giao diện',lang:'Ngôn ngữ',done:'Xong',levelsD:'100 màn, mỗi màn một mục tiêu',classicD:'Khối dễ đến 3.000 điểm, sau đó ngẫu nhiên',mixT:'Khối ngẫu nhiên!',mixD:'Từ giờ mọi loại khối đều có thể ra',sk_photo:'Ảnh riêng',pick:'Chọn ảnh',crop:'Cắt ảnh',cropH:'Kéo để di chuyển · chụm hoặc lăn chuột để phóng to',cropR:'Đặt lại',cropZ:'Thu phóng',photoErr:'Không dùng được ảnh này',rushD:'Đạt 1.000 điểm trong 2 phút',goal:'Đạt {n} điểm',noSpace:'Hết chỗ rồi!',timeUp:'Hết giờ!',complete:'Qua màn!',won:'Hoàn thành thử thách!',failed:'Chưa qua màn',newBest:'Kỷ lục mới!',retry:'Chơi lại',next:'Màn tiếp',home:'Trang chủ',again:'Chơi lại',moves:'Lượt: {n}',par:'3 sao: tối đa {n} lượt',score:'Điểm',timeLeft:'còn {n} giây',allClear:'Bạn đã phá đảo tất cả các màn!',lost:'Mất combo',rushStars:'3 sao: còn 60 giây · 2 sao: còn 30 giây',sk_candy:'Kẹo ngọt',},
+es:{levels:'Niveles',classic:'Clásico',rush:'Contrarreloj',cont:'Continuar',best:'Récord',level:'Nivel',target:'Meta',settings:'Ajustes',sfx:'Sonido',music:'Música',voice:'Voz',vib:'Vibración',theme:'Tema',lang:'Idioma',done:'Listo',levelsD:'100 niveles, cada uno con su meta',classicD:'Bloques fáciles hasta 3.000, luego al azar',mixT:'¡Bloques al azar!',mixD:'Ahora puede salir cualquier forma',sk_photo:'Foto',pick:'Elegir foto',crop:'Recortar foto',cropH:'Arrastra para mover · pellizca o usa la rueda para hacer zoom',cropR:'Restablecer',cropZ:'Zoom',photoErr:'No se pudo usar esta foto',rushD:'Logra 1.000 puntos en 2 minutos',goal:'Llega a {n} puntos',noSpace:'¡Sin espacio!',timeUp:'¡Se acabó el tiempo!',complete:'¡Nivel superado!',won:'¡Reto superado!',failed:'Nivel fallido',newBest:'¡Nuevo récord!',retry:'Reintentar',next:'Siguiente',home:'Inicio',again:'Jugar otra vez',moves:'Jugadas: {n}',par:'3 estrellas: {n} jugadas o menos',score:'Puntos',timeLeft:'quedan {n} s',allClear:'¡Superaste todos los niveles!',lost:'Combo perdido',rushStars:'3 estrellas: quedan 60 s · 2 estrellas: 30 s',sk_candy:'Caramelo',},
+pt:{levels:'Níveis',classic:'Clássico',rush:'Contra o tempo',cont:'Continuar',best:'Recorde',level:'Nível',target:'Meta',settings:'Ajustes',sfx:'Som',music:'Música',voice:'Voz',vib:'Vibração',theme:'Tema',lang:'Idioma',done:'Pronto',levelsD:'100 níveis, cada um com sua meta',classicD:'Blocos fáceis até 3.000, depois aleatórios',mixT:'Blocos aleatórios!',mixD:'Agora qualquer forma pode aparecer',sk_photo:'Foto',pick:'Escolher foto',crop:'Recortar foto',cropH:'Arraste para mover · faça pinça ou role para dar zoom',cropR:'Redefinir',cropZ:'Zoom',photoErr:'Não foi possível usar esta foto',rushD:'Faça 1.000 pontos em 2 minutos',goal:'Alcance {n} pontos',noSpace:'Sem espaço!',timeUp:'Tempo esgotado!',complete:'Nível concluído!',won:'Desafio concluído!',failed:'Nível não concluído',newBest:'Novo recorde!',retry:'Tentar de novo',next:'Próximo',home:'Início',again:'Jogar de novo',moves:'Jogadas: {n}',par:'3 estrelas: até {n} jogadas',score:'Pontos',timeLeft:'restam {n} s',allClear:'Você venceu todos os níveis!',lost:'Combo perdido',rushStars:'3 estrelas: restam 60 s · 2 estrelas: 30 s',sk_candy:'Doce',},
+fr:{levels:'Niveaux',classic:'Classique',rush:'Contre-la-montre',cont:'Continuer',best:'Record',level:'Niveau',target:'Objectif',settings:'Réglages',sfx:'Sons',music:'Musique',voice:'Voix',vib:'Vibration',theme:'Thème',lang:'Langue',done:'OK',levelsD:'100 niveaux, chacun son objectif',classicD:"Blocs faciles jusqu'à 3 000, puis au hasard",mixT:'Blocs au hasard !',mixD:'Toutes les formes peuvent apparaître',sk_photo:'Photo',pick:'Choisir une photo',crop:'Recadrer la photo',cropH:'Glissez pour déplacer · pincez ou faites défiler pour zoomer',cropR:'Réinitialiser',cropZ:'Zoom',photoErr:"Impossible d'utiliser cette photo",rushD:'1 000 points en 2 minutes',goal:'Atteignez {n} points',noSpace:'Plus de place !',timeUp:'Temps écoulé !',complete:'Niveau réussi !',won:'Défi réussi !',failed:'Niveau échoué',newBest:'Nouveau record !',retry:'Réessayer',next:'Suivant',home:'Accueil',again:'Rejouer',moves:'Coups : {n}',par:'3 étoiles : {n} coups max',score:'Score',timeLeft:'{n} s restantes',allClear:'Tous les niveaux sont réussis !',lost:'Combo perdu',rushStars:'3 étoiles : 60 s restantes · 2 étoiles : 30 s',sk_candy:'Bonbon',},
+de:{levels:'Level',classic:'Klassisch',rush:'Zeitrennen',cont:'Weiter',best:'Rekord',level:'Level',target:'Ziel',settings:'Einstellungen',sfx:'Sound',music:'Musik',voice:'Stimme',vib:'Vibration',theme:'Design',lang:'Sprache',done:'Fertig',levelsD:'100 Level, jedes mit eigenem Ziel',classicD:'Leichte Blöcke bis 3.000, dann zufällig',mixT:'Zufällige Blöcke!',mixD:'Jetzt kann jede Form kommen',sk_photo:'Foto',pick:'Foto wählen',crop:'Foto zuschneiden',cropH:'Ziehen zum Verschieben · Finger spreizen oder scrollen zum Zoomen',cropR:'Zurücksetzen',cropZ:'Zoom',photoErr:'Dieses Foto geht leider nicht',rushD:'1.000 Punkte in 2 Minuten',goal:'Erreiche {n} Punkte',noSpace:'Kein Platz mehr!',timeUp:'Zeit abgelaufen!',complete:'Level geschafft!',won:'Herausforderung geschafft!',failed:'Level verloren',newBest:'Neuer Rekord!',retry:'Nochmal',next:'Weiter',home:'Start',again:'Nochmal spielen',moves:'Züge: {n}',par:'3 Sterne: höchstens {n} Züge',score:'Punkte',timeLeft:'noch {n} s',allClear:'Du hast alle Level geschafft!',lost:'Combo verloren',rushStars:'3 Sterne: 60 s übrig · 2 Sterne: 30 s',sk_candy:'Bonbon',},
+id:{levels:'Level',classic:'Klasik',rush:'Lomba Waktu',cont:'Lanjutkan',best:'Rekor',level:'Level',target:'Target',settings:'Pengaturan',sfx:'Efek',music:'Musik',voice:'Suara',vib:'Getar',theme:'Tema',lang:'Bahasa',done:'Selesai',levelsD:'100 level, tiap level beda tujuan',classicD:'Blok mudah sampai 3.000, lalu acak',mixT:'Blok acak!',mixD:'Sekarang semua bentuk bisa muncul',sk_photo:'Foto',pick:'Pilih foto',crop:'Potong foto',cropH:'Geser untuk memindah · cubit atau gulir untuk zoom',cropR:'Atur ulang',cropZ:'Zoom',photoErr:'Foto ini tidak bisa dipakai',rushD:'Raih 1.000 poin dalam 2 menit',goal:'Capai {n} poin',noSpace:'Tidak ada tempat!',timeUp:'Waktu habis!',complete:'Level selesai!',won:'Tantangan selesai!',failed:'Level gagal',newBest:'Rekor baru!',retry:'Ulangi',next:'Lanjut',home:'Beranda',again:'Main lagi',moves:'Langkah: {n}',par:'3 bintang: maks. {n} langkah',score:'Skor',timeLeft:'sisa {n} detik',allClear:'Semua level selesai!',lost:'Kombo putus',rushStars:'3 bintang: sisa 60 dtk · 2 bintang: sisa 30 dtk',sk_candy:'Permen',},
+ja:{levels:'ステージ',classic:'クラシック',rush:'タイムラッシュ',cont:'つづきから',best:'ベスト',level:'ステージ',target:'目標',settings:'設定',sfx:'効果音',music:'BGM',voice:'ボイス',vib:'バイブ',theme:'テーマ',lang:'言語',done:'完了',levelsD:'100ステージ、目標はそれぞれ違う',classicD:'3,000点まではかんたん、その後はランダム',mixT:'ランダムブロック！',mixD:'ここからはどんな形も出るよ',sk_photo:'写真',pick:'写真を選ぶ',crop:'写真を切り抜く',cropH:'ドラッグで移動・ピンチかスクロールで拡大',cropR:'リセット',cropZ:'ズーム',photoErr:'この写真は使えません',rushD:'2分で1,000点を目指そう',goal:'{n}点を目指そう',noSpace:'置ける場所がない！',timeUp:'タイムアップ！',complete:'ステージクリア！',won:'チャレンジ達成！',failed:'クリアならず',newBest:'ベスト更新！',retry:'リトライ',next:'次へ',home:'ホーム',again:'もう一度',moves:'{n}手',par:'星3つ：{n}手以内',score:'スコア',timeLeft:'残り{n}秒',allClear:'全ステージクリア！',lost:'コンボ終了',rushStars:'星3つ：残り60秒 · 星2つ：残り30秒',sk_candy:'キャンディ',},
+ko:{levels:'레벨',classic:'클래식',rush:'타임 러시',cont:'이어하기',best:'최고 기록',level:'레벨',target:'목표',settings:'설정',sfx:'효과음',music:'배경음악',voice:'음성',vib:'진동',theme:'테마',lang:'언어',done:'완료',levelsD:'100개의 레벨, 저마다 다른 목표',classicD:'3,000점까지 쉬운 블록, 그다음은 랜덤',mixT:'랜덤 블록!',mixD:'이제 모든 모양이 나와요',sk_photo:'사진',pick:'사진 선택',crop:'사진 자르기',cropH:'드래그해서 이동 · 핀치 또는 스크롤로 확대',cropR:'초기화',cropZ:'확대',photoErr:'이 사진은 사용할 수 없어요',rushD:'2분 안에 1,000점',goal:'{n}점 달성',noSpace:'놓을 곳이 없어요!',timeUp:'시간 종료!',complete:'레벨 클리어!',won:'도전 성공!',failed:'레벨 실패',newBest:'최고 기록 경신!',retry:'다시 하기',next:'다음',home:'홈',again:'다시 하기',moves:'{n}수',par:'별 3개: {n}수 이내',score:'점수',timeLeft:'{n}초 남음',allClear:'모든 레벨을 클리어했어요!',lost:'콤보 끊김',rushStars:'별 3개: 60초 남김 · 별 2개: 30초 남김',sk_candy:'캔디',},
+zh:{levels:'关卡',classic:'经典',rush:'限时挑战',cont:'继续',best:'最高分',level:'关卡',target:'目标',settings:'设置',sfx:'音效',music:'音乐',voice:'语音',vib:'振动',theme:'主题',lang:'语言',done:'完成',levelsD:'100关，每关目标不同',classicD:'3000分前是简单方块，之后随机',mixT:'随机方块！',mixD:'现在任何形状都会出现',sk_photo:'照片',pick:'选择照片',crop:'裁剪照片',cropH:'拖动移动 · 双指或滚轮缩放',cropR:'重置',cropZ:'缩放',photoErr:'无法使用这张照片',rushD:'2分钟内得到1000分',goal:'达到{n}分',noSpace:'没有空位了！',timeUp:'时间到！',complete:'过关！',won:'挑战成功！',failed:'未能过关',newBest:'新纪录！',retry:'重试',next:'下一关',home:'主页',again:'再玩一次',moves:'{n}步',par:'3星：{n}步以内',score:'得分',timeLeft:'剩余{n}秒',allClear:'你已通过全部关卡！',lost:'连击中断',rushStars:'3星：剩余60秒 · 2星：剩余30秒',sk_candy:'糖果',}
 };
 /* the three photo themes: photo as background / photo spread over the blocks / both at once */
 Object.entries({en:['Background','Photo blocks','Both','Your photo'],vi:['Ảnh nền','Ảnh trên khối','Nền + khối','Ảnh của bạn'],es:['Fondo','Foto en bloques','Fondo + bloques','Tu foto'],pt:['Fundo','Foto nos blocos','Fundo + blocos','Sua foto'],fr:['Fond','Photo en blocs','Fond + blocs','Ta photo'],de:['Hintergrund','Fotoblöcke','Beides','Dein Foto'],id:['Latar foto','Foto di blok','Latar + blok','Fotomu'],ja:['背景写真','写真ブロック','背景+ブロック','あなたの写真'],ko:['배경 사진','사진 블록','배경+블록','내 사진'],zh:['背景照片','照片方块','背景+方块','我的照片']}).forEach(([l,[a,b,c,d]])=>{Object.assign(T[l],{sk_photo:a,sk_mosaic:b,sk_duo:c,myph:d})});
@@ -1294,19 +1400,117 @@ const NROT=SB.reduce((a,b)=>{a[b]=(a[b]||0)+1;return a},[]);
 const sz=s=>[Math.max(...s.map(p=>p[0]))+1,Math.max(...s.map(p=>p[1]))+1];
 const idxOf=s=>{const k=JSON.stringify(norm(s)),i=SH.findIndex(x=>JSON.stringify(x)===k);return i<0?0:i};
 
-/* ---------- levels (digits = colour of a pre-placed block) ---------- */
+/* ---------- levels ----------
+   Each one: [goals, board, moves allowed (0 = any number), first bomb's countdown, first three blocks].
+   Goals, all of them to be met: s points, A B C gems of one kind, i ice layers, c crates, l lines, m times two or more lines at once,
+   x a combo that long, b bombs. Board, row by row: 1-7 a block, A B C a gem on a block, X a crate, O a bomb,
+   * ice, # thick ice (two layers), a-g a block 1-7 lying on ice.
+   Every level is about equally hard; each fifth one (HARD) is clearly harder than the four before it. The numbers were set by letting
+   a bot of average skill play each level thousands of times: it wins 67-83% of the normal levels and about half of the hard ones. */
 const LV=[
- {t:300,p:['........','........','........','........','........','..6..6..','12345.67','7.654321'],tr:[[[0,0]],[[0,0]],[[0,0],[0,1],[1,0],[1,1]]]},
- {t:500,p:['........','........','5......5','5......5','5..33..5','5..33..5','5......5','55....55']},
- {t:700,p:['........','.11.11..','1111111.','1111111.','.11111..','..111...','...1....','........'],tr:[[[0,0],[1,0]],[[0,0]],[[0,0],[0,1],[0,2],[1,1]]]},
- {t:900,p:['...44...','........','...44...','444..444','444..444','...44...','...44...','...44...'],tr:[[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1]],[[0,0]]]},
- {t:1100,p:['...66...','..6..6..','.6....6.','6......6','6......6','.6....6.','..6..6..','...66...']},
- {t:1300,p:['.......1','......12','.....123','....1234','...12345','..123456','.1234567','........'],tr:[[[0,0]],[[0,0]],[[0,0],[0,1],[0,2]]]},
- {t:1600,p:['77777.77','7......7','7......7','........','7......7','7......7','7......7','77.77777']},
- {t:1900,p:['..3333..','.3....3.','3.7..7.3','3......3','3.1..1.3','3..11..3','.3....3.','..3333..']},
- {t:2200,p:['5.5555.5','5......5','5.5555.5','..5..5..','..5..5..','5.5555.5','5......5','5.5555.5']},
- {t:2600,p:['22.22.22','2......2','.255552.','.5....5.','.5....5.','.255552.','2......2','22.22.22']}
-].map(L=>({...L,par:Math.ceil(L.t/75)+3}));
+ ['s300','......../......../......../......../......../..6..6../12345.67/7.654321',0,0,[[[0,0]],[[0,0]],[[0,0],[0,1],[1,0],[1,1]]]],
+ ['C9','......../......../5......5/5......C/5..33..C/5..3C..5/C......5/55....55'],
+ ['l12','......../.11.11../1111111./1111111./.11111../..111.../...1..../........'],
+ ['i20','...44.../......../...44.../444..444/444**444/..*dd*../.**dd**./***dd***'],
+ ['B3,A3','...66.../..B..6../.6....A./A......B/A......B/.6....A./..B..6../...66...',30],
+ ['c10','..3..X../..X..3../XXX..XXX/......../..3..3../..X..X../......../........'],
+ ['B6,A4','7B777.B7/7......7/7......7/......../B......B/7......7/A......A/7A.777A7'],
+ ['m1,s1400','.42..24./.777777./......../......../......../......../.777777./.42..24.'],
+ ['b4,s1600','......../......../......../2O....12/2O....12/.O....O./.1.22.1./14.22.41',0,10],
+ ['c10,l8','X2.22.22/X......2/.25XX52./.X....5./.X....5./.25XX52./X......2/X2.22.22'],
+ ['x7,s2400','55.66.55/5..66..5/...66.../666..666/666..666/...66.../5..66..5/55.66.55'],
+ ['s700','......../......../......../..6666../6......6/6......6/666..666/........',18],
+ ['C8,i20','....22.C/..*..*.2/.ggbb**./.******./..****../.7Cbb.../.......2/....CC.2'],
+ ['c8','......../..3XX3../..3..X../..X..X../..XX7X../......../......../........',24],
+ ['b4,B4','1111.111/O......1/1.O333.1/1.3..3../..3..3.1/1.O333.1/O......1/111.1111',0,14],
+ ['s2000','...44.../.222222./......../......../......../......../.222222./...44...'],
+ ['C4,A4,B4','6......6/6......6/CB....66/.6....A./.A....6./66....BC/6......6/6......6'],
+ ['l14','.666666./..6..6../......../......../......../.16..61./..6..6../..6..6..',37],
+ ['i18,s2400','.155335./......../..**e*../..*#e*../..*#e*../..**e*../......../.155335.'],
+ ['i24','......../.***ff*./.f5555*./.f5**5*./.*5**5f./.*5555f./.*ff***./........',26],
+ ['b2,A4','13....31/14....O1/.4....4./..3333../......../......../3O....13/31....13',0,12],
+ ['c10,l12','...XX.../1......1/......../1......1/..XXXX../.X3XX3X./......../..1..1..'],
+ ['i12','dd..44dd/*44....*/......../......../......../......../*44....*/dd..44dd',32],
+ ['A3,C3','..7..C../......../......../......../...AC.../...C3.../.3.A3.C./.A....A.',24],
+ ['s1600','..1111../111..111/...77.../......../......../......../..7..7../........',25],
+ ['b2,s700','1.....4./1.....55/......../......O5/......O5/......../1.....55/1.....4.',0,12],
+ ['C13','......../...7..../C5CC7.../...77.../...77.../C5CC7.../...7..../........'],
+ ['l15','...77.../..7777../57....75/......../......../......../7......7/7......7'],
+ ['i20','..1111../.131131./1111111./..333.../..3*c.../..ccc*../.******./********'],
+ ['b2,s2400','......3./3O...4O./.4....../......../......../......4./.54...53/.3......',0,10],
+ ['c8','......../1.....1./X.....1./XX...X1./.XX11X../..1X1.../......../........'],
+ ['C7,B7','...33.../......../.3....3./.B....B./.C....C./.C....C./......../...BB...'],
+ ['m1,s2000','3...3333/3......./3......./3......./.......3/.......3/.......3/3333...3'],
+ ['b2,s800','......../......../6......6/O.5555.O/......../...66.../..2662../..2..2..',0,14],
+ ['m2,l7','..4774../...77.../......../.777777./.777777./......../...77.../..4774..',33],
+ ['x5','4......4/.4....4./..4444../......../......../..2222../.2....2./2......2'],
+ ['s700','......../......../.3....3./.3....3./4......4/43....34/.3....3./........',20],
+ ['A6,i28','4..**.../A..aaA4./...**.../********/********/...**.../A..aaA4./4..**...'],
+ ['c10','7X....../.X....../.X....X./......7./......X./.X....X./.X....../XX......',30],
+ ['c10,B14','B......B/......../..X..X../..X..X../.BX..XX./..X..X../......../..B..X..'],
+ ['s1400','..446.../..63..../......64/6.....34/43.....6/46....../....36../...644..'],
+ ['B5,A5,C5','......../......../..A..B../..AB66../......../...CC.../...11.../...11...'],
+ ['l12','7777777./.77777../..777.../...7..../..7.7.../.7...7../7777777./........',31],
+ ['i13,s1600','.......2/44.*4..2/..**d.../.*****../..***.../...*4.../44..4..2/.......2'],
+ ['B10,i12','**...Bd*/d...44.*/44B..2../.4....../......B./..B..244/*.44...d/*d4...**'],
+ ['b2,A4','......../......../.477O7O./......../..6..6../..6..6../..6..6../........',0,14],
+ ['c16,l14','...XXXX./...X..5./...X..X./...X..X./.XX.XXX./.5X.5X../......../........'],
+ ['i20','55....55/5......5/......../...33.../...cc.../..****../5******5/ee****ee',38],
+ ['B5,A3','B...AA../5......5/.....5.5/.....B.5/.....B.5/.....5.5/5......5/B...AA..',24],
+ ['l12','..7..7../.677776./.6.22.6./22....22/......../......../......../...77...',28],
+ ['b4','2.3..3.2/2......2/23O..O32/.32..23./.O....O./......../......../........',0,16],
+ ['B8','...3..../...33.../...3B3../...333B./...3..../1.11B1B./.1B11B1./........'],
+ ['l14','1......1/1......1/......../......../......../......../.7.66.7./.776677.'],
+ ['i16','a1....2b/1*....*2/1.*..*.2/...**.../...**.../3.*..*.4/3*....*4/c3....4d'],
+ ['C6,A4','......../...AA.../...11.../......../..1..1../4.C..C.4/4.1..1.4/........',28],
+ ['c8','.3X3..../3...3.../X...3XX3/X...3.3./.XXX..../......../......../........'],
+ ['A7,B7','...5..../..5AB.../..5BA.../..555.../.1B55A../.1.B.1../...A..../........'],
+ ['m1,s1800','......../......../444..444/......../44....44/33....33/......../........'],
+ ['b2,s1000','222...../222...../22O..333/.....333/666..333/66O...../666...../........',0,8],
+ ['c16,l12','7...X..X/...X1.../...X..../X1.XXX7./.7XXX.1X/....7.../...XX.../7..X...X'],
+ ['x5','...11.../..1111../.111111./..3..3../..3..3../..3773../..3773../........'],
+ ['s1350','......../......../77....77/.7....7./44....44/44....44/4......4/........',25],
+ ['B8,i20','...B..../..dB4*../.ddddd*./.*ddd**./.Bdddd../...b*.../...B..../........'],
+ ['c8','...X7.../...X7.../...77.../......../..4..4../XXX..XX3/X......7/........',24],
+ ['b4,B6','6......6/6O....O6/...66.../......../......../......../6..OO..6/6..66..6',0,7],
+ ['s900','......../.444444./......../......../..2..2../..2..2../......../4......4'],
+ ['C5,A5,B5','......../......../......../......../1B1..1CC/..A..4../......../AB....11'],
+ ['l10','.......7/.......7/.22..77./222...../222...../.22..77./.......7/.......7',27],
+ ['i13,s800','......../.5.*..5./11*ee.11/.*****../..*ee.../...*..../......../..5..5..'],
+ ['i20','..*.3c../..*..d../cdc.3c**/3.344.../...443.3/**c3.cdc/..d..*../..c3.*..',34],
+ ['b4,C4','...4..../..444.../.444OO../OO44444./..444.../..444.../......../........',0,14],
+ ['c8,l10','.5.X55../..XXX..5/5.5...../......../......../5.5...../..XXX..5/.5.X55..'],
+ ['i16','.66..66./.**..**./7**..**7/7......7/......../.gg11gg./.*f..f*./........',36],
+ ['A3,B3','B4A..44A/......../.B....B./.1....B./.A4..41./..4..A../..4..4../........',26],
+ ['s2000','..21..../..211.../......../......22/......22/......../..211.../..21....',28],
+ ['b3','....O5../..555.../...44.../.5....../.O....../...44.../..O55.../....55..',0,14],
+ ['C8','......../66....66/C6....CC/.66CC66./.6....6./.C....6./66....66/........'],
+ ['l15','.22..22./..2662../6.2..2.6/..2..2../......../55....55/......../........'],
+ ['i20','..*11*../..*11*../***..***/11....11/11....11/***..***/..*11*../..*11*..'],
+ ['b2,s1800','4......4/......../..O112../...22.../22.22.22/...2O.../..2222../........',0,14],
+ ['c12','......../.X....X./.X....X./.XX..XX./.41..14./..X..X../..4XX4../........'],
+ ['B3,C3','B56.5..B/.C5...C5/......56/5......./.......5/65....../5B...CB./C..5.655'],
+ ['m2','......../22....22/77....77/......../......../......../......../..3333..'],
+ ['b4,s1600','..11O.../...33.../...3...1/33...33O/133...3O/1...3.../...33.../...3O1..',0,10],
+ ['m1,l5','......../7......7/7......7/...77.../6..77..6/677..776/6......6/........',24],
+ ['x7,s2000','...11.../5......5/..7777../......../......../..7777../5......5/...11...'],
+ ['s700','55....55/...55.../5......5/......../..6..6../..6..6../...66.../........',18],
+ ['B10,i20','B......B/66f..f66/.******./.******./.5****5./...**.../......../...BB...'],
+ ['c8','X7...6XX/.....XX6/......33/......../......../......33/.....666/XX...66X',28],
+ ['c8,B8','......../......../X.B3XX.X/.X.B6.X./......../.B....6./..X..3../..X..B..'],
+ ['s1000','.66666../.6...66./.6...6.6/.6...66./.66666../..666.../......../........'],
+ ['A3,C3,B3','......../22....22/......../......../2.7CC7.2/A..77..A/B7.77.7B/27....72'],
+ ['l10','..3333../.3....3./3......3/3......3/3......3/3......3/.3....3./..3333..',31],
+ ['i14,s1000','......../554*.455/..***.../.*e#*e../..***.../.47g774./......../55....55'],
+ ['C14,i20','..dC.*../..*7.g../*gg7.g*d/.....7C7/7C7...../d*g.7gg*/..g.7*../..*.Cd..'],
+ ['b4,C4','..3333../1......1/......../3O1..1O3/......../......../O3....3O/3......3',0,8],
+ ['c12,l8','......../......../......../......../.5XXXX5./X5.XX.5X/2..XX..2/X......X'],
+ ['i16','......../.1.66.1./.1*ff*1./.1****1./..****../.1aaaa1./......../........',38],
+ ['A3,C3','..4..4../..4..4../224..42C/......../42....2A/4......A/4......4/4......C',32],
+ ['A4,B4,C4','.AA..AA./B..BB..B/B......B/B......B/.C....C./..C..C../...CC.../........',40]
+].map(([g,p,mv=0,bt=0,tr])=>({g:g.split(',').map(x=>[x[0],+x.slice(1)]),p:p.split('/'),mv,bt,tr}));
+const HARD=lv=>lv%5===4;
+const GEMS='ABC',GEMC={A:2,B:6,C:1,X:1,O:0};
 const starsFor=(n,L)=>n<=L.par?3:n<=Math.ceil(L.par*1.5)?2:1;
 
 /* ---------- fit the fixed 420x800 layout to any screen ---------- */
@@ -1818,31 +2022,29 @@ function pullBurst(x,y,c,b){dbRing(x,y,b,b.z*.9);dbRing(x,y,b,b.z*.5,'#fff6c8d0'
 let LNS=null;
 function lineSpark(n){const L=LNS;if(DBK>=6&&!LT&&!wMat()&&SET.skin!=='duo'&&SET.skin!=='mosaic')return true;if(PBK&&!LT&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ)return true;if(!L||!L.r.length||!(worldNow()||(DBK&&SET.skin!=='duo'&&SET.skin!=='mosaic')))return false;for(let i=0;i<n;i++){const r=L.r[i%L.r.length];P('st',r[0]+rnd(.08,.92)*r[2],r[1]+rnd(.15,.85)*r[3],{vx:0,vy:-rnd(.1,.3)*SC,g:0,s:rnd(.08,.13)*L.z,c:['#fff','#fff6a8','#aef'][i%3],vr:0,dc:rnd(.02,.03),cl:r})}return true}
 function sparkle(x,y,n,R){for(let i=0;i<n;i++){const a=rnd(0,6.28),d=rnd(.3,1)*R;P('st',x+Math.cos(a)*d,y+Math.sin(a)*d*.6,{vx:Math.cos(a)*.6,vy:-rnd(.3,1.2),g:0,s:rnd(5,10)*SC,c:['#fff','#fff6a8','#aef'][i%3],dc:rnd(.015,.025)})}}
-function confetti(x,y,n,pow){const pl=cpal();for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(2,pow)*SC;P('cf',x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s-4*SC,g:.18*SC,dr:.985,s:rnd(8,14)*SC,c:pl[i%7],vr:rnd(-.3,.3),dc:rnd(.008,.014)})}}
 function ring(x,y,R,c,w){P('rg',x,y,{g:0,R,s:w*SC,c,dc:.035,vr:0})}
 function firework(x,y){const c=cpal()[Math.random()*7|0];ring(x,y,90*SC,c,4);for(let i=0;i<28;i++){const a=i/28*6.28,s=rnd(3,6)*SC;P('sp',x,y,{vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.06*SC,dr:.95,s:3*SC,c,dc:.022})}sparkle(x,y,6,40*SC);SND.pop()}
-function rain(n){const pl=cpal();for(let i=0;i<n;i++)setTimeout(()=>P('cf',rnd(0,innerWidth),-20,{vx:rnd(-1,1),vy:rnd(2,4)*SC,g:.05*SC,s:rnd(8,14)*SC,c:pl[i%7],vr:rnd(-.2,.2),dc:.006}),i*25)}
 
 /* ---------- on-stage effects ---------- */
 function rel(el){const r=el.getBoundingClientRect(),s=$('stage').getBoundingClientRect();return{x:(r.left-s.left)/SC,y:(r.top-s.top)/SC,w:r.width/SC,h:r.height/SC}}
 function fxEl(cls,html,x,y,ms){const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';$('fxl').appendChild(e);setTimeout(()=>e.remove(),ms);return e}
 const PRW=[[],['Good!','Nice!'],['Great!','Cool!','Sweet!'],['Excellent!','Awesome!','Brilliant!'],['Amazing!','Fantastic!','Superb!'],['Incredible!','Unbelievable!','Legendary!'],['Perfect!']];
-const PSZ=[0,40,48,56,62,68,76],PDUR=[0,1000,1150,1300,1450,1650,2000];
+const PDUR=[0,1000,1150,1300,1450,1650,2000];
 let lastW='';
 function pickWord(k){const ws=PRW[k].filter(w=>w!==lastW);return lastW=ws[Math.random()*ws.length|0]||PRW[k][0]}
 const tierOf=(n,c,pf)=>{if(pf)return 6;const p=n*1.2+(c-1)*.6;return p>=6?5:p>=4.5?4:p>=3?3:p>=1.8?2:1};
-/* the praise word, with "All Clear +500" and "Combo xN" under it, is one block: where it will sit is known before it shows,
-   so the score that pops up can keep clear of it (pBox), and a newer praise replaces the last one instead of landing on it */
-const pTxt=(w,k)=>k===6&&w!=='CLEAR!'?'PERFECT!':w;
-function pBox(w,k,c){const b=rel($('board')),txt=pTxt(w,k),z=Math.min(PSZ[k],390/(txt.length*.56)),y=b.y+b.h*.4,pad=z*.12+10;
- return{b,txt,z,y,top:y-z/2-pad,bot:y+z/2+(k===6?33:0)+(c>1?(c>=7?53:38):0)+pad}}
+/* what shows on the board after lines clear: "All Clear +500" (k 6) and "Combo xN"; nothing for an ordinary clear. The praise words themselves
+   are only spoken, not written. Where the block will sit is known before it shows, so the score that pops up can keep clear of it (cBox),
+   and a newer one replaces the last instead of landing on it */
+function cBox(k,c){
+ const h=(k===6?31:0)+(c>1?(c>=7?50:38):0);if(!h)return null;
+ const b=rel($('board')),y=b.y+b.h*.4;return{y,top:y-h/2-8,bot:y+h/2+8};
+}
 let praiseUntil=0;
-function praise(w,k,c=0){
- hush('.pr,.ban,.toast');
- const{b,txt,z,y}=pBox(w,k,c);
- const L=[...txt].map((ch,i)=>`<i style="--i:${i};--h:${(i*42+200)%360}">${ch}</i>`).join('');
- const e=fxEl(`pr t${k}${k>=3?' let':''}${k>=4?' wob':''}`,`${k>=3?'<div class="rays"></div>':''}<div class="wd" style="--z:${z}px"><span class="o" aria-hidden="true">${L}</span><span class="f">${L}</span>${k===6?'<span class="s2">All Clear +500</span>':''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,y-z/2,PDUR[k]+150);
- e.style.transform='translateX(-50%)';e.setAttribute('role','status');
+function callout(k,c,box){
+ hush('.pr,.ban,.toast');if(!box)return;
+ const b=rel($('board'));
+ fxEl('pr',`<div class="wd" style="--dur:${PDUR[k]}ms">${k===6?'<span class="s2">All Clear +500</span>':''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,box.y,PDUR[k]+150).setAttribute('role','status');
  praiseUntil=performance.now()+PDUR[k]*.8;
 }
 /* messages a newer one replaces fade out quickly instead of staying underneath it */
@@ -1851,15 +2053,16 @@ const SPZ=[28,34,42,54],SPR=[70,70,70,90];
 function scorePop(pts,x,y,box){
  const lv=pts<100?0:pts<300?1:pts<700?2:3,txt='+'+fmt(pts),h=SPZ[lv]*1.25,gap=8;let rise=SPR[lv];
  hush('.sp');
- if(box){const b=box.b,w=txt.length*SPZ[lv]*.56;x=Math.min(b.x+b.w-w/2-4,Math.max(b.x+w/2+4,x));
-  if(y+h/2+gap<=box.top){}                                   /* above the praise: rising takes it further away */
-  else if(y-h/2-gap>=box.bot)rise=Math.min(rise,y-h/2-gap-box.bot); /* below: rise only up to the praise */
+ const b=rel($('board')),w=txt.length*SPZ[lv]*.56;x=Math.min(b.x+b.w-w/2-4,Math.max(b.x+w/2+4,x));
+ if(box){
+  if(y+h/2+gap<=box.top){}                                   /* above the combo: rising takes it further away */
+  else if(y-h/2-gap>=box.bot)rise=Math.min(rise,y-h/2-gap-box.bot); /* below: rise only up to the combo */
   else if(box.bot+gap+h<=b.y+b.h){y=box.bot+gap+h/2;rise=0}    /* on it: just under it, where it stays */
   else y=box.top-gap-h/2;}                                    /* no room under it: just above it */
  const e=fxEl('sp l'+lv,txt,x,y,1600);e.style.setProperty('--rise',Math.max(0,rise)+'px');
  const s=$('stage').getBoundingClientRect(),X=s.left+x*SC,Y=s.top+y*SC;
  if(lv>=2&&!lineSpark(lv*4))sparkle(X,Y,lv*6,40*SC*lv);
- if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5);confetti(X,Y,24,7)}
+ if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5)}
  if(lv>=2)SND.coin();
  const sc=$('score');sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
 }
@@ -1875,14 +2078,13 @@ function tapFx(x,y){
  let h='';for(let i=0;i<5;i++){const a=i/5*6.28+rnd(-.3,.3),d=rnd(26,42)*Math.max(.6,SC);h+=`<i style="--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;background:${pl[Math.random()*7|0]}"></i>`}
  e.innerHTML=h;$('taps').appendChild(e);setTimeout(()=>e.remove(),600);
 }
-/* o.open: the Classic opening puzzle was wiped clean ("CLEAR!") - calmer: no fireworks, little confetti */
+/* o.open: the Classic opening puzzle was wiped clean ("CLEAR!") - calmer: no fireworks */
 function tierFx(k,o={}){
  const b=$('board').getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height*.4;
  if(k>=2&&!lineSpark(4+k*2))sparkle(X,Y,6+k*4,b.width*.32);
- if(k>=3){confetti(X,Y,o.open?18:14+k*8,5+k);shake(k>=5?3:k>=4?2:1)}
+ if(k>=3)shake(k>=5?3:k>=4?2:1);
  if(k>=4){ring(X,Y,b.width*.6,'#ffffff',6);flash(k>=5?.75:.45)}
  if(k>=5&&!o.open)for(let j=0;j<(k>=6?6:3);j++)setTimeout(()=>firework(b.left+b.width*rnd(.15,.85),b.top+b.height*rnd(.1,.6)),180+j*200);
- if(k>=6)rain(o.open?30:90);
 }
 function beams(rows,cols,c){
  const fr=$('frame'),cf=typeof c==='function'?c:()=>c;
@@ -1906,7 +2108,7 @@ function mileFx(v){
  const sc=$('score');sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
  const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px'; /* clear of the score while it swells to 1.5x */
  const s=sc.getBoundingClientRect(),X=s.left+s.width/2,Y=s.top+s.height/2;
- ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);confetti(X,Y,24,6);
+ ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);
  [84,88,91,96].forEach((m,i)=>bell(m,i*.07,.1,.5));SND.coin();
  buzz([30,40,30,40,90]);
 }
@@ -1914,7 +2116,7 @@ function mileFx(v){
 function bigMile(v){
  const b=rel($('board')),br=$('board').getBoundingClientRect(),txt=fmt(v),z=Math.min(100,390/(txt.length*.6));
  banner('bigm',`<div class="big1" style="--z:${z}px">${txt}</div><div class="stars">${ic('star')}${ic('star')}${ic('star')}</div>`,b.y+b.h*.42,2.6,560,'#fff3a050');
- flash(.8);shake(3);rain(130);ring(br.left+br.width/2,br.top+br.height*.42,br.width*.8,'#ffd84a',8);
+ flash(.8);shake(3);ring(br.left+br.width/2,br.top+br.height*.42,br.width*.8,'#ffd84a',8);
  for(let j=0;j<8;j++)setTimeout(()=>firework(rnd(.1,.9)*innerWidth,rnd(.1,.55)*innerHeight),150+j*200);
  SND.praise(6);setTimeout(()=>SND.win(),300);say(v.toLocaleString('en-US')+' points!',6);
  buzz([80,40,80,40,220]);
@@ -1924,7 +2126,7 @@ function recordFx(){
  const b=rel($('board')),br=$('board').getBoundingClientRect(),txt=t('newBest'),z=Math.min(64,380/(txt.length*.56));
  banner('rec',`<svg class="crn"><use href="#crown"/></svg><div class="big1" style="--z:${z}px">${txt}</div>`,b.y+b.h*.4,2.6,460,'#ffe46a44');
  const hp=$('hpill');hp.classList.remove('bump');void hp.offsetWidth;hp.classList.add('bump');
- rain(90);for(let j=0;j<3;j++)setTimeout(()=>firework(br.left+br.width*rnd(.15,.85),br.top+br.height*rnd(.1,.5)),250+j*260);
+ for(let j=0;j<3;j++)setTimeout(()=>firework(br.left+br.width*rnd(.15,.85),br.top+br.height*rnd(.1,.5)),250+j*260);
  SND.win();say('New record!',5);buzz([50,40,50,40,140]);
 }
 function scoreEvents(b,n){
@@ -1941,8 +2143,17 @@ function mood(c,ms=900){const m=$('pmas');if(!m)return;m.classList.remove('joy',
 let S=null,SCR='home',shown=0,tIv=0,pausedBySet=false,D=null,flyT=0,flySl=null;
 function fresh(mode,lv=0){
  const g=Array.from({length:N},()=>Array(N).fill(-1));
- if(mode==='level')LV[lv].p.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch!=='.')g[r][c]=+ch-1}));
  const o={mode,lv,grid:g,tray:[],score:0,left:mode==='rush'?RT:0,combo:0,since:0,placed:0,phase:'play'};
+ if(mode==='level'){
+  /* by cell: ov what sits on the block (gem, crate, bomb), ice its layers, bt the bomb's countdown; gp how far each goal has come */
+  const L=LV[lv],ov=Array(N*N).fill(''),ice=Array(N*N).fill(0),bt=Array(N*N).fill(0);let nb=0;
+  L.p.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=r*N+c;
+   if(ch==='.')return;if(ch==='*'||ch==='#'){ice[k]=ch==='#'?2:1;return}
+   if(ch>='1'&&ch<='7'){g[r][c]=+ch-1;return}
+   if(ch>='a'&&ch<='g'){g[r][c]=ch.charCodeAt(0)-97;ice[k]=1;return}
+   g[r][c]=GEMC[ch];ov[k]=ch;if(ch==='O')bt[k]=L.bt+3*nb++}));
+  Object.assign(o,{ov,ice,bt,gp:L.g.map(()=>0)});
+ }
  if(mode==='daily'){const d=dayKey(),p=dailyPlan(d);Object.assign(o,{day:d,goal:p.goal,par:p.par,grid:p.g})}
  return o;
 }
@@ -1958,7 +2169,7 @@ function solvable(g,ps,budget){
  return rec(g,ps);
 }
 function pickW(ws){let x=ws.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<ws.length;i++){x-=ws[i];if(x<=0)return i}return 0}
-const diff=()=>S.mode==='level'?S.lv/9*.85:S.mode==='daily'?.35:S.mode==='rush'?Math.min(.6,S.score/1600):Math.min(1,S.score/4000);
+const diff=()=>S.mode==='level'?(HARD(S.lv)?.65:.4):S.mode==='daily'?.35:S.mode==='rush'?Math.min(.6,S.score/1600):Math.min(1,S.score/4000);
 const earlyClassic=()=>S.mode==='classic'&&S.score<CG;
 /* Classic below 10,000: big blocks (line of 5, 3x3) come up less when the board has little room for them */
 const BIG=[4,6],CROWD=10000;
@@ -2019,8 +2230,7 @@ function dailyPlan(dk){
  return{goal,par:Math.ceil(goal/75)+3,g};
 }
 const dayLabel=dk=>{try{const[y,m,d]=dk.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(LOC[SET.lang]||'en-US',{day:'numeric',month:'short'})}catch(e){return dk}};
-const goalOf=()=>S.mode==='level'?LV[S.lv].t:S.mode==='rush'?RG:S.mode==='daily'?S.goal:0;
-const parOf=()=>S.mode==='level'?LV[S.lv].par:S.par;
+const goalOf=()=>S.mode==='rush'?RG:S.mode==='daily'?S.goal:0;
 function refill(){
  let ps;
  if(S.mode==='level'&&!S.placed&&LV[S.lv].tr)ps=LV[S.lv].tr.map(idxOf);
@@ -2030,18 +2240,58 @@ function refill(){
   if(solvable(S.grid,ps,k<8?2500:6000))break;
  }
  S.tray=ps.map(s=>({s,c:Math.random()*7|0}));
+ if(S.gp)giveGems();
+}
+/* ---------- what a level asks for ---------- */
+/* gems still missing that are not on the board yet come in on the blocks dealt */
+function giveGems(){
+ const sh={};LV[S.lv].g.forEach(([k,n],i)=>{if(GEMS.includes(k)){const d=n-S.gp[i]-S.ov.filter(v=>v===k).length;if(d>0)sh[k]=d}});
+ S.tray.forEach(p=>{const o=Object.keys(sh).filter(k=>sh[k]>0);if(!o.length||Math.random()>=.6)return;
+  const k=o[Math.random()*o.length|0];sh[k]--;p.g=[Math.random()*SH[p.s].length|0,k]});
+}
+const lvDone=()=>LV[S.lv].g.every(([,n],i)=>S.gp[i]>=n);
+const goalTxt=(k,n)=>k==='s'?t('goal',{n:fmt(n)}):t('g'+(GEMS.includes(k)?'A':k),{n});
+const goalIc=k=>ic(k==='s'?'target':'g-'+k);
+/* the cells of n lines have just broken: count what they held and send it up to the goals */
+function hitGoals(cells,n){
+ const L=LV[S.lv],up={},fly=[],add=(k,q)=>{up[k]=(up[k]||0)+q};
+ cells.forEach(q=>{const v=S.ov[q];
+  if(v){add(v==='X'?'c':v==='O'?'b':v,1);fly.push([q,v==='X'?'c':v==='O'?'b':v]);S.ov[q]='';S.bt[q]=0}
+  if(S.ice[q]){S.ice[q]--;add('i',1);fly.push([q,'i'])}});
+ add('l',n);if(n>1)add('m',1);
+ L.g.forEach(([k,m],i)=>{if(k==='x')S.gp[i]=Math.max(S.gp[i],S.combo);else if(up[k])S.gp[i]=Math.min(m,S.gp[i]+up[k])});
+ flyGoals(fly);
+}
+function flyGoals(fly){
+ const L=LV[S.lv];if(calm()||SCR!=='play')return;
+ fly.slice(0,LT?6:16).forEach(([q,k],j)=>{const i=L.g.findIndex(g=>g[0]===k),to=$('goals').children[i],from=$('board').children[q];if(!to||!from)return;
+  const a=rel(from),b=rel(to.firstElementChild),e=document.createElement('div');e.className='gfly';e.innerHTML=goalIc(k);$('fxl').appendChild(e);
+  const x0=a.x+a.w/2-16,y0=a.y+a.h/2-16,x1=b.x+b.w/2-16,y1=b.y+b.h/2-16,m=(x0+x1)/2+rnd(-46,46);
+  const A=e.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x0}px,${y0-14}px) scale(1.35)`,offset:.22,easing:'cubic-bezier(.5,0,.8,.5)'},{transform:`translate(${m}px,${(y0+y1)/2-10}px) scale(1.1)`,offset:.62},{transform:`translate(${x1}px,${y1}px) scale(.7)`}],{duration:620,delay:120+j*45,fill:'both'});
+  A.onfinish=()=>{e.remove();to.classList.remove('pp');void to.offsetWidth;to.classList.add('pp')};A.oncancel=()=>e.remove()});
+}
+/* every bomb that did not just go off its line counts down by one; true when one reaches 0 */
+function tickBombs(gone){
+ let boom=false;S.ov.forEach((v,q)=>{if(v==='O'&&!gone.has(q)&&--S.bt[q]<=0){S.bt[q]=0;boom=true}});return boom;
+}
+function explode(){
+ const bd=$('board').children;SND.boom();buzz([80,40,120]);shake(3);flash(.7);
+ S.ov.forEach((v,q)=>{if(v!=='O'||S.bt[q]>0)return;const r=bd[q].getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;ring(x,y,120*SC,'#ffb03a',7);ring(x,y,70*SC,'#fff2b8',5);
+  for(let i=0;i<26;i++){const a=rnd(0,6.28),v2=rnd(2,8)*SC;P('sp',x,y,{vx:Math.cos(a)*v2,vy:Math.sin(a)*v2,g:.08*SC,dr:.95,s:rnd(2,5)*SC,c:['#ff5a1f','#ffb03a','#fff2b8','#5a5a66'][i%4],dc:rnd(.015,.03)})}});
 }
 
 /* ---------- drawing ---------- */
-const blk=(ci,cls='',xs='')=>`<i class="b c${ci} ${cls}" style="--c:${pal()[ci]}${xs}"></i>`;
+const blk=(ci,cls='',xs='',on='')=>`<i class="b c${ci} ${cls}" style="--c:${pal()[ci]}${xs}">${on}</i>`;
+/* what sits on a block in a level; written the way the browser writes it back, so drawBoard sees when nothing changed */
+const ovl=(v,n)=>!v?'':v==='O'?`<svg class="ovl" viewBox="0 0 32 32"><use href="#g-b"></use><text x="15" y="24.500">${n}</text></svg>`:`<svg class="ovl${v==='X'?' cr':''}" viewBox="0 0 32 32"><use href="#g-${v==='X'?'c':v}"></use></svg>`;
 function drawBoard(o={}){
  const bd=$('board'),cl=[];
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
   const k=r*N+c,v=S.grid[r][c],g=o.ghost&&o.ghost.cells.has(k),hot=o.hot&&(o.hot.rows.includes(r)||o.hot.cols.includes(c)),ln=o.lines&&(o.lines.rows.includes(r)||o.lines.cols.includes(c));
   let inner='';const xs=`;--r:${r};--k:${c}`;
-  if(v>=0)inner=blk(hot?o.ghost.c:ln?o.lines.c:v,o.drop&&o.drop.has(k)?'drop':'',xs);
-  else if(g)inner=blk(o.ghost.c,'ghost'+(hot?' hot':''),xs);
-  cl.push([`cell${S.tut&&v<0&&!g&&r>2&&r<5&&c>2&&c<5?' tgap':''}`,inner]);
+  if(v>=0)inner=blk(hot?o.ghost.c:ln?o.lines.c:v,o.drop&&o.drop.has(k)?'drop':'',xs,S.ov?ovl(S.ov[k],S.bt[k]):'');
+  else if(g)inner=blk(o.ghost.c,'ghost'+(hot?' hot':''),xs,o.ghost.g&&o.ghost.g[0]===k?ovl(o.ghost.g[1]):'');
+  cl.push([`cell${S.ice&&S.ice[k]?' ice'+S.ice[k]:''}${S.bt&&S.ov[k]==='O'&&S.bt[k]<4?' hurry':''}${S.tut&&v<0&&!g&&r>2&&r<5&&c>2&&c<5?' tgap':''}`,inner]);
  }
  const ex=o.hot&&o.ghost&&(o.hot.rows.length||o.hot.cols.length)?lineFx(o.hot,o.ghost.c):'';
  if(bd.children.length<N*N){bd.innerHTML=cl.map(([k,h])=>`<div class="${k}">${h}</div>`).join('')+ex;return}
@@ -2081,7 +2331,7 @@ function lineFx(hot,ci){
  /* every line its own frame, so lines side by side show it between them too */
  return hot.rows.map(i=>one('r',i,1)).join('')+hot.cols.map(i=>one('c',i,1)).join('');
 }
-function pieceHTML(p){const sh=SH[p.s],[h,w]=sz(sh),set=new Set(sh.map(([a,b])=>a*w+b));return Array.from({length:h*w},(_,i)=>`<div class="cell">${set.has(i)?blk(p.c):''}</div>`).join('')}
+function pieceHTML(p){const sh=SH[p.s],[h,w]=sz(sh),set=new Set(sh.map(([a,b])=>a*w+b)),gm=p.g?sh[p.g[0]][0]*w+sh[p.g[0]][1]:-1;return Array.from({length:h*w},(_,i)=>`<div class="cell">${set.has(i)?blk(p.c,'','',i===gm?ovl(p.g[1]):''):''}</div>`).join('')}
 function drawTray(anim){
  $('tray').innerHTML=S.tray.map((p,i)=>{if(!p)return`<div class="slot" data-i="${i}"></div>`;const[,w]=sz(SH[p.s]);
   return`<div class="slot${anyFit(p.s)?'':' no'}" data-i="${i}"><div class="pc" style="grid-template-columns:repeat(${w},24px);${anim?`animation-delay:${i*.07}s`:'animation:none'}">${pieceHTML(p)}</div></div>`}).join('');
@@ -2090,19 +2340,30 @@ function hud(){
  if(!S)return;const m=S.mode;
  const hp=$('hpill');
  hp.innerHTML=m==='level'?`${ic('flag')}<span>${t('level')} ${S.lv+1}</span>`:m==='daily'?`${ic('i-cal')}<span>${dayLabel(S.day)}</span>`:`${ic('crown')}<span>${fmt(Math.max(PRG.best[m],S.score))}</span>`;
+ /* in a level the corner button leads out to the list of levels, elsewhere to the home screen */
+ const ex=$('hexit'),et=m==='level'?'exit':'home';if(ex.dataset.tl!==et){ex.dataset.tl=et;ex.innerHTML=ic('i-'+et)}ex.setAttribute('aria-label',t(et));
  hp.classList.toggle('rec',!!S.rb&&(m==='classic'||m==='rush'));
  const easy=m==='classic'&&S.score<CG,goal=m==='classic'?(easy?CG:PRG.best.classic):goalOf();
  $('bar').style.width=(goal?Math.min(100,S.score/goal*100):100)+'%';
  /* Classic: once the bar is heading for the record and the score gets there, the bar fades away (its room stays, so nothing moves) */
  $('bar').parentNode.classList.toggle('gone',m==='classic'&&!easy&&S.score>=PRG.best.classic);
  $('ptxt').innerHTML=`${ic(m==='classic'&&!easy?'crown':'target')}${fmt(S.score)} / ${fmt(Math.max(goal,S.score))}`;
- if(m==='level'||m==='daily'){const st=starsFor(S.placed,{par:parOf()});$('sub').innerHTML=`${t('moves',{n:S.placed})}<span class="ms">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span>`}
+ $('goals').hidden=m!=='level';$('bar').parentNode.hidden=m==='level';
+ if(m==='level'){const L=LV[S.lv],left=L.mv-S.placed;$('sub').innerHTML=L.mv?`<span class="mvl${left<=5?' low':''}">${t('mvLeft',{n:left})}</span>`:t('moves',{n:S.placed});drawGoals()}
+ else if(m==='daily'){const st=starsFor(S.placed,{par:S.par});$('sub').innerHTML=`${t('moves',{n:S.placed})}<span class="ms">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span>`}
  else $('sub').textContent='';
  $('timer').hidden=m!=='rush';if(m==='rush')htime();else $('pmas')?.classList.remove('low');
  const cb=$('combo');
  if(S.combo>1){const left=3-S.since,h=`${ic('flame')}<b>x${S.combo}</b><span class="dots">${[0,1,2].map(i=>`<i class="${i<left?'':'off'}"></i>`).join('')}</span>`;cb.hidden=false;if(cb.dataset.h!==h){cb.innerHTML=h;cb.dataset.h=h;cb.classList.remove('pp');void cb.offsetWidth;cb.classList.add('pp')}}
  else{cb.hidden=true;cb.dataset.h=''}
  countUp();
+}
+function drawGoals(){
+ const L=LV[S.lv],e=$('goals'),h=L.g.map(([k,n],i)=>{const v=k==='s'?Math.min(n,S.score):S.gp[i],ok=v>=n;
+  return[ok?' ok':'',`${goalIc(k)}<b>${ok?ic('i-check'):`${fmt(v)}<small>/${fmt(n)}</small>`}</b><i style="width:${v/n*100}%"></i>`]});
+ e.setAttribute('aria-label',L.g.map(([k,n])=>goalTxt(k,n)).join(', '));
+ if(e.children.length!==h.length||+e.dataset.lv!==S.lv){e.dataset.lv=S.lv;e.innerHTML=h.map(([c,x])=>`<span class="gl${c}">${x}</span>`).join('');e._h=h.map(x=>x[1]);return}
+ h.forEach(([c,x],i)=>{if(e._h[i]===x)return;const g=e.children[i];if(c&&!g.classList.contains('ok')){g.classList.add('ok');SND.star(1)}g.innerHTML=x;e._h[i]=x});
 }
 function htime(){const s=Math.max(0,Math.ceil(S.left)),e=$('timer');e.querySelector('b').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;e.classList.toggle('low',s<=20);$('pmas')?.classList.toggle('low',s<=20&&S.phase==='play')}
 let cuR=0,cuN=0;
@@ -2113,31 +2374,38 @@ function place(i,r,c){
  const p=S.tray[i],sh=SH[p.s],dropSet=new Set(sh.map(([a,b])=>(r+a)*N+c+b)),before=S.score,wasTut=S.tut;
  if(wasTut){S.tut=0;sv(KT,1)}tutMove=!!wasTut;
  sh.forEach(([a,b])=>S.grid[r+a][c+b]=p.c);
+ if(p.g&&S.ov){const[a,b]=sh[p.g[0]];S.ov[(r+a)*N+c+b]=p.g[1]}
  S.tray[i]=null;S.score+=sh.length;S.placed++;
  SND.drop();buzz(12);
- const{rows,cols}=full(S.grid),n=rows.length+cols.length;
+ const{rows,cols}=full(S.grid),n=rows.length+cols.length,gone=new Set();
+ rows.forEach(y=>{for(let x=0;x<N;x++)gone.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)gone.add(y*N+x)});
+ const boom=S.bt?tickBombs(gone):false;
  /* lines it fills keep the piece's colour, as they showed while it was dragged, until they break (no flash back to each block's own colour) */
  drawBoard({drop:dropSet,lines:n?{rows,cols,c:p.c}:null});
  if(n){
   S.combo=S.combo&&S.since<3?S.combo+1:1;S.since=0;
-  const cells=new Set();rows.forEach(y=>{for(let x=0;x<N;x++)cells.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)cells.add(y*N+x)});
+  const cells=gone;
   let pts=Math.round(cells.size*10*n*(1+(S.combo-1)*.5));
   const cc=new Map([...cells].map(k=>[k,p.c]));
   cells.forEach(k=>S.grid[k/N|0][k%N]=-1);
   const perfect=S.grid.every(row=>row.every(v=>v<0));if(perfect)pts+=500;
   S.score+=pts;
+  if(S.gp)hitGoals(cells,n);
   LASTD=dropSet;clearFx(cells,rows,cols,p.c,n,pts,perfect,cc);
  }else{
   S.since++;
   if(S.since>=3)S.combo=0;
  }
+ if(S.gp)LV[S.lv].g.forEach(([k,m],i)=>{if(k==='s')S.gp[i]=Math.min(m,S.score)});
  const refilled=S.tray.every(x=>!x);if(refilled){S.open=0;refill();
 }
  scoreEvents(before,n);
  drawTray(refilled);hud();save();
  if(wasTut)tutDone(900);
  const goal=goalOf();
- if(goal&&S.score>=goal){S.phase='end';stopTimer();return setTimeout(()=>finish('win'),n?1300:500)}
+ if(S.gp?lvDone():goal&&S.score>=goal){S.phase='end';stopTimer();return setTimeout(()=>finish('win'),n?1300:500)}
+ if(boom){S.phase='end';setTimeout(()=>{if(!S||S.phase!=='end')return;explode();SND.lose();setTimeout(()=>finish('bomb'),1100)},n?700:300);return}
+ if(S.gp&&LV[S.lv].mv&&S.placed>=LV[S.lv].mv){S.phase='end';setTimeout(()=>{if(!S||S.phase!=='end')return;mood('dead');SND.lose();buzz([60,40,60]);setTimeout(()=>finish('moves'),600)},n?1100:400);return}
  if(!S.tray.some(x=>x&&anyFit(x.s))){S.phase='end';stopTimer();setTimeout(stuck,n?900:450)}
 }
 function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
@@ -2171,9 +2439,9 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
   cols.forEach(x=>pullBurst(br.left+(x+.5)*cs,br.top+br.height/2,cf,{v:true,z:cs,r:[br.left+x*cs,br.top,cs,br.height]}))},380)}
  SND.clear(n,S.combo);if(S.combo>1)SND.combo(S.combo);
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
- const cmb=S.combo,box=pBox(w,k,cmb);praiseUntil=performance.now()+140+PDUR[k]*.8;
- setTimeout(()=>{praise(w,k,cmb);SND.praise(k);tierFx(k,{open})},140);
- const b=box.b,m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;
+ const cmb=S.combo,box=cBox(k,cmb);if(box)praiseUntil=performance.now()+140+PDUR[k]*.8;
+ setTimeout(()=>{callout(k,cmb,box);SND.praise(k);tierFx(k,{open})},140);
+ const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;
  setTimeout(()=>scorePop(pts,px,py,box),60);
  mood('joy');
  setTimeout(()=>{if(SCR==='play'&&S&&!D)drawBoard()},420);
@@ -2195,7 +2463,7 @@ function runTimer(){
   if(S.left<=0){S.left=0;htime();timeUp()}else htime()},100);
 }
 function stopTimer(){clearInterval(tIv);tIv=0}
-function celebrate(){SND.win();mood('joy',2500);for(let k=0;k<6;k++)setTimeout(()=>firework(rnd(.15,.85)*innerWidth,rnd(.12,.4)*innerHeight),200+k*220);setTimeout(()=>rain(70),300)}
+function celebrate(){SND.win();mood('joy',2500);for(let k=0;k<6;k++)setTimeout(()=>firework(rnd(.15,.85)*innerWidth,rnd(.12,.4)*innerHeight),200+k*220)}
 const starsRow=st=>`<div class="est">${[0,1,2].map(i=>`<svg class="${i<st?'on':''}" style="--i:${i}"><use href="#star"/></svg>`).join('')}</div>`;
 function finish(kind){
  if(!S||S.phase==='done')return;
@@ -2204,12 +2472,15 @@ function finish(kind){
  if(m==='level'){
   const L=LV[S.lv];
   if(kind==='win'){
-   st=starsFor(S.placed,L);if(st>(PRG.lv[S.lv]||0)){PRG.lv[S.lv]=st;sv(KP,PRG)}
-   celebrate();const last=S.lv>=LV.length-1;
-   h=`${mas('','joy')}<h2>${t('complete')}</h2>${starsRow(st)}<div class="escore" data-n="${S.score}">0</div><p>${t('moves',{n:S.placed})} · ${t('par',{n:L.par})}</p>${last?`<p class="win">${t('allClear')}</p>`:''}
-    <div class="row2"><button class="big c p" data-act="retry">${ic('i-retry')}${t('retry')}</button>${last?`<button class="big c" data-act="tolevels">${ic('i-grid')}${t('levels')}</button>`:`<button class="big c" data-act="next">${t('next')}${ic('i-next')}</button>`}</div>${last?'':`<button class="lnk" data-act="tolevels">${t('levels')}</button>`}`;
+   const old=pcGot(S.lv);if(!old){PRG.lv[S.lv]=1;sv(KP,PRG)}
+   celebrate();const last=S.lv>=LV.length-1,all=cleared()===LV.length,c=pieces();
+   if(!old)setTimeout(()=>{SND.star(0);buzz(25)},900);
+   /* the pieces won: they go to the picture album, where the player puts them in place */
+   const won=old?'':`<div class="wpc">${Array.from({length:PPL},(_,x)=>c-PPL+x).map(j=>j<NP*PN?pcSVG(j/PN|0,AL.q[j/PN|0][j%PN]):ic('piece')).join('')}</div><p class="win">${c<=NP*PN?t('gotPc'):t('extra',{n:c-NP*PN})}</p>`;
+   h=`${mas('','joy')}<h2>${t('complete')}</h2>${won}<div class="escore" data-n="${S.score}">0</div><p>${t('moves',{n:S.placed})}</p>${all&&!old?`<p class="win">${t('allClear')}</p>`:''}
+    <div class="row2"><button class="big c p" data-act="toalbum">${ic('i-pic')}${t('putPc')}</button>${last?`<button class="big c" data-act="tolevels">${ic('i-grid')}${t('levels')}</button>`:`<button class="big c" data-act="next">${t('next')}${ic('i-next')}</button>`}</div><div class="lnks"><button class="lnk" data-act="retry">${t('retry')}</button>${last?'':`<button class="lnk" data-act="tolevels">${t('levels')}</button>`}</div>`;
   }else{
-   h=`${mas('','dead')}<h2>${t('noSpace')}</h2><p>${t('failed')}</p><div class="escore" data-n="${S.score}">0</div><p>${t('target')}: <b>${fmt(L.t)}</b></p>
+   h=`${mas('','dead')}<h2>${t(kind==='bomb'?'boom':kind==='moves'?'noMoves':'noSpace')}</h2><p>${t('failed')}</p><div class="gls end">${$('goals').innerHTML}</div>
     <div class="row2"><button class="big c p" data-act="tolevels">${ic('i-grid')}${t('levels')}</button><button class="big c" data-act="retry">${ic('i-retry')}${t('retry')}</button></div>`;
   }
  }else if(m==='daily'){
@@ -2311,7 +2582,7 @@ function dprev(){
  if(key===D.key)return;D.key=key;
  if(!ok)return drawBoard();
  const g=S.grid.map(x=>x.slice());sh.forEach(([a,b])=>g[r+a][c+b]=p.c);
- drawBoard({ghost:{cells:new Set(sh.map(([a,b])=>(r+a)*N+c+b)),c:p.c},hot:full(g)});SND.tick();
+ drawBoard({ghost:{cells:new Set(sh.map(([a,b])=>(r+a)*N+c+b)),c:p.c,g:p.g&&[(r+sh[p.g[0]][0])*N+c+sh[p.g[0]][1],p.g[1]]},hot:full(g)});SND.tick();
 }
 function dend(e){
  if(!D||e.pointerId!==D.id)return;
@@ -2391,7 +2662,7 @@ function tourNext(to){
 $('wpick').addEventListener('click',ev=>{const b=ev.target.closest('.wo');if(!b||D)return;const i=+b.dataset.wi;
  if(i<0){SET.tsel='auto';tourNext()}else{if(SET.tsel===i&&tourI()===i)return;SET.tsel=i;tourNext(i)}
  sv(KS,SET);wpk();SND.tap&&SND.tap()});
-function go(s){SCR=s;document.body.dataset.scr=s;worldSet();['home','levels','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home')renderHome();if(s==='levels')renderLevels();if(s==='play')duoFit();rootBg()}
+function go(s,v=0){SCR=s;hush('.toast');$('app').scrollTop=0;document.body.dataset.scr=s;worldSet();['home','levels','album','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home')renderHome();if(s==='levels'){renderLevels();const g=$('lvgrid'),c=g.querySelector('.cur');g.scrollTop=c?c.offsetTop-(g.clientHeight-c.offsetHeight)/2:0}if(s==='album'){VW=v;renderAlbum()}if(s==='play')duoFit();rootBg()}
 const mname=g=>g.mode==='level'?`${t('level')} ${g.lv+1}`:t(g.mode);
 /* calendar icon with today's date on it */
 const calIc=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="18" rx="3.5" fill="#fff"/><path d="M2.5 7.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v2.5h-19z" fill="#ff4f6a"/><path d="M7.5 2v4M16.5 2v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="12" y="19.6" text-anchor="middle" font-size="10" font-weight="800" font-family="system-ui,sans-serif" fill="#0b5c9a">${new Date().getDate()}</text></svg>`;
@@ -2400,25 +2671,192 @@ function dailyBtn(){
  const sub=done?`<span class="ok">${ic('i-check')}${t('dDone')}${dd.streak>1?` · ${t('streak',{n:dd.streak})}`:''}</span>`:`${t('goal',{n:fmt(p.goal)})}${alive&&dd.streak?` · ${t('streak',{n:dd.streak})}`:''}`;
  return`<button class="big dl" data-act="daily">${calIc()}<span>${t('daily')}<small>${sub}</small></span></button>`;
 }
+/* the game left unfinished, if it can still be played on */
+function savedGame(){
+ const g=ld(KG,null),ok=g&&Array.isArray(g.grid)&&g.grid.length===N&&['classic','rush','level','daily'].includes(g.mode)&&(g.mode!=='level'||g.gp&&LV[g.lv]&&g.gp.length===LV[g.lv].g.length)&&(g.phase==='play'||g.phase==='paused');
+ return ok?g:null;
+}
 function renderHome(){
- const g=ld(KG,null),ok=g&&Array.isArray(g.grid)&&g.grid.length===N&&['classic','rush','level','daily'].includes(g.mode)&&(g.phase==='play'||g.phase==='paused');
+ const g=savedGame();
  $('hbest').textContent=fmt(PRG.best.classic);
  [...$('logo').children].forEach((s,i)=>{const P=pal();s.style.setProperty('--c',P[i%P.length]);s.style.setProperty('--i',i)});
- $('menu').innerHTML=(ok?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
+ $('menu').innerHTML=(g?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
   dailyBtn()+
   `<button class="big" data-act="levels">${ic('i-grid')}<span>${t('levels')}<small>${t('levelsD')}</small></span></button>`+
   `<button class="big p" data-act="classic">${ic('i-inf')}<span>${t('classic')}</span></button>`+
   `<button class="big k" data-act="rush">${ic('i-bolt')}<span>${t('rush')}<small>${t('rushD')}</small></span></button>`;
 }
-const mini=p=>p.map(r=>[...r].map(ch=>ch==='.'?'<i></i>':`<i style="background:${pal()[+ch-1]}"></i>`).join('')).join('');
+/* ---------- the picture album ----------
+   Every level cleared gives two jigsaw pieces (PPL). Eight pieces (PN) make a small picture, eight small pictures (SN) make a set, and the sets
+   (SETS: the dragon, the phoenix, then the village in the old tree) come one after the other. Which picture of the set comes next, and in what order
+   its pieces turn up, is drawn at random once for each player. The player puts each piece in place by hand on the Collection screen (opened from Levels), over a
+   black line drawing of the picture (art/N-line.webp). Each picture done can be put, by hand again,
+   into the one big picture of its set at once; the rest of it is only a dark shape, and it has no name until it is whole.
+   Pieces are counted from the levels cleared (PRG.lv), so levels won before there was an album count too.
+   Pieces past the last set are spare, kept for pictures still to come. To add a set: its eight pictures and its shadow in art/, cut as POS says,
+   one more line in SETS, its name in the table below, and the files in sw.js. */
+Object.entries({en:'Exit',vi:'Thoát',es:'Salir',pt:'Sair',fr:'Quitter',de:'Verlassen',id:'Keluar',ja:'やめる',ko:'나가기',zh:'退出'}).forEach(([l,v])=>T[l].exit=v);
+Object.entries({
+ en:['Collection','Build the picture','Dragon','Phoenix','Tree village','Picture {n}','Picture complete!','Drag the pieces to where they belong','Clear levels to win more pieces','{n} more pieces are waiting for the next pictures','{n} spare pieces, kept for new pictures','You won 2 puzzle pieces!','Place it','Finish a picture, then put it in here','Drag each finished picture to where it belongs','The mystery is solved!','All 8 done! Uncover the mystery','Finished pictures','In {n} moves','{n} moves left','Out of moves!','The bomb went off!','Collect {n} gems','Break {n} layers of ice','Smash {n} crates','Clear {n} lines','{n}× clear 2+ lines at once','Reach a combo of x{n}','Defuse {n} bombs in time','All pictures complete','Clear the lines that run through them','Uncover it'],
+ vi:['Bộ sưu tập','Ghép ảnh','Rồng','Phượng hoàng','Làng trên cây','Ảnh {n}','Đã ghép xong ảnh!','Kéo từng mảnh vào đúng chỗ của nó','Qua màn để nhận thêm mảnh ghép','Còn {n} mảnh để dành cho các ảnh sau','{n} mảnh dư, để dành cho tranh mới','Bạn nhận được 2 mảnh ghép!','Ghép ảnh','Ghép xong ảnh nào thì đặt ảnh đó vào đây','Kéo ảnh đã ghép vào đúng chỗ của nó','Bí ẩn đã lộ diện!','Đủ 8 ảnh! Khám phá bí ẩn','Ảnh đã ghép xong','Trong {n} lượt','Còn {n} lượt','Hết lượt rồi!','Bom nổ rồi!','Gom {n} viên đá quý','Phá {n} lớp băng','Phá {n} thùng gỗ','Xóa {n} hàng hoặc cột','{n} lần xóa 2 hàng trở lên cùng lúc','Nối chuỗi combo x{n}','Gỡ {n} quả bom trước khi nổ','Đã ghép xong tất cả','Xóa hàng hoặc cột đi qua chúng','Khám phá'],
+ es:['Colección','Montar la imagen','Dragón','Fénix','Aldea del árbol','Imagen {n}','¡Imagen completa!','Arrastra cada pieza a su sitio','Supera niveles para ganar más piezas','{n} piezas más esperan a las próximas imágenes','{n} piezas de reserva para nuevas imágenes','¡Has ganado 2 piezas!','Colocarla','Termina una imagen y colócala aquí','Arrastra cada imagen terminada a su sitio','¡Misterio resuelto!','¡Ya están las 8! Descubre el misterio','Imágenes terminadas','En {n} jugadas','Quedan {n} jugadas','¡Sin jugadas!','¡La bomba explotó!','Reúne {n} gemas','Rompe {n} capas de hielo','Rompe {n} cajas','Elimina {n} líneas','{n}× elimina 2+ líneas a la vez','Logra un combo x{n}','Desactiva {n} bombas a tiempo','Todas las imágenes completas','Elimina las líneas que pasan por ellos','Descubrir'],
+ pt:['Coleção','Montar a imagem','Dragão','Fênix','Vila da árvore','Imagem {n}','Imagem completa!','Arraste cada peça para o lugar certo','Vença níveis para ganhar mais peças','Mais {n} peças esperam as próximas imagens','{n} peças guardadas para novas imagens','Você ganhou 2 peças!','Encaixar','Termine uma imagem e coloque-a aqui','Arraste cada imagem pronta para o lugar certo','Mistério resolvido!','As 8 estão prontas! Revele o mistério','Imagens prontas','Em {n} jogadas','Restam {n} jogadas','Acabaram as jogadas!','A bomba explodiu!','Junte {n} gemas','Quebre {n} camadas de gelo','Quebre {n} caixas','Limpe {n} linhas','{n}× limpe 2+ linhas de uma vez','Faça um combo x{n}','Desarme {n} bombas a tempo','Todas as imagens completas','Limpe as linhas que passam por eles','Revelar'],
+ fr:['Collection','Assembler l’image','Dragon','Phénix','Village perché','Image {n}','Image terminée !','Faites glisser chaque pièce à sa place','Réussissez des niveaux pour gagner des pièces','{n} autres pièces attendent les prochaines images','{n} pièces gardées pour de nouvelles images','Vous gagnez 2 pièces !','La placer','Terminez une image, puis placez-la ici','Faites glisser chaque image finie à sa place','Mystère résolu !','Les 8 sont là ! Percez le mystère','Images terminées','En {n} coups','{n} coups restants','Plus de coups !','La bombe a explosé !','Récoltez {n} gemmes','Brisez {n} couches de glace','Brisez {n} caisses','Effacez {n} lignes','{n}× effacez 2+ lignes d’un coup','Atteignez un combo x{n}','Désamorcez {n} bombes à temps','Toutes les images sont terminées','Effacez les lignes qui les traversent','Découvrir'],
+ de:['Sammlung','Bild legen','Drache','Phönix','Baumdorf','Bild {n}','Bild fertig!','Zieh jedes Teil an seinen Platz','Schaffe Level, um mehr Teile zu gewinnen','{n} weitere Teile warten auf die nächsten Bilder','{n} Teile aufgehoben für neue Bilder','Du hast 2 Puzzleteile gewonnen!','Einsetzen','Mach ein Bild fertig und setz es hier ein','Zieh jedes fertige Bild an seinen Platz','Rätsel gelöst!','Alle 8 fertig! Lüfte das Geheimnis','Fertige Bilder','In {n} Zügen','Noch {n} Züge','Keine Züge mehr!','Die Bombe ist explodiert!','Sammle {n} Edelsteine','Brich {n} Eisschichten','Zerschlage {n} Kisten','Räume {n} Reihen ab','{n}× 2+ Reihen auf einmal','Schaffe eine Combo x{n}','Entschärfe {n} Bomben rechtzeitig','Alle Bilder fertig','Räume die Reihen ab, in denen sie liegen','Aufdecken'],
+ id:['Koleksi','Susun gambar','Naga','Feniks','Desa pohon','Gambar {n}','Gambar lengkap!','Seret tiap kepingan ke tempatnya','Selesaikan level untuk mendapat kepingan','{n} kepingan lagi menunggu gambar berikutnya','{n} kepingan disimpan untuk gambar baru','Kamu dapat 2 kepingan!','Pasang','Selesaikan satu gambar, lalu taruh di sini','Seret tiap gambar yang selesai ke tempatnya','Misteri terpecahkan!','Sudah 8! Ungkap misterinya','Gambar selesai','Dalam {n} langkah','Sisa {n} langkah','Langkah habis!','Bomnya meledak!','Kumpulkan {n} permata','Pecahkan {n} lapis es','Hancurkan {n} peti','Hapus {n} garis','{n}× hapus 2+ garis sekaligus','Capai combo x{n}','Jinakkan {n} bom tepat waktu','Semua gambar lengkap','Hapus garis yang melewatinya','Ungkap'],
+ ja:['コレクション','絵を作る','ドラゴン','鳳凰','大樹の村','絵 {n}','絵が完成！','ピースを正しい場所へドラッグ','ステージをクリアしてピースを集めよう','あと{n}個は次の絵のピース','予備のピース{n}個（新しい絵のために保管）','ピースを2個ゲット！','はめる','絵を完成させたら、ここに置こう','完成した絵を正しい場所へドラッグ','正体が明らかに！','8枚そろった！正体を確かめよう','完成した絵','{n}手以内','残り{n}手','手数切れ！','爆弾が爆発！','宝石を{n}個集める','氷を{n}層こわす','木箱を{n}個こわす','{n}列を消す','2列以上の同時消しを{n}回','コンボx{n}を達成','爆弾{n}個を時間内に解除','すべての絵が完成','それがある行や列をそろえて消そう','確かめる'],
+ ko:['컬렉션','그림 맞추기','용','봉황','나무 위 마을','그림 {n}','그림 완성!','조각을 제자리로 끌어다 놓으세요','레벨을 클리어하면 조각을 더 얻어요','다음 그림의 조각 {n}개가 기다려요','여분 조각 {n}개, 새 그림을 위해 보관 중','퍼즐 조각 2개를 얻었어요!','맞추기','그림을 완성하면 여기에 놓을 수 있어요','완성한 그림을 제자리로 끌어다 놓으세요','정체가 드러났어요!','8개 완성! 정체를 밝혀 보세요','완성한 그림','{n}수 안에','{n}수 남음','수를 다 썼어요!','폭탄이 터졌어요!','보석 {n}개 모으기','얼음 {n}겹 깨기','나무 상자 {n}개 부수기','{n}줄 지우기','2줄 이상 한 번에 지우기 {n}회','콤보 x{n} 달성','폭탄 {n}개를 제때 해체','모든 그림 완성','그것이 놓인 줄을 지우세요','밝히기'],
+ zh:['收藏','拼图片','龙','凤凰','树上村庄','图画 {n}','拼图完成！','把每块拼图拖到正确的位置','过关可获得更多拼图块','还有{n}块留给后面的图画','多出{n}块，留给新图画','你获得了2块拼图！','去拼图','拼好一张图画，就能放到这里','把拼好的图画拖到正确的位置','谜底揭晓！','8张齐了！去揭开谜底','已完成的图画','限{n}步','剩余{n}步','步数用完了！','炸弹爆炸了！','收集{n}颗宝石','打碎{n}层冰','砸开{n}个木箱','消除{n}行或列','{n}次同时消除2行以上','达成连击x{n}','及时拆除{n}个炸弹','所有图画已完成','消除它们所在的行或列','揭开谜底']
+}).forEach(([l,v])=>['album','tabS','tabB','tabB2','tabB3','picN','picDone','drag','need','wait','extra','gotPc','putPc','lockB','dragB','doneB','goB','coll','mvIn','mvLeft','noMoves','boom','gA','gi','gc','gl','gm','gx','gb','albAll','how','seeB'].forEach((k,i)=>T[l][k]=v[i]));
+const KA='puzzly-album-v1',PN=8,SN=8,PC=4,PW=125,PH=150,FULL=(1<<PN)-1;
+const art=i=>`art/${i+1}.webp`,ink=i=>`art/${i+1}-line.webp`;   // ink: the same picture as a black line drawing
+/* the sets: the name of the big picture, and its dark shape. Pictures 0-7 belong to the first, 8-15 to the second, and so on */
+const SETS=[['tabB','dragon'],['tabB2','phoenix'],['tabB3','tree']],NS=SETS.length,NP=NS*SN,setOf=p=>p/SN|0;
+/* where picture i of a set sits in the big one: [column, row] */
+const POS=[[0,3],[1,3],[1,2],[0,2],[0,1],[1,1],[1,0],[0,0]];
+const shuf=n=>{const a=[...Array(n).keys()];for(let i=n;--i>0;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* o: the order of the pictures, set after set; q: the order of the pieces, by place in o; d: pieces put in place (bits), the same way; b: pictures put in the big one (bits) */
+const AL=(()=>{
+ const o=ld(KA,null),perm=(a,n)=>Array.isArray(a)&&a.length===n&&new Set(a).size===n&&a.every(v=>v>=0&&v<n),rows=(a,n)=>Array.isArray(a)&&a.length===n;
+ /* n: the pictures this save knows. Fewer than now: it was saved before the later sets were added, which then follow with nothing in them.
+    ten: saved when a picture had ten pieces; finished pictures stay finished, the one being put together goes back to loose pieces */
+ const n=o&&Array.isArray(o.o)?o.o.length:0,ok=n&&n%SN===0&&n<=NP&&perm(o.o,n)&&o.o.every((p,i)=>setOf(p)===setOf(i))&&rows(o.q,n)&&rows(o.d,n);
+ const ten=ok&&o.q.every(a=>perm(a,10)),k=ok&&(ten||o.q.every(a=>perm(a,PN)))?n:0;if(k===NP&&!ten)return o;
+ const a={o:k?o.o.slice():[],q:Array.from({length:NP},(_,i)=>i<k&&!ten?o.q[i]:shuf(PN)),d:Array.from({length:NP},(_,i)=>i>=k?0:ten?(o.d[i]===1023?FULL:0):o.d[i]),b:k?o.b:0};
+ for(let i=k;i<NP;i+=SN)a.o.push(...shuf(SN).map(p=>p+i));
+ sv(KA,a);return a;
+})();
+const pcGot=i=>PRG.lv[i]>0,cleared=()=>LV.reduce((a,_,i)=>a+(pcGot(i)?1:0),0);
+/* pieces won: how many each level gives, and all of them so far */
+const PPL=2,pieces=()=>cleared()*PPL;
+const loose=i=>AL.q[i].slice(0,Math.max(0,pieces()-i*PN)).filter(p=>!(AL.d[i]>>p&1));
+const picFull=i=>AL.d[i]===FULL,curPic=()=>{const i=AL.d.findIndex(v=>v!==FULL);return i<0?NP:i};
+/* for set s: its finished pictures not yet in the big one; whether the big one is whole; whether all its small pictures are done */
+const bigLoose=s=>AL.o.filter((p,i)=>setOf(p)===s&&picFull(i)&&!(AL.b>>p&1)),setB=s=>AL.b>>s*SN&(1<<SN)-1,bigFull=s=>setB(s)===(1<<SN)-1,setDone=s=>curPic()>=(s+1)*SN;
+/* what waits to be put in place: jigsaw pieces (small), and with them the finished pictures not yet in the big one (looseN) */
+const small=()=>AL.o.reduce((a,_,i)=>a+loose(i).length,0),looseN=()=>small()+SETS.reduce((a,_,s)=>a+bigLoose(s).length,0);
+const albSub=()=>curPic()<NP?`${t('picN',{n:curPic()+1})} · ${bits(AL.d[curPic()])}/${PN}`:t(SETS.every((_,s)=>bigFull(s))?'albAll':'goB');
+const bits=v=>{let n=0;for(;v;v&=v-1)n++;return n};
+/* one side of a piece from (x,y) to (X,Y) with a knob pushed out along (nx,ny); no knob when both are 0 (the picture's own edge) */
+function jside(x,y,X,Y,nx,ny){
+ if(!nx&&!ny)return`L${X} ${Y}`;
+ const l=Math.hypot(X-x,Y-y),ux=(X-x)/l,uy=(Y-y)/l,mx=(x+X)/2,my=(y+Y)/2,q=(a,b)=>`${+(mx+ux*a+nx*b).toFixed(1)} ${+(my+uy*a+ny*b).toFixed(1)}`;
+ return`L${q(-10,0)}C${q(-5,8)} ${q(-19,9)} ${q(-17,18)}C${q(-14,30)} ${q(14,30)} ${q(17,18)}C${q(19,9)} ${q(5,8)} ${q(10,0)}L${X} ${Y}`;
+}
+/* the outline of piece i (0-7, four across, two down); neighbours share the same knob, which side it leans to alternates */
+const JP=Array.from({length:PN},(_,i)=>{
+ const c=i%PC,r=i/PC|0,x=c*PW,y=r*PH,X=x+PW,Y=y+PH,v=k=>k<1||k>=PC?0:(k+r)%2?1:-1,h=r0=>r0===1?(c%2?1:-1):0;
+ return`M${x} ${y}${jside(x,y,X,y,0,h(r))}${jside(X,y,X,Y,v(c+1),0)}${jside(X,Y,x,Y,0,h(r+1))}${jside(x,Y,x,y,v(c),0)}Z`;
+});
+/* what the Collection shows: 0 the shelf, 1 the picture being put together, 2 the eight of set VS put together into one */
+let jid=0,VW=0,VS=0;
+const jimg=(i,x='')=>`<image href="${art(AL.o[i])}" width="500" height="300"${x}/>`;
+/* the picture at place i: its line drawing, the outlines still empty, the pieces in place; nw = the piece that has just gone in */
+function picSVG(i,nw=-1){
+ const d=AL.d[i],id='jc'+ ++jid,on=JP.filter((_,p)=>d>>p&1);
+ return`<svg class="jig" viewBox="0 0 500 300" role="img" aria-label="${t('picN',{n:i+1})} ${bits(d)}/${PN}">`+
+  (picFull(i)?jimg(i):`${jimg(i).replace(art(AL.o[i]),ink(AL.o[i]))}${on.length?`<clipPath id="${id}">${on.map(p=>`<path d="${p}"/>`).join('')}</clipPath>${jimg(i,` clip-path="url(#${id})"`)}`:''}`+
+   JP.map((p,k)=>d>>k&1?'':`<path class="slot0" d="${p}"/>`).join('')+on.map(p=>`<path class="seam" d="${p}"/>`).join(''))+
+  (nw<0?'':`<path class="new" d="${JP[nw]}"/>`)+`</svg>`;
+}
+/* piece p (0-7) of the picture at place i, alone; its box is the piece's cell with KN all round for the knobs */
+const KN=26;
+function pcSVG(i,p){
+ const id='jc'+ ++jid;
+ return`<svg class="jpc" viewBox="${p%PC*PW-KN} ${(p/PC|0)*PH-KN} ${PW+2*KN} ${PH+2*KN}" aria-hidden="true"><clipPath id="${id}"><path d="${JP[p]}"/></clipPath>${jimg(i,` clip-path="url(#${id})"`)}<path class="o" d="${JP[p]}"/></svg>`;
+}
+/* the one made of all eight of set s: the pictures put in so far, over its dark shape */
+const bigHTML=(s,nw=-1)=>`<div class="bgp ${bigFull(s)?'all':'dark'}"${bigFull(s)?'':` style="background-image:url(art/${SETS[s][1]}-shadow.webp)"`}>${Array.from({length:SN},(_,k)=>{const p=s*SN+POS.findIndex(([c,r])=>r*2+c===k),on=AL.b>>p&1;return`<div class="${on?'on':''}${p===nw?' new':''}">${on?`<img src="${art(p)}" alt="">`:''}</div>`}).join('')}</div>`;
+const setName=s=>bigFull(s)?t(SETS[s][0]):'???';
+/* the shelf's compact card for set s; a set whose turn has not come shows only its dark shape */
+function setCard(s){
+ const n=curPic(),done=setDone(s),now=setOf(n)===s,all=bigFull(s),name=setName(s),bl=bigLoose(s).length,w=done?bl:small(),bw=done?0:bl,big=bigHTML(s)+(bw?`<b class="bdg">${bw}</b>`:'');
+ const go=all||!done&&!now?'':`<button class="big c" data-act="av" data-k="${done?2:1}" data-s="${s}">${ic(done?'i-pic':'piece')}<span>${t(done?'seeB':'tabS')}${done?'':`<small>${albSub()}</small>`}</span>${w?`<b class="bdg">${w}</b>`:''}</button>`;
+ return`<div class="apn aset">${done||now?`<button class="amy${bw?' now':''}" data-act="${all?'pic':'av'}" data-k="${all?-1-s:2}" data-s="${s}" aria-label="${name}">${big}</button>`:`<div class="amy">${big}</div>`}<div class="asr"><h3><span>${name}</span><span>${Math.max(0,Math.min(SN,n-s*SN))}/${SN}</span></h3><div class="agr">${AL.o.map((p,k)=>setOf(k)!==s?'':picFull(k)?`<button class="ath on" data-act="pic" data-k="${k}" aria-label="${t('picN',{n:k+1})}"><img src="${art(p)}" alt=""></button>`:k===n?`<button class="ath now" data-act="av" data-k="1" aria-label="${t('picN',{n:k+1})}"><img src="${ink(p)}" alt=""><span>${bits(AL.d[k])}/${PN}</span></button>`:'<div class="ath">?</div>').join('')}</div></div>${go}</div>`;
+}
+function renderAlbum(nw=-1){
+ if(AD)albDrop();
+ const n=curPic(),c=pieces();if(VW===1&&n===NP){VW=2;VS=NS-1}
+ const extra=c>NP*PN?`<p class="asay">${t('extra',{n:c-NP*PN})}</p>`:'';let h='';
+ if(!VW){
+  h=SETS.map((_,s)=>setCard(s)).join('')+extra;
+ }else if(VW===1){
+  const ps=loose(n).sort((a,b)=>AL.q[(n+1)%NP][a]-AL.q[(n+1)%NP][b]),more=Math.min(c,NP*PN)-(n+1)*PN;
+  h=`<div class="apn apic">${picSVG(n,nw)}</div><p class="asay">${ps.length?t('drag'):t('need')}${more>0?`<br>${t('wait',{n:more})}`:''}</p>`+
+   (ps.length?`<div class="atray">${ps.map(p=>`<div class="alp" data-p="${p}">${pcSVG(n,p)}</div>`).join('')}</div>`:`<div class="atray none"><button class="big c" data-act="levels">${ic('i-grid')}${t('levels')}</button></div>`);
+ }else{
+  const ps=bigLoose(VS),all=bigFull(VS),done=setDone(VS);
+  h=`<${all?`button data-act="pic" data-k="${-1-VS}"`:'div'} class="apn abig">${bigHTML(VS,nw)}</${all?'button':'div'}><p class="asay">${all?`<b>${t('doneB')}</b>`:`<b>${Math.min(SN,n-VS*SN)}/${SN}</b><br>${t(ps.length?'dragB':'lockB')}`}</p>`+
+   (ps.length?`<div class="atray t8">${ps.map(p=>`<div class="alp" data-p="${p}"><img src="${art(p)}" alt="" draggable="false"></div>`).join('')}</div>`:done?'':`<div class="atray none"><button class="big c" data-act="av" data-k="1">${ic('piece')}${t('tabS')}</button></div>`);
+ }
+ $('alt').textContent=VW===1?`${t('picN',{n:n+1})} · ${bits(AL.d[n])}/${PN}`:VW?setName(VS):t('album');
+ $('albb').innerHTML=h;
+}
+/* picture k large, or the big one of set s (k = -1-s) */
+function openPic(k){
+ modal(`<div class="sheet end" role="dialog"><h2>${k<0?setName(-1-k):t('picN',{n:k+1})}</h2><div class="jwr">${k<0?bigHTML(-1-k):picSVG(k)}</div><button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`);
+}
+/* a picture (k) or the big one of set s (-1-s) has just been finished */
+function picDone(k){
+ celebrate();[0,1,2,3].forEach(i=>setTimeout(()=>SND.star(i),500+i*200));const s=k<0?-1-k:setOf(k),go=k>=0&&setDone(s);
+ modal(`<div class="sheet end" role="dialog"><h2>${t(k<0?'doneB':'picDone')}</h2><div class="jwr fin">${k<0?bigHTML(s):picSVG(k)}</div>${go?`<p class="win">${t('goB')}</p>`:k<0?'':`<p>${t('coll')} · ${curPic()-s*SN}/${SN}</p>`}${k<0?`<button class="big c" data-act="close">${ic('i-check')}${t('done')}</button>`:`<button class="big c" data-act="av" data-k="2" data-s="${s}">${ic('i-pic')}${t('seeB')}</button>${go?'':`<button class="lnk" data-act="close">${t('done')}</button>`}`}</div>`);
+}
+/* dragging a piece (or, on the big picture, one of the eight): it jumps up clear of the finger, so the hand does not
+   cover it, grows to its true size, and goes in only near its own place */
+let AD=null;
+$('album').addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.alp');if(!el||AD)return;e.preventDefault();
+ const big=VW===2,p=+el.dataset.p,bd=$('albb').querySelector(big?'.bgp':'.jig').getBoundingClientRect(),r=el.firstElementChild.getBoundingClientRect(),f=$('aflt');
+ const u=big?1:bd.width/500,w=big?bd.width/2:(PW+2*KN)*u,h=big?bd.height/4:(PH+2*KN)*u;
+ /* drawn afresh: the copy left in the tray is hidden, and a hidden copy's clip path would hide this one too */
+ f.innerHTML=big?el.innerHTML:pcSVG(curPic(),p);f.style.cssText=`width:${w}px;height:${h}px;transition:none`;f.hidden=false;el.classList.add('drag');
+ const c=big?[bd.left+(POS[p%SN][0]+.5)*w,bd.top+(POS[p%SN][1]+.5)*h]:[bd.left+(p%PC+.5)*PW*u,bd.top+((p/PC|0)+.5)*PH*u];
+ AD={id:e.pointerId,el,p,big,w,h,c,near:big?h*.6:PW*u*.45,x:e.clientX,y:e.clientY,k0:r.width/w,ox:r.left+r.width/2-e.clientX,oy:r.top+r.height/2-e.clientY,lift:e.pointerType==='mouse'?0:-(h/2+(big?54:40)),t0:performance.now(),raf:0};
+ SND.pick();buzz(10);albLoop();
+});
+const albAt=()=>{const a=Math.min(1,(performance.now()-AD.t0)/170),k=AD.k0+(1-AD.k0)*eob(a);return[AD.x+AD.ox*(1-a),AD.y+AD.oy*(1-a)+AD.lift*a,k]};
+function albLoop(){if(!AD)return;const[x,y,k]=albAt();$('aflt').style.transform=`translate(${x-AD.w*k/2}px,${y-AD.h*k/2}px) scale(${k})`;AD.raf=requestAnimationFrame(albLoop)}
+function albDrop(){if(!AD)return;cancelAnimationFrame(AD.raf);AD.el.classList.remove('drag');AD=null;$('aflt').hidden=true}
+addEventListener('pointermove',e=>{if(AD&&e.pointerId===AD.id){AD.x=e.clientX;AD.y=e.clientY}});
+function albEnd(e){
+ if(!AD||e.pointerId!==AD.id)return;
+ if(e.type!=='pointercancel'){AD.x=e.clientX;AD.y=e.clientY}
+ const d=AD,[x,y]=albAt(),f=$('aflt');cancelAnimationFrame(d.raf);
+ if(e.type!=='pointercancel'&&Math.hypot(x-d.c[0],y-d.c[1])<d.near){
+  const i=curPic();AD=null;f.hidden=true;
+  if(d.big)AL.b|=1<<d.p;else AL.d[i]|=1<<d.p;sv(KA,AL);
+  SND.drop();SND.star(bits(d.big?setB(VS):AL.d[i])%4);buzz(20);sparkle(d.c[0],d.c[1],12,d.h*.6);
+  const fin=d.big?bigFull(VS):picFull(i);
+  if(fin&&!d.big){$('albb').querySelector('.jig').outerHTML=picSVG(i,d.p);d.el.remove();setTimeout(()=>{if(SCR==='album'){picDone(i);if(curPic()<NP&&!loose(curPic()).length)VW=0;renderAlbum()}},450)}
+  else{renderAlbum(d.p);if(fin)setTimeout(()=>{if(SCR==='album')picDone(-1-VS)},500)}
+  return;
+ }
+ /* not its place: back to the tray */
+ const r=d.el.firstElementChild.getBoundingClientRect();
+ f.style.transition='transform .22s cubic-bezier(.4,0,.6,1)';f.style.transform=`translate(${r.left+r.width/2-d.w*d.k0/2}px,${r.top+r.height/2-d.h*d.k0/2}px) scale(${d.k0})`;
+ SND.bad();setTimeout(()=>{if(AD===d)albDrop()},220);d.id=null;
+}
+addEventListener('pointerup',albEnd);addEventListener('pointercancel',albEnd);
+document.addEventListener('touchmove',e=>{if(AD)e.preventDefault()},{passive:false});
+/* a level's board as a small drawing: one path per colour */
+function mini(L){
+ const by={},put=(k,d)=>by[k]=(by[k]||'')+d;
+ L.p.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.')return;const sq=`M${x+.05} ${y+.05}h.9v.9h-.9z`,dot=`M${x+.5} ${y+.18}l.32.32-.32.32-.32-.32z`;
+  if(ch==='*'||ch==='#')put(ch==='#'?'#7fd0f5':'#bfeaff',sq);
+  else if(ch==='X')put('#b8763a',sq);else if(ch==='O')put('#2b2d3d',sq);
+  else if(GEMS.includes(ch)){put(pal()[GEMC[ch]],sq);put('#fff',dot)}
+  else put(pal()[ch<='7'?ch-1:ch.charCodeAt(0)-97],sq)}));
+ return`<svg class="mini" viewBox="0 0 8 8" aria-hidden="true">${Object.entries(by).map(([c,d])=>`<path fill="${c}" d="${d}"/>`).join('')}</svg>`;
+}
 function renderLevels(){
- $('lstars').textContent=`${PRG.lv.reduce((a,b)=>a+(b||0),0)}/30`;
- const cur=LV.findIndex((_,i)=>!PRG.lv[i]);
- $('lvgrid').innerHTML=LV.map((L,i)=>{const st=PRG.lv[i]||0,open=i===0||PRG.lv[i-1]>0;
-  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}"><span class="lvi"><span class="num">${i+1}</span><span class="st">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span><small>${ic('target')}${fmt(L.t)}</small></span><span class="mw"><span class="mini">${mini(L.p)}</span>${open?'':`<svg class="lk"><use href="#i-lock"/></svg>`}</span></button>`}).join('');
+ $('lpcs').textContent=`${cleared()}/${LV.length}`;
+ $('lalb').innerHTML=`${ic('i-pic')}<span>${t('album')}<small>${albSub()}</small></span>${looseN()?`<b class="bdg">${looseN()}</b>`:''}`;
+ const cur=LV.findIndex((_,i)=>!pcGot(i));
+ $('lvgrid').innerHTML=LV.map((L,i)=>{const got=pcGot(i),open=got||i===0||pcGot(i-1);
+  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}<span class="lps${got?'':' no'}">${'<svg><use href="#piece"/></svg>'.repeat(PPL)}</span></span>${mini(L)}<span class="lvg">${L.g.map(([k,n])=>`<span>${goalIc(k)}${fmt(n)}</span>`).join('')}</span>${open?'':`<svg class="lk"><use href="#i-lock"/></svg>`}</button>`}).join('');
 }
 function renderPlay(anim){mood();drawBoard();drawTray(anim);hud()}
-function rerender(){if(SCR==='home')renderHome();else if(SCR==='levels')renderLevels();else if(S){drawBoard();drawTray(false);hud();wpk()}}
+function rerender(){if(SCR==='home')renderHome();else if(SCR==='levels')renderLevels();else if(SCR==='album')renderAlbum();else if(S){drawBoard();drawTray(false);hud();wpk()}}
 function applySkin(){applyTheme();rerender();duoFit()}
 /* theme name + colour variables + photo background; also run on start-up */
 function applyTheme(){
@@ -2494,12 +2932,17 @@ function startGame(mode,lv=0){
  const op=mode==='classic'&&Math.random()<.35?openPuzzle():null;
  if(op){S.grid=op.g;S.tray=op.tray;S.open=1}else refill();
  go('play');renderPlay(true);$('score').textContent='0';runTimer();save();
- if(mode==='level'){const L=LV[lv];setTimeout(()=>toast(`${t('level')} ${lv+1}`,t('goal',{n:fmt(L.t)}),t('par',{n:L.par})),300)}
+ if(mode==='level')setTimeout(lvToast,300);
  else if(mode==='daily')setTimeout(()=>toast(t('daily'),t('goal',{n:fmt(S.goal)}),t('par',{n:S.par})),300);
  else if(mode==='rush')setTimeout(()=>toast(t('rush'),t('rushD'),''),300);
 }
-function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid))return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
-function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go('home')}
+/* what this level asks for, in words; shown at the start and when the goals above the board are tapped */
+function lvToast(){
+ if(!S||S.mode!=='level'||SCR!=='play')return;const L=LV[S.lv],bd=rel($('board'));hush('.toast');
+ fxEl('toast lvt',`<b>${t('level')} ${S.lv+1}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.mv?`<span class="mvn">${t('mvIn',{n:L.mv})}</span>`:''}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
+}
+function contGame(){const g=ld(KG,null);if(!g||!Array.isArray(g.grid)||g.mode==='level'&&!g.gp)return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
+function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}go(S&&S.mode==='level'?'levels':'home')}
 
 /* ---------- settings & dialogs ---------- */
 function modal(h,quiet){const m=$('modal');m.innerHTML=h;m.hidden=false;$('dim').hidden=false;if(!quiet)SND.whoosh();m.querySelector('button')?.focus({preventScroll:true})}
@@ -2587,7 +3030,14 @@ document.addEventListener('click',e=>{
  if(a==='levels')go('levels');
  else if(a==='back')go('home');
  else if(a==='classic'||a==='rush'||a==='daily')startGame(a);
- else if(a==='lv')startGame('level',+k);
+ /* a level left half-way goes on where it was; its retry button starts it afresh */
+ else if(a==='lv'){const g=savedGame();if(g&&g.mode==='level'&&g.lv===+k)contGame();else startGame('level',+k)}
+ else if(a==='pic')openPic(+k);
+ else if(a==='album')go('album');
+ else if(a==='toalbum'){closeModal();go('album',1)}
+ else if(a==='av'){VW=+k;if(b.dataset.s)VS=+b.dataset.s;closeModal();renderAlbum();$('albb').scrollTop=0}
+ else if(a==='albback'){if(VW){VW=0;renderAlbum()}else go('levels')}
+ else if(a==='goals')lvToast();
  else if(a==='locked'){SND.lock();buzz(30);b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}
  else if(a==='cont')contGame();
  else if(a==='home')leaveGame();
