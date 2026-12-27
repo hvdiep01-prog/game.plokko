@@ -1,4 +1,4 @@
-/* Puzzly service worker: keeps the game playable offline.
+/* Plokko service worker: keeps the game playable offline.
    The game's own files and the Google Fonts are kept in a cache. Each visit shows the kept copy at once
    and fetches a fresh one in the background, so a new version shows up on the next visit.
    Videos and video sites (YouTube, TikTok…) are never kept: they always come from the network.

@@ -1,6 +1,6 @@
 {
-  "name": "Puzzly",
-  "short_name": "Puzzly",
+  "name": "Plokko",
+  "short_name": "Plokko",
   "description": "A colorful block puzzle game: drag shapes onto an 8x8 grid to fill rows and columns.",
   "id": "./",
   "start_url": "./",
