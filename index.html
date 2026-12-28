@@ -4212,10 +4212,16 @@ function cvFit(){const w=$('app').clientWidth||innerWidth,H=$('app').clientHeigh
 
 /* ---------- sound ---------- */
 let AC=null,OUT,MUS,NB,CMP,MLP;
+const SFXG=1.7; /* loudness of the game's sounds */
 function ac(){
  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const comp=CMP=AC.createDynamicsCompressor();
-  comp.threshold.value=-12;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.2;comp.connect(AC.destination);
-  OUT=AC.createGain();OUT.gain.value=vmode()?SFXV:.75;OUT.connect(comp);MUS=AC.createGain();MUS.gain.value=0;
+  comp.threshold.value=-12;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.005;comp.release.value=.2;
+  /* the last step: as it is up to 80%, rounded off above, so that loud moments never crackle */
+  const pre=AC.createGain(),top=AC.createWaveShaper(),cu=new Float32Array(4097);for(let i=0;i<4097;i++){const x=i/1024-2,a=Math.abs(x);cu[i]=Math.sign(x)*(a<.8?a:.8+.18*Math.tanh((a-.8)/.18))}
+  pre.gain.value=.5;top.curve=cu;comp.connect(pre);pre.connect(top);top.connect(AC.destination);
+  /* the game's sounds go their own way, so that a loud one does not push the music down */
+  const sc=AC.createDynamicsCompressor();sc.threshold.value=-8;sc.knee.value=6;sc.ratio.value=8;sc.attack.value=.002;sc.release.value=.1;sc.connect(pre);
+  OUT=AC.createGain();OUT.gain.value=vmode()?SFXV:SFXG;OUT.connect(sc);MUS=AC.createGain();MUS.gain.value=0;
   const ml=MLP=AC.createBiquadFilter();ml.type='lowpass';ml.frequency.value=2600;MUS.connect(ml);ml.connect(comp);
   NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}
  /* 'interrupted' (a call, another app) is an iPhone's own word for it */
@@ -4258,16 +4264,16 @@ function noise(d,o={}){
 const hz=m=>440*2**((m-69)/12);
 const bell=(m,at=0,v=.1,d=.5)=>{tone(hz(m),d,{v,at,a:.004});tone(hz(m)*2,d*.5,{v:v*.3,at});tone(hz(m)*3.01,d*.25,{v:v*.12,at})};
 const SND={
- click(){tone(880,.07,{type:'triangle',v:.13,sl:1.5});tone(1760,.04,{v:.04,at:.01})},
+ click(){tone(880,.08,{type:'triangle',v:.42,sl:1.5});tone(1760,.05,{v:.18,at:.01})},
  on(){bell(76,0,.09,.2);bell(83,.07,.09,.3)},
  off(){bell(79,0,.08,.2);bell(72,.07,.08,.3)},
- pick(){tone(380,.1,{v:.13,sl:2.2});tone(760,.06,{type:'triangle',v:.04,at:.03})},
- tick(){tone(1400,.025,{v:.025})},
- drop(){tone(160,.13,{type:'triangle',v:.25,sl:.55});noise(.06,{f:900,v:.07,ft:'lowpass'});tone(620,.05,{v:.04,at:.015})},
- bad(){tone(260,.16,{v:.12,sl:.55});tone(196,.2,{type:'triangle',v:.05,at:.06,sl:.7})},
- lock(){tone(200,.08,{type:'square',v:.05,lp:1500});tone(150,.12,{type:'square',v:.05,at:.08,lp:1500})},
+ pick(){tone(480,.1,{v:.24,sl:2.1});tone(960,.07,{type:'triangle',v:.2,at:.03,sl:1.4})},
+ tick(){tone(1500,.035,{v:.17,a:.003})},
+ drop(){tone(170,.14,{type:'triangle',v:.26,sl:.55});tone(700,.12,{type:'triangle',v:.62,sl:.62,a:.003});tone(1400,.06,{v:.22,a:.003});noise(.05,{f:2400,v:.36,q:.8,a:.002})},
+ bad(){tone(260,.16,{v:.14,sl:.55});tone(620,.17,{type:'triangle',v:.24,sl:.55});tone(480,.2,{type:'triangle',v:.2,at:.08,sl:.6})},
+ lock(){tone(300,.08,{type:'square',v:.16,lp:2600});tone(225,.12,{type:'square',v:.16,at:.08,lp:2600})},
  clear(n,c){const b=72+Math.min(c-1,9),sc=[0,4,7,12,16,19,24];for(let i=0;i<Math.min(7,n+2);i++)bell(b+sc[i],i*.05,.09,.4);noise(.4,{f:700,f2:7000,v:.07,q:.6})},
- combo(c){for(let i=0;i<Math.min(c,6);i++)tone(hz(84+i*2),.07,{type:'square',v:.035,at:.18+i*.045,lp:3500})},
+ combo(c){for(let i=0;i<Math.min(c,6);i++)tone(hz(84+i*2),.07,{type:'square',v:.07,at:.18+i*.045,lp:4500})},
  praise(k){
   const A=[[],[79,84],[76,79,84],[72,76,79,84,88],[67,72,76,79,84,88,91],[60,64,67,72,76,79,84,88,91,96],[60,64,67,72,76,79,84,88,91,96,100]][k];
   A.forEach((m,i)=>bell(m,i*(k>=5?.045:.06),.08+k*.006,.5));
@@ -4275,15 +4281,15 @@ const SND={
   if(k>=4)[60,64,67].forEach(m=>tone(hz(m),.6,{type:'sawtooth',v:.03,lp:1800,a:.02}));
   if(k>=5){[67,72,76].forEach((m,i)=>tone(hz(m),.18,{type:'sawtooth',v:.045,lp:2200,at:i*.12}));tone(hz(79),.7,{type:'sawtooth',v:.05,lp:2400,at:.36});tone(hz(84),.7,{type:'sawtooth',v:.03,lp:2400,at:.36});SND.boom()}
  },
- boom(){tone(110,.5,{v:.3,sl:.35});noise(.5,{f:400,v:.1,ft:'lowpass'})},
+ boom(){tone(110,.5,{v:.3,sl:.35});noise(.5,{f:400,v:.1,ft:'lowpass'});noise(.35,{f:1500,f2:500,v:.2,q:.6})},
  coin(){tone(hz(88),.07,{type:'square',v:.045,lp:5000});tone(hz(93),.3,{type:'square',v:.045,at:.07,lp:5000})},
- count(){tone(1900+Math.random()*400,.02,{v:.018})},
- pop(){noise(.12,{f:2500,v:.06});tone(rnd(500,900),.1,{type:'triangle',v:.05,sl:.5})},
+ count(){tone(1900+Math.random()*400,.024,{v:.07})},
+ pop(){noise(.12,{f:2500,v:.16});tone(rnd(600,1000),.1,{type:'triangle',v:.2,sl:.5})},
  star(i){bell(79+i*4,0,.13,.7);noise(.25,{f:6000,v:.04,ft:'highpass'})},
  win(){[60,64,67,72,76,79,84].forEach((m,i)=>bell(m,i*.08,.11,.6));[72,76,79].forEach(m=>tone(hz(m),.9,{type:'triangle',v:.05,at:.6}))},
- lose(){[67,64,60,55].forEach((m,i)=>tone(hz(m),.32,{type:'triangle',v:.1,at:i*.17,sl:.98}))},
- whoosh(){noise(.3,{f:500,f2:3000,v:.05,q:.8})},
- beep(){tone(880,.06,{type:'square',v:.04,lp:3000})}
+ lose(){[67,64,60,55].forEach((m,i)=>{tone(hz(m),.32,{type:'triangle',v:.16,at:i*.17,sl:.98});bell(m+12,i*.17,.06,.3)})},
+ whoosh(){noise(.3,{f:600,f2:3400,v:.2,q:.8})},
+ beep(){tone(880,.06,{type:'square',v:.13,lp:4000})}
 };
 
 /* ---------- background music (generated, off by default) ---------- */
@@ -7012,7 +7018,7 @@ document.addEventListener('visibilitychange',()=>{vVis();if(document.hidden){sav
 
 /* ---------- video theme: the player's own video at the top, the game below ----------
    The video is kept in this browser (IndexedDB) when there is room; a YouTube, Bilibili, TikTok, Vimeo, Dailymotion or .mp4 link also works, as long as the page is on a website (http/https) that allows it: not claude.ai, and not opened as a file. */
-const VBH=612,SFXV=.3,VSP=[.5,.75,1,1.25,1.5,2];
+const VBH=612,SFXV=.68,VSP=[.5,.75,1,1.25,1.5,2];
 const VID={url:'',err:0,tmp:0,rate:1,z:1,px:0,py:0,pt:new Map(),pin:null,mv:0,lt:0,ht:0,up:0,bg:0,was:0,seek:0,mu:0,wt:0,yt:null,txt:null}; /* mu: muted by the player; wt: silent only until the next tap */
 const vmode=()=>!!SET.vid&&!!VID.url;
 function vdo(mode,fn){return new Promise((res,rej)=>{try{const r=indexedDB.open('puzzly-video',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onerror=()=>rej(r.error);
@@ -7240,7 +7246,7 @@ function vApply(){
  if(vm){musOff();if(HASV)try{speechSynthesis.cancel()}catch(e){}if(v.paused&&!VID.up)vPlay()}
  else{if(!v.paused)v.pause();if(VID.was&&SET.music)setTimeout(musOn,50)}
  VID.was=vm;
- if(AC&&OUT)OUT.gain.setTargetAtTime(vm?SFXV:.75,AC.currentTime,.1);
+ if(AC&&OUT)OUT.gain.setTargetAtTime(vm?SFXV:SFXG,AC.currentTime,.1);
  fit();vUI();
  if(vm&&VID.yt)vShow(); /* a link: < > and X show for 3 s, then only on a tap */
 }
