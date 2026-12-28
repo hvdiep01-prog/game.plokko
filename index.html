@@ -903,7 +903,7 @@ body[data-world=bbq] .frame{border-radius:10px;background:linear-gradient(120deg
 body[data-world=dongho] .frame{border-radius:7px;background:linear-gradient(#ffd23a,#ffd23a) 50% 50%/calc(100% - 5px) calc(100% - 5px) no-repeat,#b42a20}
 /* the frame of the sixth set: the side of a skip */
 body[data-world=trash] .frame{border-radius:9px;background:repeating-linear-gradient(90deg,#1f6a33 0 1.5px,#7be08c 1.5px 3.5px,#46b05a 3.5px 11px,#328a46 11px 13px)}
-/* tried here first: a cell keeps the colour of an empty one when a block stands on it (its square lies under all the blocks), and the piece in the hand has a sharp shadow, no dark haze */
+/* tried here first: the board is as dark behind a block as where it is empty, with thin lighter lines between the cells (each square, --gl, lies under all the blocks), and the piece in the hand has a sharp shadow, no dark haze */
 body[data-world=trash] #board{isolation:isolate}
 body[data-world=trash] #board .cell:not(:empty)::before{content:'';position:absolute;z-index:-1;inset:calc(var(--u,.4px)*3) calc(var(--u,.4px)*4) calc(var(--u,.4px)*4) calc(var(--u,.4px)*3);background:var(--gl)}
 body[data-world=trash] #float{filter:drop-shadow(5px 6px 0 #0000004d)}
@@ -3558,7 +3558,7 @@ const PIC5=[
 TOUR.push(...PIC5);
 /* the sixth set, TG6 */
 const PIC6=[
- {id:'trash',ic:5,fm:1,b0:'#4a3876',fr:['#58c46a','#2f8a44','#0c2f18'],bd:'#1b1730',gl:'#d8c8ff1a',ac:'#c8f04a',pn:['#6a4e9a','#3e2c62','#d4f56a','#f6f2ff'],pal:['#ff3b45','#ff8a1f','#ffd21f','#3ccf5a','#46d3f5','#3f78ff','#c75cf7']}
+ {id:'trash',ic:5,fm:1,b0:'#4a3876',fr:['#58c46a','#2f8a44','#0c2f18'],bd:'#3a3358',gl:'#1b1730',ac:'#c8f04a',pn:['#6a4e9a','#3e2c62','#d4f56a','#f6f2ff'],pal:['#ff3b45','#ff8a1f','#ffd21f','#3ccf5a','#46d3f5','#3f78ff','#c75cf7']}
 ].map(w=>({k:'p',ic:0,lf:[w.ac,w.pal[1],w.pal[5]],...w}));
 TOUR.push(...PIC6);
 /* the worlds used to be numbered differently: a world saved by its old number is found again by its name (one gone: Default's own look, or random).
