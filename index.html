@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plokko">
 <script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has 100 levels with pre-placed blocks and goals that change from one level to the next (points, gems, ice, crates, bombs, lines, combos, limited moves), where every win gives a jigsaw piece to put into place by hand in a picture album (ten pieces make a picture, eight pictures make one big one), a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, nine single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
+<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has 500 levels with pre-placed blocks and goals that change from one level to the next (points, gems, ice, crates, bombs, lines, combos), where every win gives two jigsaw pieces to put into place by hand in a picture album (eight pieces make a picture, eight pictures make one big one), a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, nine single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 @keyframes scrIn{from{opacity:0;scale:.96;translate:0 12px}}
 .top{width:100%;height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
 .top .grp{display:flex;gap:8px;flex:none}
-.ibsp{width:50px;height:50px;flex:none} /* Settings opens only while playing: on the levels screen an empty place the size of a button keeps the title centred */
+.ibsp{width:50px;height:50px;flex:none} /* Settings opens only while playing: on the levels and Collection screens an empty place the size of a button keeps the title centred */
 /* play: record pill sits in the middle of the screen, not between the buttons */
 #play .top{position:relative}
 #hpill{position:absolute;left:50%;top:5px;translate:-50% 0;--bs:1.15}
@@ -167,23 +167,30 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 
 /* levels */
 .ttl{margin:0;font:800 32px/1 var(--f)}
-.lvs{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 2px;flex:none}
-.lvs .pill{height:48px;font-size:19px;padding:0 14px 0 9px}
-.lvs .big{flex:1;min-width:0;min-height:58px;padding:5px 12px;gap:10px;font-size:21px}
-.lvs .big>svg{width:32px;height:32px}
-.lvs .big small{font-size:13px}
+/* the way to the Collection, at the foot of the levels screen */
+#lalb{flex:none;margin:auto 0 8px;min-height:62px;padding:6px 16px}
 .big.v{--b1:#ffb36a;--b2:#f4702a;--b3:#9a3a0c;--bt:#fff}
 .bdg{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#e5233d;color:#fff;font:800 18px/1 var(--f);box-shadow:0 0 0 3px #fff}
-/* the list shows LPG levels at a time, all on one screen; the tabs above it turn the page. The side padding leaves room for the glow of the current level */
-.lvtabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:5px;border-radius:18px;background:#00000038}
-.lvtabs button{position:relative;height:38px;border-radius:13px;font:800 16px/1 var(--f);color:var(--ink2);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:3px}
-.lvtabs svg{width:17px;height:17px;color:#7be07a}
+/* the list shows LPG levels at a time, all on one screen; the tabs above it turn the page, and are there only once there is a second page to go to. The side padding leaves room for the glow of the current level */
+.lvtabs:empty{display:none}
+.lvtabs{flex:none;width:100%;margin-top:10px;padding:5px;border-radius:18px;background:#00000038}
+.lvtabs>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.lvtabs button{position:relative;height:36px;border-radius:13px;font:800 16px/1 var(--f);color:var(--ink2);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:2px}
+.lvtabs svg{flex:none;width:15px;height:15px;color:#7be07a}
 .lvtabs .on{background:linear-gradient(var(--pn1),var(--pn2));color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--pnb)}
-.lvtabs .here::after{content:'';position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
-#lvgrid{width:calc(100% + 12px);flex:1;min-height:0;max-height:614px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:9px 7px;margin-top:4px;padding:8px 6px}
+.lvtabs .here::after{content:'';position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+/* the hundreds, above the pages of the hundred that is open */
+.lvtabs .hn{padding-bottom:4px;margin-bottom:5px;border-bottom:2px solid #ffffff1c}
+.lvtabs .hn button{height:30px;border-radius:10px;font-size:14.500px}
+.lvtabs .hn svg{display:none}
+.lvtabs .hn .ok{color:#7be07a}
+.lvtabs .hn .on{background:none;box-shadow:none;color:var(--acc)}
+.lvtabs .hn .on::before{content:'';position:absolute;left:12px;right:12px;bottom:-6px;height:3px;border-radius:2px;background:var(--acc)}
+#lvgrid{width:calc(100% + 12px);flex:1;min-height:0;max-height:660px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:9px 7px;margin-top:4px;padding:8px 6px}
 .lvc{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:20px minmax(0,1fr) 17px;justify-items:center;align-items:center;gap:4px;padding:6px 4px 7px;border-radius:16px;background:linear-gradient(var(--pn1),var(--pn2));border:2.5px solid var(--pnb);box-shadow:0 4px 0 #0000003a;color:var(--ink);transition:transform .12s}
 .lvh{font:800 19px/1 var(--f)}
-.lvc .dn{position:absolute;right:-5px;top:-5px;width:22px;height:22px;padding:2px;border-radius:50%;background:#1f9d4d;color:#fff;box-shadow:0 0 0 2px #fff}
+.lvh.n3{font-size:17px;letter-spacing:-.3px}
+.lvc .dn{position:absolute;right:-6px;top:-6px;width:20px;height:20px;padding:2px;border-radius:50%;background:#1f9d4d;color:#fff;box-shadow:0 0 0 2px #fff}
 .mini{height:100%;max-width:100%;aspect-ratio:1;display:block;border-radius:4px;background:#0000002e;overflow:hidden}
 .lvg{display:flex;align-items:center;justify-content:center;gap:3px}
 .lvg svg{display:block;width:17px;height:17px}
@@ -201,8 +208,8 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 .apn{border-radius:22px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;color:var(--ink)}
 .apic{width:100%;flex:none;padding:7px}
 .jig{display:block;width:100%;height:auto;border-radius:13px;overflow:hidden;background:#231c47}
-.jig .slot0{fill:none;stroke:#7b3ff2;stroke-width:1.800;stroke-dasharray:7 5;opacity:.75}
-.jig .seam{fill:none;stroke:#fff;stroke-width:1.500;opacity:.5}
+.jig .slot0{fill:none;stroke:#8d929e;stroke-width:3;stroke-dasharray:8 6} /* thicker than the drawing's own lines, so the two are told apart */
+.jig .seam{fill:none;stroke:#fff;stroke-width:1.500;opacity:.75}
 .jig .new{fill:#fff;animation:jnew .7s both}
 @keyframes jnew{from{opacity:.85}to{opacity:0}}
 .jpc{display:block;overflow:visible}
@@ -275,6 +282,21 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 #play .info:has(#goals:not([hidden])){height:36px;margin-top:5px}
 #stage #play:has(#goals:not([hidden])) .srow{height:84px}
 #play:has(#goals:not([hidden])) .mid{padding-top:8px}
+/* a level that asks for points: no score, but a bar in its place that fills up to the points asked for; the other goals keep their chips below.
+   A level that asks for points alone has no chips: their room goes to the bar, so the board stays where it is */
+#sbar{flex:none;width:100%;height:38px;padding:0;color:#fff;background:#00000047;--bs:1.05}
+#sbar[hidden]{display:none}
+#sbar i{border-radius:0;background:linear-gradient(#a5e83a,#58b81c)}
+#sbar span{justify-content:space-between;padding:0 14px 0 6px;font-size:21px}
+#sbar span svg{width:28px;height:28px}
+#sbar.bump,#sbar.mile{animation:bump .4s}
+#play.pts #score,#goals .gl.s{display:none}
+#play.pts1 .info{display:none}
+#stage #play.pts1:has(#goals:not([hidden])) .srow{height:125px}
+body.vmode #play.pts1 .info{display:flex}
+body.vmode #play #sbar:not([hidden]){display:block;width:132px;height:28px}
+body.vmode #stage #play:has(#goals:not([hidden])) .srow{height:42px}
+body.vmode #sbar span{font-size:16px}body.vmode #sbar span svg{width:20px;height:20px}
 .toast.lvt .how{margin-top:9px;font-size:14.500px}
 .gfly{position:absolute;left:0;top:0;width:32px;height:32px}
 .gfly svg{width:32px;height:32px;filter:drop-shadow(2px 3px 0 #0000004d)}
@@ -1004,17 +1026,17 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
   </section>
   <section id="levels" class="scr" hidden>
    <div class="top"><button class="ib" data-act="back" data-tl="home"><svg><use href="#i-back"/></svg></button><h1 class="ttl" data-t="levels">Levels</h1><i class="ibsp" aria-hidden="true"></i></div>
-   <div class="lvs"><div class="pill"><svg><use href="#flag"/></svg><span id="lpcs">0/100</span></div><button class="big v" data-act="album" id="lalb"></button></div>
    <div class="lvtabs" id="lvtabs"></div>
    <div id="lvgrid"></div>
+   <button class="big v" data-act="album" id="lalb"></button>
   </section>
   <section id="album" class="scr" hidden>
-   <div class="top"><button class="ib" data-act="albback" data-tl="levels"><svg><use href="#i-back"/></svg></button><h1 class="ttl" id="alt">Collection</h1><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div>
+   <div class="top"><button class="ib" data-act="albback" data-tl="levels"><svg><use href="#i-back"/></svg></button><h1 class="ttl" id="alt">Collection</h1><i class="ibsp" aria-hidden="true"></i></div>
    <div id="albb"></div>
   </section>
   <section id="play" class="scr" hidden>
    <div class="top"><button class="ib" data-act="home" data-tl="home" id="hexit"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
-   <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
+   <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><button class="prog" id="sbar" data-act="goals" hidden><i></i><span></span></button><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
    <div class="info"><div class="prog"><i id="bar"></i><span id="ptxt"></span></div><button class="gls" id="goals" data-act="goals" hidden></button><div id="timer" hidden><svg><use href="#i-clock"/></svg><b>2:00</b></div></div>
    <div class="mid" id="mid"><div class="frame" id="frame"><div class="lights" id="lights" aria-hidden="true"></div><div id="board"></div></div><div class="tray" id="tray"></div><div id="wpick" role="radiogroup" hidden></div></div>
    <div id="tut" hidden><div class="tx"><b id="tuT"></b><span id="tuS"></span></div><button id="tuSkip"></button></div>
@@ -1051,16 +1073,16 @@ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANGS=[['en','English'],['vi','Tiếng Việt'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['id','Bahasa Indonesia'],['ja','日本語'],['ko','한국어'],['zh','中文']];
 const LOC={en:'en-US',vi:'vi-VN',es:'es-ES',pt:'pt-BR',fr:'fr-FR',de:'de-DE',id:'id-ID',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
 const T={
-en:{levels:'Levels',classic:'Classic',rush:'Time Rush',cont:'Continue',best:'Best',level:'Level',target:'Target',settings:'Settings',sfx:'Sound',music:'Music',voice:'Voice',vib:'Vibration',theme:'Theme',lang:'Language',done:'Done',levelsD:'100 levels, a new goal each time',classicD:'Easy blocks to 3,000, then random',mixT:'Random blocks!',mixD:'Any shape can appear now',sk_photo:'Photo',pick:'Choose photo',crop:'Crop photo',cropH:'Drag to move · pinch or scroll to zoom',cropR:'Reset',cropZ:'Zoom',photoErr:"This photo couldn't be used",rushD:'Score 1,000 in 2 minutes',goal:'Reach {n} points',noSpace:'Out of space!',timeUp:"Time's up!",complete:'Level complete!',won:'Challenge complete!',failed:'Level failed',newBest:'New best!',retry:'Retry',next:'Next',home:'Home',again:'Play again',moves:'Moves: {n}',par:'3 stars: {n} moves or fewer',score:'Score',timeLeft:'{n}s left',allClear:'You cleared every level!',lost:'Combo lost',rushStars:'3 stars: 60s left · 2 stars: 30s left',sk_candy:'Candy',},
-vi:{levels:'Màn chơi',classic:'Cổ điển',rush:'Đua giờ',cont:'Chơi tiếp',best:'Kỷ lục',level:'Màn',target:'Mục tiêu',settings:'Cài đặt',sfx:'Âm thanh',music:'Nhạc nền',voice:'Giọng đọc',vib:'Rung',theme:'Giao diện',lang:'Ngôn ngữ',done:'Xong',levelsD:'100 màn, mỗi màn một mục tiêu',classicD:'Khối dễ đến 3.000 điểm, sau đó ngẫu nhiên',mixT:'Khối ngẫu nhiên!',mixD:'Từ giờ mọi loại khối đều có thể ra',sk_photo:'Ảnh riêng',pick:'Chọn ảnh',crop:'Cắt ảnh',cropH:'Kéo để di chuyển · chụm hoặc lăn chuột để phóng to',cropR:'Đặt lại',cropZ:'Thu phóng',photoErr:'Không dùng được ảnh này',rushD:'Đạt 1.000 điểm trong 2 phút',goal:'Đạt {n} điểm',noSpace:'Hết chỗ rồi!',timeUp:'Hết giờ!',complete:'Qua màn!',won:'Hoàn thành thử thách!',failed:'Chưa qua màn',newBest:'Kỷ lục mới!',retry:'Chơi lại',next:'Màn tiếp',home:'Trang chủ',again:'Chơi lại',moves:'Lượt: {n}',par:'3 sao: tối đa {n} lượt',score:'Điểm',timeLeft:'còn {n} giây',allClear:'Bạn đã phá đảo tất cả các màn!',lost:'Mất combo',rushStars:'3 sao: còn 60 giây · 2 sao: còn 30 giây',sk_candy:'Kẹo ngọt',},
-es:{levels:'Niveles',classic:'Clásico',rush:'Contrarreloj',cont:'Continuar',best:'Récord',level:'Nivel',target:'Meta',settings:'Ajustes',sfx:'Sonido',music:'Música',voice:'Voz',vib:'Vibración',theme:'Tema',lang:'Idioma',done:'Listo',levelsD:'100 niveles, cada uno con su meta',classicD:'Bloques fáciles hasta 3.000, luego al azar',mixT:'¡Bloques al azar!',mixD:'Ahora puede salir cualquier forma',sk_photo:'Foto',pick:'Elegir foto',crop:'Recortar foto',cropH:'Arrastra para mover · pellizca o usa la rueda para hacer zoom',cropR:'Restablecer',cropZ:'Zoom',photoErr:'No se pudo usar esta foto',rushD:'Logra 1.000 puntos en 2 minutos',goal:'Llega a {n} puntos',noSpace:'¡Sin espacio!',timeUp:'¡Se acabó el tiempo!',complete:'¡Nivel superado!',won:'¡Reto superado!',failed:'Nivel fallido',newBest:'¡Nuevo récord!',retry:'Reintentar',next:'Siguiente',home:'Inicio',again:'Jugar otra vez',moves:'Jugadas: {n}',par:'3 estrellas: {n} jugadas o menos',score:'Puntos',timeLeft:'quedan {n} s',allClear:'¡Superaste todos los niveles!',lost:'Combo perdido',rushStars:'3 estrellas: quedan 60 s · 2 estrellas: 30 s',sk_candy:'Caramelo',},
-pt:{levels:'Níveis',classic:'Clássico',rush:'Contra o tempo',cont:'Continuar',best:'Recorde',level:'Nível',target:'Meta',settings:'Ajustes',sfx:'Som',music:'Música',voice:'Voz',vib:'Vibração',theme:'Tema',lang:'Idioma',done:'Pronto',levelsD:'100 níveis, cada um com sua meta',classicD:'Blocos fáceis até 3.000, depois aleatórios',mixT:'Blocos aleatórios!',mixD:'Agora qualquer forma pode aparecer',sk_photo:'Foto',pick:'Escolher foto',crop:'Recortar foto',cropH:'Arraste para mover · faça pinça ou role para dar zoom',cropR:'Redefinir',cropZ:'Zoom',photoErr:'Não foi possível usar esta foto',rushD:'Faça 1.000 pontos em 2 minutos',goal:'Alcance {n} pontos',noSpace:'Sem espaço!',timeUp:'Tempo esgotado!',complete:'Nível concluído!',won:'Desafio concluído!',failed:'Nível não concluído',newBest:'Novo recorde!',retry:'Tentar de novo',next:'Próximo',home:'Início',again:'Jogar de novo',moves:'Jogadas: {n}',par:'3 estrelas: até {n} jogadas',score:'Pontos',timeLeft:'restam {n} s',allClear:'Você venceu todos os níveis!',lost:'Combo perdido',rushStars:'3 estrelas: restam 60 s · 2 estrelas: 30 s',sk_candy:'Doce',},
-fr:{levels:'Niveaux',classic:'Classique',rush:'Contre-la-montre',cont:'Continuer',best:'Record',level:'Niveau',target:'Objectif',settings:'Réglages',sfx:'Sons',music:'Musique',voice:'Voix',vib:'Vibration',theme:'Thème',lang:'Langue',done:'OK',levelsD:'100 niveaux, chacun son objectif',classicD:"Blocs faciles jusqu'à 3 000, puis au hasard",mixT:'Blocs au hasard !',mixD:'Toutes les formes peuvent apparaître',sk_photo:'Photo',pick:'Choisir une photo',crop:'Recadrer la photo',cropH:'Glissez pour déplacer · pincez ou faites défiler pour zoomer',cropR:'Réinitialiser',cropZ:'Zoom',photoErr:"Impossible d'utiliser cette photo",rushD:'1 000 points en 2 minutes',goal:'Atteignez {n} points',noSpace:'Plus de place !',timeUp:'Temps écoulé !',complete:'Niveau réussi !',won:'Défi réussi !',failed:'Niveau échoué',newBest:'Nouveau record !',retry:'Réessayer',next:'Suivant',home:'Accueil',again:'Rejouer',moves:'Coups : {n}',par:'3 étoiles : {n} coups max',score:'Score',timeLeft:'{n} s restantes',allClear:'Tous les niveaux sont réussis !',lost:'Combo perdu',rushStars:'3 étoiles : 60 s restantes · 2 étoiles : 30 s',sk_candy:'Bonbon',},
-de:{levels:'Level',classic:'Klassisch',rush:'Zeitrennen',cont:'Weiter',best:'Rekord',level:'Level',target:'Ziel',settings:'Einstellungen',sfx:'Sound',music:'Musik',voice:'Stimme',vib:'Vibration',theme:'Design',lang:'Sprache',done:'Fertig',levelsD:'100 Level, jedes mit eigenem Ziel',classicD:'Leichte Blöcke bis 3.000, dann zufällig',mixT:'Zufällige Blöcke!',mixD:'Jetzt kann jede Form kommen',sk_photo:'Foto',pick:'Foto wählen',crop:'Foto zuschneiden',cropH:'Ziehen zum Verschieben · Finger spreizen oder scrollen zum Zoomen',cropR:'Zurücksetzen',cropZ:'Zoom',photoErr:'Dieses Foto geht leider nicht',rushD:'1.000 Punkte in 2 Minuten',goal:'Erreiche {n} Punkte',noSpace:'Kein Platz mehr!',timeUp:'Zeit abgelaufen!',complete:'Level geschafft!',won:'Herausforderung geschafft!',failed:'Level verloren',newBest:'Neuer Rekord!',retry:'Nochmal',next:'Weiter',home:'Start',again:'Nochmal spielen',moves:'Züge: {n}',par:'3 Sterne: höchstens {n} Züge',score:'Punkte',timeLeft:'noch {n} s',allClear:'Du hast alle Level geschafft!',lost:'Combo verloren',rushStars:'3 Sterne: 60 s übrig · 2 Sterne: 30 s',sk_candy:'Bonbon',},
-id:{levels:'Level',classic:'Klasik',rush:'Lomba Waktu',cont:'Lanjutkan',best:'Rekor',level:'Level',target:'Target',settings:'Pengaturan',sfx:'Efek',music:'Musik',voice:'Suara',vib:'Getar',theme:'Tema',lang:'Bahasa',done:'Selesai',levelsD:'100 level, tiap level beda tujuan',classicD:'Blok mudah sampai 3.000, lalu acak',mixT:'Blok acak!',mixD:'Sekarang semua bentuk bisa muncul',sk_photo:'Foto',pick:'Pilih foto',crop:'Potong foto',cropH:'Geser untuk memindah · cubit atau gulir untuk zoom',cropR:'Atur ulang',cropZ:'Zoom',photoErr:'Foto ini tidak bisa dipakai',rushD:'Raih 1.000 poin dalam 2 menit',goal:'Capai {n} poin',noSpace:'Tidak ada tempat!',timeUp:'Waktu habis!',complete:'Level selesai!',won:'Tantangan selesai!',failed:'Level gagal',newBest:'Rekor baru!',retry:'Ulangi',next:'Lanjut',home:'Beranda',again:'Main lagi',moves:'Langkah: {n}',par:'3 bintang: maks. {n} langkah',score:'Skor',timeLeft:'sisa {n} detik',allClear:'Semua level selesai!',lost:'Kombo putus',rushStars:'3 bintang: sisa 60 dtk · 2 bintang: sisa 30 dtk',sk_candy:'Permen',},
-ja:{levels:'ステージ',classic:'クラシック',rush:'タイムラッシュ',cont:'つづきから',best:'ベスト',level:'ステージ',target:'目標',settings:'設定',sfx:'効果音',music:'BGM',voice:'ボイス',vib:'バイブ',theme:'テーマ',lang:'言語',done:'完了',levelsD:'100ステージ、目標はそれぞれ違う',classicD:'3,000点まではかんたん、その後はランダム',mixT:'ランダムブロック！',mixD:'ここからはどんな形も出るよ',sk_photo:'写真',pick:'写真を選ぶ',crop:'写真を切り抜く',cropH:'ドラッグで移動・ピンチかスクロールで拡大',cropR:'リセット',cropZ:'ズーム',photoErr:'この写真は使えません',rushD:'2分で1,000点を目指そう',goal:'{n}点を目指そう',noSpace:'置ける場所がない！',timeUp:'タイムアップ！',complete:'ステージクリア！',won:'チャレンジ達成！',failed:'クリアならず',newBest:'ベスト更新！',retry:'リトライ',next:'次へ',home:'ホーム',again:'もう一度',moves:'{n}手',par:'星3つ：{n}手以内',score:'スコア',timeLeft:'残り{n}秒',allClear:'全ステージクリア！',lost:'コンボ終了',rushStars:'星3つ：残り60秒 · 星2つ：残り30秒',sk_candy:'キャンディ',},
-ko:{levels:'레벨',classic:'클래식',rush:'타임 러시',cont:'이어하기',best:'최고 기록',level:'레벨',target:'목표',settings:'설정',sfx:'효과음',music:'배경음악',voice:'음성',vib:'진동',theme:'테마',lang:'언어',done:'완료',levelsD:'100개의 레벨, 저마다 다른 목표',classicD:'3,000점까지 쉬운 블록, 그다음은 랜덤',mixT:'랜덤 블록!',mixD:'이제 모든 모양이 나와요',sk_photo:'사진',pick:'사진 선택',crop:'사진 자르기',cropH:'드래그해서 이동 · 핀치 또는 스크롤로 확대',cropR:'초기화',cropZ:'확대',photoErr:'이 사진은 사용할 수 없어요',rushD:'2분 안에 1,000점',goal:'{n}점 달성',noSpace:'놓을 곳이 없어요!',timeUp:'시간 종료!',complete:'레벨 클리어!',won:'도전 성공!',failed:'레벨 실패',newBest:'최고 기록 경신!',retry:'다시 하기',next:'다음',home:'홈',again:'다시 하기',moves:'{n}수',par:'별 3개: {n}수 이내',score:'점수',timeLeft:'{n}초 남음',allClear:'모든 레벨을 클리어했어요!',lost:'콤보 끊김',rushStars:'별 3개: 60초 남김 · 별 2개: 30초 남김',sk_candy:'캔디',},
-zh:{levels:'关卡',classic:'经典',rush:'限时挑战',cont:'继续',best:'最高分',level:'关卡',target:'目标',settings:'设置',sfx:'音效',music:'音乐',voice:'语音',vib:'振动',theme:'主题',lang:'语言',done:'完成',levelsD:'100关，每关目标不同',classicD:'3000分前是简单方块，之后随机',mixT:'随机方块！',mixD:'现在任何形状都会出现',sk_photo:'照片',pick:'选择照片',crop:'裁剪照片',cropH:'拖动移动 · 双指或滚轮缩放',cropR:'重置',cropZ:'缩放',photoErr:'无法使用这张照片',rushD:'2分钟内得到1000分',goal:'达到{n}分',noSpace:'没有空位了！',timeUp:'时间到！',complete:'过关！',won:'挑战成功！',failed:'未能过关',newBest:'新纪录！',retry:'重试',next:'下一关',home:'主页',again:'再玩一次',moves:'{n}步',par:'3星：{n}步以内',score:'得分',timeLeft:'剩余{n}秒',allClear:'你已通过全部关卡！',lost:'连击中断',rushStars:'3星：剩余60秒 · 2星：剩余30秒',sk_candy:'糖果',}
+en:{levels:'Levels',classic:'Classic',rush:'Time Rush',cont:'Continue',best:'Best',level:'Level',target:'Target',settings:'Settings',sfx:'Sound',music:'Music',voice:'Voice',vib:'Vibration',theme:'Theme',lang:'Language',done:'Done',levelsD:'500 levels, a new goal each time',classicD:'Easy blocks to 3,000, then random',mixT:'Random blocks!',mixD:'Any shape can appear now',sk_photo:'Photo',pick:'Choose photo',crop:'Crop photo',cropH:'Drag to move · pinch or scroll to zoom',cropR:'Reset',cropZ:'Zoom',photoErr:"This photo couldn't be used",rushD:'Score 1,000 in 2 minutes',goal:'Reach {n} points',noSpace:'Out of space!',timeUp:"Time's up!",complete:'Level complete!',won:'Challenge complete!',failed:'Level failed',newBest:'New best!',retry:'Retry',next:'Next',home:'Home',again:'Play again',moves:'Moves: {n}',par:'3 stars: {n} moves or fewer',score:'Score',timeLeft:'{n}s left',allClear:'You cleared every level!',lost:'Combo lost',rushStars:'3 stars: 60s left · 2 stars: 30s left',sk_candy:'Candy',},
+vi:{levels:'Màn chơi',classic:'Cổ điển',rush:'Đua giờ',cont:'Chơi tiếp',best:'Kỷ lục',level:'Màn',target:'Mục tiêu',settings:'Cài đặt',sfx:'Âm thanh',music:'Nhạc nền',voice:'Giọng đọc',vib:'Rung',theme:'Giao diện',lang:'Ngôn ngữ',done:'Xong',levelsD:'500 màn, mỗi màn một mục tiêu',classicD:'Khối dễ đến 3.000 điểm, sau đó ngẫu nhiên',mixT:'Khối ngẫu nhiên!',mixD:'Từ giờ mọi loại khối đều có thể ra',sk_photo:'Ảnh riêng',pick:'Chọn ảnh',crop:'Cắt ảnh',cropH:'Kéo để di chuyển · chụm hoặc lăn chuột để phóng to',cropR:'Đặt lại',cropZ:'Thu phóng',photoErr:'Không dùng được ảnh này',rushD:'Đạt 1.000 điểm trong 2 phút',goal:'Đạt {n} điểm',noSpace:'Hết chỗ rồi!',timeUp:'Hết giờ!',complete:'Qua màn!',won:'Hoàn thành thử thách!',failed:'Chưa qua màn',newBest:'Kỷ lục mới!',retry:'Chơi lại',next:'Màn tiếp',home:'Trang chủ',again:'Chơi lại',moves:'Lượt: {n}',par:'3 sao: tối đa {n} lượt',score:'Điểm',timeLeft:'còn {n} giây',allClear:'Bạn đã phá đảo tất cả các màn!',lost:'Mất combo',rushStars:'3 sao: còn 60 giây · 2 sao: còn 30 giây',sk_candy:'Kẹo ngọt',},
+es:{levels:'Niveles',classic:'Clásico',rush:'Contrarreloj',cont:'Continuar',best:'Récord',level:'Nivel',target:'Meta',settings:'Ajustes',sfx:'Sonido',music:'Música',voice:'Voz',vib:'Vibración',theme:'Tema',lang:'Idioma',done:'Listo',levelsD:'500 niveles, cada uno con su meta',classicD:'Bloques fáciles hasta 3.000, luego al azar',mixT:'¡Bloques al azar!',mixD:'Ahora puede salir cualquier forma',sk_photo:'Foto',pick:'Elegir foto',crop:'Recortar foto',cropH:'Arrastra para mover · pellizca o usa la rueda para hacer zoom',cropR:'Restablecer',cropZ:'Zoom',photoErr:'No se pudo usar esta foto',rushD:'Logra 1.000 puntos en 2 minutos',goal:'Llega a {n} puntos',noSpace:'¡Sin espacio!',timeUp:'¡Se acabó el tiempo!',complete:'¡Nivel superado!',won:'¡Reto superado!',failed:'Nivel fallido',newBest:'¡Nuevo récord!',retry:'Reintentar',next:'Siguiente',home:'Inicio',again:'Jugar otra vez',moves:'Jugadas: {n}',par:'3 estrellas: {n} jugadas o menos',score:'Puntos',timeLeft:'quedan {n} s',allClear:'¡Superaste todos los niveles!',lost:'Combo perdido',rushStars:'3 estrellas: quedan 60 s · 2 estrellas: 30 s',sk_candy:'Caramelo',},
+pt:{levels:'Níveis',classic:'Clássico',rush:'Contra o tempo',cont:'Continuar',best:'Recorde',level:'Nível',target:'Meta',settings:'Ajustes',sfx:'Som',music:'Música',voice:'Voz',vib:'Vibração',theme:'Tema',lang:'Idioma',done:'Pronto',levelsD:'500 níveis, cada um com sua meta',classicD:'Blocos fáceis até 3.000, depois aleatórios',mixT:'Blocos aleatórios!',mixD:'Agora qualquer forma pode aparecer',sk_photo:'Foto',pick:'Escolher foto',crop:'Recortar foto',cropH:'Arraste para mover · faça pinça ou role para dar zoom',cropR:'Redefinir',cropZ:'Zoom',photoErr:'Não foi possível usar esta foto',rushD:'Faça 1.000 pontos em 2 minutos',goal:'Alcance {n} pontos',noSpace:'Sem espaço!',timeUp:'Tempo esgotado!',complete:'Nível concluído!',won:'Desafio concluído!',failed:'Nível não concluído',newBest:'Novo recorde!',retry:'Tentar de novo',next:'Próximo',home:'Início',again:'Jogar de novo',moves:'Jogadas: {n}',par:'3 estrelas: até {n} jogadas',score:'Pontos',timeLeft:'restam {n} s',allClear:'Você venceu todos os níveis!',lost:'Combo perdido',rushStars:'3 estrelas: restam 60 s · 2 estrelas: 30 s',sk_candy:'Doce',},
+fr:{levels:'Niveaux',classic:'Classique',rush:'Contre-la-montre',cont:'Continuer',best:'Record',level:'Niveau',target:'Objectif',settings:'Réglages',sfx:'Sons',music:'Musique',voice:'Voix',vib:'Vibration',theme:'Thème',lang:'Langue',done:'OK',levelsD:'500 niveaux, chacun son objectif',classicD:"Blocs faciles jusqu'à 3 000, puis au hasard",mixT:'Blocs au hasard !',mixD:'Toutes les formes peuvent apparaître',sk_photo:'Photo',pick:'Choisir une photo',crop:'Recadrer la photo',cropH:'Glissez pour déplacer · pincez ou faites défiler pour zoomer',cropR:'Réinitialiser',cropZ:'Zoom',photoErr:"Impossible d'utiliser cette photo",rushD:'1 000 points en 2 minutes',goal:'Atteignez {n} points',noSpace:'Plus de place !',timeUp:'Temps écoulé !',complete:'Niveau réussi !',won:'Défi réussi !',failed:'Niveau échoué',newBest:'Nouveau record !',retry:'Réessayer',next:'Suivant',home:'Accueil',again:'Rejouer',moves:'Coups : {n}',par:'3 étoiles : {n} coups max',score:'Score',timeLeft:'{n} s restantes',allClear:'Tous les niveaux sont réussis !',lost:'Combo perdu',rushStars:'3 étoiles : 60 s restantes · 2 étoiles : 30 s',sk_candy:'Bonbon',},
+de:{levels:'Level',classic:'Klassisch',rush:'Zeitrennen',cont:'Weiter',best:'Rekord',level:'Level',target:'Ziel',settings:'Einstellungen',sfx:'Sound',music:'Musik',voice:'Stimme',vib:'Vibration',theme:'Design',lang:'Sprache',done:'Fertig',levelsD:'500 Level, jedes mit eigenem Ziel',classicD:'Leichte Blöcke bis 3.000, dann zufällig',mixT:'Zufällige Blöcke!',mixD:'Jetzt kann jede Form kommen',sk_photo:'Foto',pick:'Foto wählen',crop:'Foto zuschneiden',cropH:'Ziehen zum Verschieben · Finger spreizen oder scrollen zum Zoomen',cropR:'Zurücksetzen',cropZ:'Zoom',photoErr:'Dieses Foto geht leider nicht',rushD:'1.000 Punkte in 2 Minuten',goal:'Erreiche {n} Punkte',noSpace:'Kein Platz mehr!',timeUp:'Zeit abgelaufen!',complete:'Level geschafft!',won:'Herausforderung geschafft!',failed:'Level verloren',newBest:'Neuer Rekord!',retry:'Nochmal',next:'Weiter',home:'Start',again:'Nochmal spielen',moves:'Züge: {n}',par:'3 Sterne: höchstens {n} Züge',score:'Punkte',timeLeft:'noch {n} s',allClear:'Du hast alle Level geschafft!',lost:'Combo verloren',rushStars:'3 Sterne: 60 s übrig · 2 Sterne: 30 s',sk_candy:'Bonbon',},
+id:{levels:'Level',classic:'Klasik',rush:'Lomba Waktu',cont:'Lanjutkan',best:'Rekor',level:'Level',target:'Target',settings:'Pengaturan',sfx:'Efek',music:'Musik',voice:'Suara',vib:'Getar',theme:'Tema',lang:'Bahasa',done:'Selesai',levelsD:'500 level, tiap level beda tujuan',classicD:'Blok mudah sampai 3.000, lalu acak',mixT:'Blok acak!',mixD:'Sekarang semua bentuk bisa muncul',sk_photo:'Foto',pick:'Pilih foto',crop:'Potong foto',cropH:'Geser untuk memindah · cubit atau gulir untuk zoom',cropR:'Atur ulang',cropZ:'Zoom',photoErr:'Foto ini tidak bisa dipakai',rushD:'Raih 1.000 poin dalam 2 menit',goal:'Capai {n} poin',noSpace:'Tidak ada tempat!',timeUp:'Waktu habis!',complete:'Level selesai!',won:'Tantangan selesai!',failed:'Level gagal',newBest:'Rekor baru!',retry:'Ulangi',next:'Lanjut',home:'Beranda',again:'Main lagi',moves:'Langkah: {n}',par:'3 bintang: maks. {n} langkah',score:'Skor',timeLeft:'sisa {n} detik',allClear:'Semua level selesai!',lost:'Kombo putus',rushStars:'3 bintang: sisa 60 dtk · 2 bintang: sisa 30 dtk',sk_candy:'Permen',},
+ja:{levels:'ステージ',classic:'クラシック',rush:'タイムラッシュ',cont:'つづきから',best:'ベスト',level:'ステージ',target:'目標',settings:'設定',sfx:'効果音',music:'BGM',voice:'ボイス',vib:'バイブ',theme:'テーマ',lang:'言語',done:'完了',levelsD:'500ステージ、目標はそれぞれ違う',classicD:'3,000点まではかんたん、その後はランダム',mixT:'ランダムブロック！',mixD:'ここからはどんな形も出るよ',sk_photo:'写真',pick:'写真を選ぶ',crop:'写真を切り抜く',cropH:'ドラッグで移動・ピンチかスクロールで拡大',cropR:'リセット',cropZ:'ズーム',photoErr:'この写真は使えません',rushD:'2分で1,000点を目指そう',goal:'{n}点を目指そう',noSpace:'置ける場所がない！',timeUp:'タイムアップ！',complete:'ステージクリア！',won:'チャレンジ達成！',failed:'クリアならず',newBest:'ベスト更新！',retry:'リトライ',next:'次へ',home:'ホーム',again:'もう一度',moves:'{n}手',par:'星3つ：{n}手以内',score:'スコア',timeLeft:'残り{n}秒',allClear:'全ステージクリア！',lost:'コンボ終了',rushStars:'星3つ：残り60秒 · 星2つ：残り30秒',sk_candy:'キャンディ',},
+ko:{levels:'레벨',classic:'클래식',rush:'타임 러시',cont:'이어하기',best:'최고 기록',level:'레벨',target:'목표',settings:'설정',sfx:'효과음',music:'배경음악',voice:'음성',vib:'진동',theme:'테마',lang:'언어',done:'완료',levelsD:'500개의 레벨, 저마다 다른 목표',classicD:'3,000점까지 쉬운 블록, 그다음은 랜덤',mixT:'랜덤 블록!',mixD:'이제 모든 모양이 나와요',sk_photo:'사진',pick:'사진 선택',crop:'사진 자르기',cropH:'드래그해서 이동 · 핀치 또는 스크롤로 확대',cropR:'초기화',cropZ:'확대',photoErr:'이 사진은 사용할 수 없어요',rushD:'2분 안에 1,000점',goal:'{n}점 달성',noSpace:'놓을 곳이 없어요!',timeUp:'시간 종료!',complete:'레벨 클리어!',won:'도전 성공!',failed:'레벨 실패',newBest:'최고 기록 경신!',retry:'다시 하기',next:'다음',home:'홈',again:'다시 하기',moves:'{n}수',par:'별 3개: {n}수 이내',score:'점수',timeLeft:'{n}초 남음',allClear:'모든 레벨을 클리어했어요!',lost:'콤보 끊김',rushStars:'별 3개: 60초 남김 · 별 2개: 30초 남김',sk_candy:'캔디',},
+zh:{levels:'关卡',classic:'经典',rush:'限时挑战',cont:'继续',best:'最高分',level:'关卡',target:'目标',settings:'设置',sfx:'音效',music:'音乐',voice:'语音',vib:'振动',theme:'主题',lang:'语言',done:'完成',levelsD:'500关，每关目标不同',classicD:'3000分前是简单方块，之后随机',mixT:'随机方块！',mixD:'现在任何形状都会出现',sk_photo:'照片',pick:'选择照片',crop:'裁剪照片',cropH:'拖动移动 · 双指或滚轮缩放',cropR:'重置',cropZ:'缩放',photoErr:'无法使用这张照片',rushD:'2分钟内得到1000分',goal:'达到{n}分',noSpace:'没有空位了！',timeUp:'时间到！',complete:'过关！',won:'挑战成功！',failed:'未能过关',newBest:'新纪录！',retry:'重试',next:'下一关',home:'主页',again:'再玩一次',moves:'{n}步',par:'3星：{n}步以内',score:'得分',timeLeft:'剩余{n}秒',allClear:'你已通过全部关卡！',lost:'连击中断',rushStars:'3星：剩余60秒 · 2星：剩余30秒',sk_candy:'糖果',}
 };
 /* the three photo themes: photo as background / photo spread over the blocks / both at once */
 Object.entries({en:['Background','Photo blocks','Both','Your photo'],vi:['Ảnh nền','Ảnh trên khối','Nền + khối','Ảnh của bạn'],es:['Fondo','Foto en bloques','Fondo + bloques','Tu foto'],pt:['Fundo','Foto nos blocos','Fundo + blocos','Sua foto'],fr:['Fond','Photo en blocs','Fond + blocs','Ta photo'],de:['Hintergrund','Fotoblöcke','Beides','Dein Foto'],id:['Latar foto','Foto di blok','Latar + blok','Fotomu'],ja:['背景写真','写真ブロック','背景+ブロック','あなたの写真'],ko:['배경 사진','사진 블록','배경+블록','내 사진'],zh:['背景照片','照片方块','背景+方块','我的照片']}).forEach(([l,[a,b,c,d]])=>{Object.assign(T[l],{sk_photo:a,sk_mosaic:b,sk_duo:c,myph:d})});
@@ -1414,7 +1436,8 @@ const idxOf=s=>{const k=JSON.stringify(norm(s)),i=SH.findIndex(x=>JSON.stringify
    x a combo that long, b bombs. Board, row by row: 1-7 a block, A B C a gem on a block, X a crate, O a bomb,
    * ice, # thick ice (two layers), a-g a block 1-7 lying on ice.
    Every level is about equally hard; each fifth one (HARD) is clearly harder than the four before it. The numbers were set by letting
-   a bot of average skill play each level thousands of times: it wins 67-83% of the normal levels and about half of the hard ones. */
+   a bot of average skill play each level thousands of times: it wins 67-87% of the normal levels and about half of the hard ones.
+   From 101 on nothing gets harder: seven levels in ten are like 90-100, the other three like the harder ones of 50-89. */
 const LV=[
  ['s300','......../......../......../......../......../..6..6../12345.67/7.654321',0,[[[0,0]],[[0,0]],[[0,0],[0,1],[1,0],[1,1]]]],
  ['C9','......../......../5......5/5......C/5..33..C/5..3C..5/C......5/55....55'],
@@ -1515,7 +1538,407 @@ const LV=[
  ['c12,l8','......../......../......../......../.5XXXX5./X5.XX.5X/2..XX..2/X......X'],
  ['i16','......../.1.66.1./.1*ff*1./.1****1./..****../.1aaaa1./......../........'],
  ['A5,C5','..4..4../..4..4../224..42C/......../42....2A/4......A/4......4/4......C'],
- ['A4,B4,C4','.AA..AA./B..BB..B/B......B/B......B/.C....C./..C..C../...CC.../........']
+ ['A4,B4,C4','.AA..AA./B..BB..B/B......B/B......B/.C....C./..C..C../...CC.../........'],
+ ['i16','.22...../.2....33/..****.3/..*bb*../..*bb*../3.****../33....2./.....22.'],
+ ['c16,l14','XXX..X5X/X......5/X......X/......../......../X......X/X......5/XXX..X5X'],
+ ['b2,c4','......../......../......../77....7O/......../......../X2....X2/X..O2..X',16],
+ ['B14,l12','......../B..BB..B/......../4......4/4......4/......../4..44..4/........'],
+ ['i16,s2200','.44..66./.*d4.*f6/6**..**6/66....../.6....4./.**..*d4/4**66**4/44..66..'],
+ ['b4,c4','......../......../......../O..OX..3/......../..O333../XO....3X/3X....33',16],
+ ['c12,s2100','XX....3X/XX....X3/......../......../......../......../XX....X2/XX....2X'],
+ ['b4,i16','4..OO..4/..4OO4../..*bb*../..****../..****../..*bb*../..4554../4..55..4',16],
+ ['x8,s2200','.333..../3333..../3332222./33222.../..22..../..2...../..2...../........'],
+ ['m2,s2200','..6.6.../...6..../..616.../..161.../..616.../.16161../..616.../........'],
+ ['l14','..11..../..11..../..1...../..2222../..2222../.....1../....11../....11..'],
+ ['i28,s1000','...**.../.7.**.7./77.**.77/***bb***/**bbbb**/...**.../...**.../...**...'],
+ ['A3,B3','666666../6......./6.6666../6.A..6../6.B.66../6......./666BA6../........'],
+ ['c12','...X..../..XX..../......X./......XX/XX....../.X....../....XX../....X...'],
+ ['c8,l8','......../..XX..5./.22..5X./.X..5X../...X5.../..55..X./.5X..22./........'],
+ ['c8,m1','3X....XX/3X....3X/......../......../.3....3./.3....3./......../..3XXX..'],
+ ['C11','3C....55/3C....5C/......../...33.../...33.../......../3C....2C/3C....22'],
+ ['i13,l8','55....55/55.*..55/..e**5../.*****../..***.../.5.*..5./..5..5../........'],
+ ['A7,C5,B5','.....11./11...B1./CA....../......../......../......BA/.11...11/.1C.....'],
+ ['m2,l8','5......5/.5....5./..5..5../...55.../......../......../4......4/.4....4.'],
+ ['c6,C14','......../......../...2C.../..222X../XCX..2CX/.6C..66./.X6..X6./........'],
+ ['b3,l8','......../11....11/11....11/1O....1O/......../......../.2O..22./..2..2..',16],
+ ['b2,A4','...55.../5..55..5/1O1..151/......../......../151..1O1/5..55..5/...55...',12],
+ ['B3,C3,A3','..C12C../...A2.../1..22.../BA2...../222...../B......./......../........'],
+ ['i12,m2','**....**/*33..33*/.32..23./......../......../.32..23./*33..33*/**....**'],
+ ['x5,l10','11....11/11....11/...11.../..1111../......../11....11/..1..1../........'],
+ ['B16,s1200','B3....BB/3......3/......../......../......../......../3......3/BB....3B'],
+ ['i16,m1','..33.3../.*c3.**./3**..*c3/......33/33....../3c*..**3/.**.3c*./..3.33..'],
+ ['b3,s1000','..3..3../.35..53./353..3O3/......../......../353..3O3/.35..O3./..3..3..',14],
+ ['i16,c8','*......*/.aX...*./.1a.2bX./..XbbX../..XbbX../.2b2.aX./.*...Xa./*......*'],
+ ['s2100','.5.66.5./...44.../...44.../......../......../...44.../...44.../.5.66.5.'],
+ ['l11','11....11/11....11/...11.../..1111../1......1/1......1/...11.../........'],
+ ['A4,m2','......../..3..3../.443344./.AAAA44./......../......../......../........'],
+ ['m1,l6','......../...33.../...77.../.37..73./.37..73./...77.../...33.../........'],
+ ['A10,l12','.5....../..5....5/..36.A5./.....6../..6...../.53.AA../5....5../......A.'],
+ ['i16,c6','......X./.**..e*5/.ff6.**./X6X666.6/6.666X6X/Xff66f*./.**..**./........'],
+ ['i20','......../......../......../11....11/1..**..1/1.****.1/.g****g./*gggggg*'],
+ ['A11','......../..1A1A7./.A..1A../.1....../.1A...../.1A...../.7....../........'],
+ ['b3,s800','......../......../..1O11../......../..1111../O1O..111/......../........',14],
+ ['m1,l14','...33.../.5....5./2......2/..2..2../..2..2../2......2/.5....5./...33...'],
+ ['c14,l14','..XXX.../.33333../.XXXXX../3XXXXXX./...2..../...2..../..222.../........'],
+ ['C3,A3,B3','1B....11/1A....BC/..A..1../..1..C../......../......../...11.../..1111..'],
+ ['b4,i16','......../......../7O****7O/O7d**dO7/..dddd../..****../......../........',10],
+ ['x8,l12','6......6/.6....6./......../...66.../......../...33.../3......3/.3.66.3.'],
+ ['c8,A6','X......X/.A....A./......../......../......../.A.XX.A./......../.X.XX.X.'],
+ ['b3,l10','......../......../......../......../.6....6./6O6..66O/..6..6../..22O2..',14],
+ ['B5,A5','...AA.../...AA.../..5..5../..5..5../..B66B../..5665../..B55B../........'],
+ ['b2,c6','XXO..777/......../......../..777O../X......X/X77..77X/......../........',12],
+ ['B10,i16','......../12B..B21/2.****.2/..b**b../..b**b../2.****.2/12B..B21/........'],
+ ['c8,m1','66....66/66....X6/..3..3../..3XXX../.X....3./3......X/......../...XX...'],
+ ['c6,A8','......../......../.X2..2A./.A2XX2A./...XX.../...22.../...22.../.X3A333.'],
+ ['i20,m1','..*..e../.6*.5e5./fff..***/......../......../***..fff/.5e5.*6./..e..*..'],
+ ['c8,s1500','..X7X3../......../X......X/7......7/7......7/X......X/......../..X7X3..'],
+ ['A10,s1800','...A..../...33.../...AA.../..333A../.333333./.33AA33./..3333../........'],
+ ['B8,A8','...5..../..55..../......B./...A5.22/22.5A.../.B....../....55../....5...'],
+ ['s1700','......../......../......../33....33/6..66..6/33....33/......../6......6'],
+ ['i16,s1800','......../......../********/......../111..111/aa****aa/1......1/15....51'],
+ ['l10','......../.55..55./.5....5./......../......../.5....5./.55..55./........'],
+ ['b2,B8','......../......../...66.../77777.7O/77.7777O/...66.../......../........',12],
+ ['b2,m1','..666.../.6...O../.65.56../.6.2.6../66...66./.6...6../.2...O../........',16],
+ ['A4,m1','...7..../...7..../...11.../..1AA1A7/771111../...11.../....A.../....7...'],
+ ['m2,s1000','.66...../.66...44/......44/......../......../44....../44...66./.....66.'],
+ ['c8,m1','12X..X21/..1..1../.22..22./......../......../.XX..XX./..X..X../122..221'],
+ ['B5,A5,C5','BA....3C/......../......../B..44..4/......../1......1/......../C......A'],
+ ['i16,s2600','......../..33..2./..*cc*../.6**cc../.6f**c3./..ff**3./...66.../........'],
+ ['x4,s1600','44..4..4/.......4/...2..../4....2../..2....4/....2.../4......./4..4..44'],
+ ['i14,l10','.....5../...e..../5.*e*.../.**#*e5./.5e**.../...*5..5/....5.../..5.....'],
+ ['m1,l8','......../..3333../......../......../......../......../666..666/6..66..6'],
+ ['C4,m1','...22.../...22.../.......7/...777CC/7C777.../7......./...2C.../...22...'],
+ ['c12,s2700','.X....X./X......X/..X..X../......../......../..X..X../X......X/.X....X.'],
+ ['A10,l12','22....2A/22....22/......../......../22....A2/22....2A/..2..A../..A2A2..'],
+ ['B12,m1','......../......../......../666..666/......../66....6B/66B..6B6/..B333..'],
+ ['i12,m1','ee5...aa/e......a/.......1/......../......../5......./e......f/ee...6ff'],
+ ['l12','55....55/55....55/..6..6../......../.6....6./.6....6./......../...33...'],
+ ['x5,l10','3....3.3/.3....3./3.6..6../......../......../..6..6.3/.3....3./3.3....3'],
+ ['A5,B5,C5','.A7CC7A./.7.BB.7./...77.../......../......../......../......../........'],
+ ['c8,s900','.7X777X7/7......7/X......7/X......7/X......7/X......7/7......7/77X777X.'],
+ ['x4,s1800','..2222../..2222../......../......../..2222../......../......../333..333'],
+ ['i12,c4','e5*.*.e5/5e.*.*5e/*.*5e.*./...XX.../55....55/5......5/......../..X55X..'],
+ ['A7,C7,B7','...5555./...5..4./...4.44./...B44../..4B4.../.44.A.../.A..5.../.CC55...'],
+ ['c8','1X....XX/11....1X/..5..5../..5..X../......../......../..X6X6../..6X66..'],
+ ['b3','.666..../......../.....4../...OO444/44444.../..4...../......../....6O6.',14],
+ ['i24','......../.*ddd**./.d5454*./4e4ed5d./.d4dd4d./.d...4*./.******./........'],
+ ['C7,A7','......../......../CCC..44A/AA....4A/......../......../......../..666C..'],
+ ['b3,c6','.3.33.3./X..33..X/......../XX....O3/3O....3X/......../X..33..O/.3.33.3.',16],
+ ['b3,i12','*.*.*.*./.*.*.*.*/*.*.*.*./55....55/O7....OO/......../55....55/........',10],
+ ['b2,l8','......../......../11....11/O3....3O/......../333..333/......../3......3',14],
+ ['i16,l10','......../.22..22./bbb**bbb/22....22/......../f******f/66....66/.6....6.'],
+ ['s1800','......../555..555/......../..5555../......../......../11....11/........'],
+ ['b4,C6','..O.4.../...4..../..222.../..O22.../..OO..../...2..../...2..../........',14],
+ ['c10,A8','......../......../......../.....X../....XXA./...XXXXX/....XAA3/.....AX.'],
+ ['i16,c8','...XX.../...5..../..****../5.****X5/XX****.X/..****../....5.../...XX...'],
+ ['C4,m1','......../..4CC4../C......4/444..444/......../44....4C/......../........'],
+ ['m1,l12','...6..../...6..../..666.../.66666../66.6.66./...6..../..666.../........'],
+ ['i16,l8','6......6/.6....6./********/...66.../......../*f****f*/2.6..6.2/.2....2.'],
+ ['m2,s800','.166661./.166661./...66.../......../......../......../......../........'],
+ ['B8,i12','*.*.*.*./.*.*.*.*/*.*.*.*./4B....44/4BB..444/......../..333B../........'],
+ ['x5,l8','......../2..22..2/......../..2222../......../6......6/..6666../........'],
+ ['A16,l10','.22...../.A....A4/.......A/......../......../A......./4A....A./.....22.'],
+ ['B4,m2','..1BB1../.1....1./1.3333.1/1.3..3.1/1.B..B.1/......../......../........'],
+ ['B12,s2400','B33...55/B......5/.......5/...55.../...55.../3......./B......1/B3...111'],
+ ['l11','22....22/22....22/...22.../..2222../2......2/......../......../...22...'],
+ ['c12,m1','.7X..X7./..X..X../..X..X../11X..X11/XX....XX/......../......../........'],
+ ['i12,s800','e1*.*.a5/1*.a1*.a/*.*.*.*./.1....1./.1....1./......../1..11..1/51....15'],
+ ['c10,A12','X5....X2/......../.2A..XX./...AX.../...XA.../.XX..A2./......../2X....5X'],
+ ['b3,s2200','......../......../......../6O6..666/1O6..6O1/16....61/......../........',10],
+ ['c10,l8','7X....X7/..6XX6../222..XXX/X..XX..7/......../......../......../........'],
+ ['b3,c4','......../..5555../......../......../XO....5X/X..4X..4/O......O/........',16],
+ ['C12','..777.../.C7C77../.C7777../.33333../..C33.../..333.../...3..../........'],
+ ['A12,i16','*.3..3.*/.*A..A*./34*..*43/...dd.../...dd.../A4*..*4A/.*4..4*./*.3..3.*'],
+ ['C6,i13','......../...*..../..***.../C**ff*.C/11***.11/1..a1..1/6C....C6/........'],
+ ['m1,l12','......../......../......../......../......../..4444../.144441./...44...'],
+ ['b4,l8','44....44/4O....O4/..4..4../...OO.../4......4/......../......../........',16],
+ ['c10,A14','XX....XX/A7....X7/A..AA..X/......../......../......../......../XX....XX'],
+ ['B6,C6','B......B/.C....4./..7..C../......../......../..C..7../.4....C./B......B'],
+ ['c12,m1','......../......../......../..XXX3../...XX.../..XXXX../..5XXX../........'],
+ ['x6,l14','7......7/77.77.77/.777777./.777777./..7..7../......../......../........'],
+ ['l11','..55..66/...5...6/...5...6/.......6/6......./6...5.../6...5.../66..55..'],
+ ['i16,l10','..1111../44....44/aaa**aaa/11....11/......../********/......../........'],
+ ['b2,m2','......../..77777./.7....7./.7....7./.7....7./.7....7./.77OO7../........',16],
+ ['C4,B4,A4','......../..7A77../7C7..7B7/......../..77A7../1B....C1/......../........'],
+ ['b4,C4','O7....77/OO....O7/...77.../......../......../77....77/...77.../........',14],
+ ['A12,s1200','..5..5../..A..A../..7..7../A7....7A/7A....A7/..7..7../..5..5../..5..5..'],
+ ['c8,s900','...33.../......../...X4.../3.X..X.X/X.X..X.3/...4X.../......../...33...'],
+ ['A10,C8','...1..../..11..../.1121.1./.112211./.1223211/.12CC321/..2AA32./........'],
+ ['A8,l8','......../......../......../..A33A../.33..33./.3A..A3./......../........'],
+ ['c12','......../..X...../.X7....X/XXXX...X/X...77XX/X....77./.....7../........'],
+ ['s900','......../..4..4../.444444./..4..4../..4..4../.444444./..4..4../........'],
+ ['x4,s1400','..55.55./..55.55./.33133../3313313./.3313313/..33.33./......../........'],
+ ['c12,l16','......../...X7.../.X..XX../.XX..X7./..X6..X./...X6.../.X..X6../........'],
+ ['i20,c4','..*..*../X.*66*.X/aa*..*aa/66....XX/......../ff*..*ff/..*..*../..*..*..'],
+ ['i20,s800','2......2/2..22..2/......../......../222**222/..****../1**aa**1/********'],
+ ['b3,s1000','.5....5./5O....O5/......../......../......../......../56....O5/.5....5.',8],
+ ['l12','......../......../....2.../772222.7/7.222277/...2..../......../........'],
+ ['A18,l12','A......7/77.77.77/A3.A7.37/.777777./..7227../..77A7../...22.../........'],
+ ['m1,l6','.5....5./55.55.55/......../.5....5./.5....5./......../55.55.55/.5....5.'],
+ ['i26','33....33/3c****c3/.*....*./.*.bb.*./2*.##.*2/.*....*./.*f**f*./..6666..'],
+ ['b3','..7...../..O..O../.77..777/......../......../7O7..77./..7..7../.....7..',14],
+ ['c10,l10','......X2/......2./......X1/1.X..X1X/11X..X.X/X1....../.X....../22......'],
+ ['i20,m1','..5..5../.5....5./5......5/25....52/25.**.52/5.****.5/.e****e./**e**e**'],
+ ['b2,i12','*1*1*1*./.a1a1a.*/*1aOa1*./..111.../...4..../.4.O..../..44..../........',8],
+ ['B4,C4','11....1B/1C....BB/...77.../......../77....7B/C......7/......../..44CC..'],
+ ['i20,l12','......../......../1.****.1/11*##*11/..*##*../1.****.1/6..66..6/........'],
+ ['l14','......../......../2..22..2/555..555/......../......../......../555..555'],
+ ['B6,m2','22B..222/2......2/2.2..B.2/......../......../2.B..2.2/2......2/222..B22'],
+ ['c8','.1X1..../1.X...5./XX...55./1....5X./......../..5X..../.XX5..../........'],
+ ['m1,l10','2222222./.33133../.31333../..333.../..313.../...3..../...3..../........'],
+ ['b3','......../......../7.....7./O7....7O/77....77/.O.....7/......../........',14],
+ ['x8,l12','...444../...4.4../...4..../444...../4......./44....../......../........'],
+ ['B6,C6,A6','......../...113../.33.33../.B3...B./.1...31./..C3.C3./..3AA.../........'],
+ ['A4,m1','......../......../..4AA4../..2..2../..2..2../..A22A../......../........'],
+ ['c14,l8','2X....X2/2X....X2/..XXXX../..X22X../XX....XX/......../..2..2../..2..2..'],
+ ['s1500','111..111/1......1/......../......../......../...33.../.333333./........'],
+ ['i20,l12','..d44d../77g..g77/g**..**g/......../......../f**..**f/..*..*../..*..*..'],
+ ['b3,c4','......44/......44/....X4O./....3O../..3X.O../..433.../4X4...../4X......',14],
+ ['i16,m1','......../..6666../d******d/66....66/......../********/......../6......6'],
+ ['i28,s2000','66.**.66/66.**.66/...**.../***ff***/f******f/.6.**.6./..6ff6../..6ff6..'],
+ ['c12,s900','...XX.../......../..X..X../X......X/X......X/..X..X../......../...XX...'],
+ ['c8,m1','.....777/......XX/......5./......X./......../X......./XX5X..../X7......'],
+ ['i20,m1','77*..*77/77*..*77/***..***/..7777../.7....7./g**..**g/..*77*../..g..g..'],
+ ['B6,C4,A4','..B5C5../11....AB/......../A5....55/C......5/......../......../........'],
+ ['A12,s2000','33....A3/3A....A3/...3A.../......../.3....3./3......3/......../........'],
+ ['i13,c6','11....11/XX.*..X1/..*aa.../.**aa*../.1***.1./.X.*..1./..X..1../..1..X..'],
+ ['b2,s800','......../......../......../......../O7....77/77....77/O75..577/..5555..',12],
+ ['i16,l12','*.3.3..*/.c3333*./..c13*../.33cc3../..3*c.../..*4.*../.*44..*./*..4...*'],
+ ['A14,l10','...333A3/......../......../3......./3.....22/3.....2A/3...A22A/3...2222'],
+ ['l13','.......4/.......4/.......4/55.....4/4.....55/4......./4......./4.......'],
+ ['b3,c4','......../......../......../6O....X6/6O6..OXX/..6..6../..2..2../..22X2..',16],
+ ['i28','...f*.../..6ff..6/666ff66./fffff***/*ffff***/..6f*.../...**.../...**...'],
+ ['m2,l8','....55../......../5.2222../5.2..2../..2..2.5/..2222.5/......../..55....'],
+ ['c10,m1','...X..../..33X.../..33X.../.33XX3../.33XX3../3X3X333./...X..../........'],
+ ['b3,i16','......../O11..111/..eeee../..****../..****../55****55/55....OO/........',16],
+ ['b2,l12','..5555../55O..5O5/66....66/......../......../......../......../55....55',10],
+ ['c6,C6','X3....3X/3C....C3/...CC.../...77.../XX....XX/.7....7./......../........'],
+ ['b2,B12','......../......../....41../...OO11./.1114.../..14..../......../........',12],
+ ['B7,A7','......../3BB..33A/......../A3....3A/......../......../..BAB6../3......3'],
+ ['A8,i16','......../.2A..A2./*b****b*/.2....A./.22..2A./********/......../........'],
+ ['b2,s800','11....11/11....11/......../...11.../O1....11/1O....11/...11.../..1111..',14],
+ ['x4,s2600','...44.../....4.../....4.../444....4/4....444/...4..../...4..../...44...'],
+ ['x8,l8','3..77..3/..7..7../.7....7./...55.../...55.../.7....7./..7..7../3..77..3'],
+ ['A8','A2....2A/......../33....33/......../......../......../33....33/A33..33A'],
+ ['c12,s1300','..6...../..X..X../.XX..XX2/...XX.../...77.../6XX..XX./..6..7../.....7..'],
+ ['i28,s1800','.7.**7../.7.**7../.77*g7../*ggggg**/*gagag**/.77gg7../..7gg.../...**...'],
+ ['B5,C5','......../......../......../B4....4B/......../C4....4C/......../44....44'],
+ ['i16,m2','......../.**..**2/.**.1ab2/....112./..11..../.*a1.**./.*b2.**./.22.....'],
+ ['c8','......../......../..1..X../.1X..XX./..X1XX../......../..5..5../..5X55..'],
+ ['c8,C6','....X.../...CX.../...2..../CX...2C./.XX...X2/....X.../...CX.../...2....'],
+ ['A10,m1','11A...../1......./1.A5A5../..5.5.../..55..../..A...../......../........'],
+ ['i16','..333.../.3...3../.3*c*c../.3*c*c../..ccc*../..fff*../...6..../........'],
+ ['c10,m1','......../..XXXX4./.4....4./.4..4.X./.X.X..X./.4....4./.4X44X../........'],
+ ['s1700','......../.......2/.......2/....5..2/...5555./....5.5./....55../.222....'],
+ ['x8,l10','5555555./......5./.5555.5./.5..5.5./.5.55.5./.5....5./.555555./........'],
+ ['C11','......../......../...22.../..2222../..2CC2../3......3/3......3/C33..33C'],
+ ['x6,s2400','4..55..4/.5....5./......../5......5/5......5/......../.5....5./4..55..4'],
+ ['i12,c8','**4...f*/dXX...X*/......66/......../......../6X....../*X...XXd/*f...X**'],
+ ['B14,l10','.5B..5B./5B5..B55/..5..5../......../......../......../......../........'],
+ ['i16,m1','..4..4../..4..4../dd****dd/......../......../dd****dd/..4..4../..4..4..'],
+ ['c10,l10','..X...../.....3../.3X1.X.3/.....1../..1...../X.X.XXX./..X...../.....X..'],
+ ['b3,l8','O6....66/66....66/......../......../......../......../O6....6O/........',14],
+ ['B3,C3,A3','A.6..6.A/666..666/.6....6./.6B66B6./.66..66./.66..66./.6C..C6./........'],
+ ['b3,s1600','11O.OO11/1......1/2......1/2......./.......2/1......2/1......1/1122.111',7],
+ ['b2,c4','......../X4....XO/......../......../3X....33/......../O..33..3/33....X3',14],
+ ['B6,i16','......../......../e**ee**e/B......B/B......B/c**cc**c/......../........'],
+ ['i20,c4','..*..*../..g77g../c**XX**c/3..XX..3/......../***..***/..*..*../33c..c33'],
+ ['A12,m2','7..77..7/......../......../......../..6AA6../A..66..A/......../........'],
+ ['m1,l10','..1..1../..1111../...11.../......../44....44/44....44/44....44/........'],
+ ['A6,s1600','......../44....4A/......../......../4A....A4/4AA..444/A1....11/........'],
+ ['A5,B5,C5','..2222../......../......../5BC..5CA/A5....B5/......../......../........'],
+ ['b4,A4','......../......../5O....O5/......../..4444../..4OO4../..5555../........',14],
+ ['b3,s2400','....44O./.....77./.....77./......7./.7....../.7O...../.7O...../.444....',7],
+ ['l9','....4.../...44.../.11.11../1111111./1111111./.11111../..1.1.../........'],
+ ['i20,l10','......../55*..*55/.*eeee*./.******./..****../...**.../......../..1111..'],
+ ['c8,m1','......../......../66....66/XX....XX/X..XX..X/......../6......6/........'],
+ ['b2','......../......../..2332../..32O3../..3O23../..2332../......../........',14],
+ ['C5,A5','..4...C./...4...C/6......./.6....../......A./.......A/A...C.../.C...A..'],
+ ['s1500','33...4../3..444../3..4..../......../......../....4..3/..444..3/..4...33'],
+ ['b3,c6','......../X6....66/XX6..XX6/..O..O../..X..O../......../......../........',16],
+ ['c8,s2100','......../XX....XX/1......1/1......1/X......X/X......X/......../........'],
+ ['i20,s800','444..444/..*..*../.*gggg*./.******./..****../...**.../44....44/444..444'],
+ ['B10,C10','..3...../...6..../...6...B/.....C6./.6B...../3...6.../....6.../.....C..'],
+ ['i20,l12','......../66....66/......../33....33/33.**.33/..****../.******./ff****ff'],
+ ['l13','55....55/55....55/......../......../22....22/......../......../........'],
+ ['C6,m1','..CC11../11....11/......../1C....C1/......../......../5......5/........'],
+ ['i16,l8','..7...7./71....1./*******g/......../......../g*******/.1....17/.7...7..'],
+ ['m2,s2400','......../.4.55.4./...55.../......../......../...55.../.4.55.4./........'],
+ ['x4,s1000','.....7../......../7.7..7../...44.../...44.../..7..7.7/......../..7.....'],
+ ['A12,m1','..22...1/......11/A.....1A/2......1/......../......../.1A...../1A11....'],
+ ['b3,s800','......../......../......../......../..2O22../..2222../...OO.../..3333..',10],
+ ['c8,m1','......../......../......../7..XX..X/X..XX..X/11....X1/......../1......1'],
+ ['b2,m1','77....77/7O....O7/..7..7../...77.../7......7/......../...77.../..7..7..',12],
+ ['x8,l8','22....22/22....22/...22.../......../.2....2./22....22/..2..2../..2222..'],
+ ['b3,c6','O......X/......../77....XX/......../......../......../OO7..77X/X......X',16],
+ ['A6,i16','A......A/1**11**1/.**..**./......../......../A**..**A/7**77**7/........'],
+ ['A8,B6','..B..A../A.B..6.5/5BA..6AB/......../......../......../......../........'],
+ ['C18,l16','......../.1....1./..C.44../..4...../.....C../..CC.4../.1....1./........'],
+ ['b2,i16','......44/...OO44./**ddddd*/.444444./.44444../*dddd***/4......./........',16],
+ ['l8','.66..66./6.6..6.6/66....66/......../......../66....66/6.6..6.6/.66..66.'],
+ ['c6,C12','......../......../C......X/C......X/XC....7X/C..X2..X/......../........'],
+ ['i12','*d4444d*/*......*/......../...11.../..1111../...11.../*......*/**....**'],
+ ['c8,l10','1......X/.X.1X.4./......../.X....4./.X....4./......../.X.1X.4./1......X'],
+ ['C4,A4,B4','...B6.../...6A.../...11.../C61..166/C61..166/...11.../...6A.../...B6...'],
+ ['C12,l8','......../..C..C../3C3..333/C3....33/......../......../......../........'],
+ ['i16,m1','.....55./5**..e*./5e*..**./......../......../.**..*e5/.*e..**5/.55.....'],
+ ['c10,m1','11X..X11/......../XX....XX/......../......../XX1..1XX/......../........'],
+ ['c8,s1500','...3..../.....3../.X..5.../..X....X/3....X../...X..X./..X...../....X...'],
+ ['A16','..3333../......../3..AA..3/......../......../A6....6A/6A....A6/........'],
+ ['c16,l8','......../..X3XX../.XX..XX./.3....X./.X....3./.XX..XX./..XX3X../........'],
+ ['i16,c4','X3....3X/3X....X3/********/..3..3../33....33/cc****cc/......../..3..3..'],
+ ['b3,l12','...66.../...66.../......../66.6O.66/66.O6.66/......../...6O.../...66...',10],
+ ['x6,l12','..1...1./1..1..../....6..1/..6...1./.1...6../1..6..../....1..1/.1...1..'],
+ ['c8,A8','1X....XA/1......X/......../......../......../..6..6../.AX..XA./.XA..XX.'],
+ ['s1900','77....77/77....77/1......1/11....11/......../......../......../........'],
+ ['b2,B4','..7..5../..O755../.77.55../......../......../..55.77./..557O../..5..7..',12],
+ ['c10,s1100','...XX.../..5XX.../......5./X4....55/X5....44/.5....../...XX5../...XX...'],
+ ['i16,l12','......../.*b22**./.b*..b*./.2.2.2.4/.2..22.4/.*b22*d4/4dd44dd./........'],
+ ['x9','22....62/666...62/......6./......../......../.6....../26...666/26....22'],
+ ['i20','.2f..f2./6.*..*.6/***22***/......../......../***22***/6.*..*.6/.2f..f2.'],
+ ['x6,l8','......../......../...111../..1.41../..14.1../..111.../......../........'],
+ ['C5,A5,B5','C3....33/3A3..333/......../..1..1../.C1..11./.1B..AB./......../........'],
+ ['B6,A6,C6','.C...6../.6...6../..B.6.../...B..../..3AA.../.3313C../..333.../...3....'],
+ ['s2300','......../77....77/77....77/......../..1..1../..1111../...11.../........'],
+ ['b3,s600','7O....77/77....77/......../......../O1....1O/11....11/......../..2..2..',14],
+ ['A14,s1400','......../11....11/A..11..A/......../AA....AA/......../......../........'],
+ ['C6,B4','......../....BB../....33../......../.33..BC./.C3.1C1./....CB1./........'],
+ ['x6,l8','4..44..4/...44.../1.4..4.1/...11.../...11.../1.4..4.1/...44.../4..44..4'],
+ ['i20,m1','.6f66f../.6*..f../*f*5.f**/.6.5.6../.6...6../*ff16f**/..*..*../..*..*..'],
+ ['B4,A4,C4','.......4/......24/......2B/......2C/......../......../.2AB..../AC22....'],
+ ['b2,s600','O7....O7/......../......../444..444/7......7/......../......../........',14],
+ ['m1,l8','......../6..66..6/..7777../......../......../......../..6666../........'],
+ ['i13,c8','X......X/.X.*..X./..***.../.*****../5.g**X.5/...gX.../..X..X../........'],
+ ['b2,l8','55....55/55....O5/55....55/......../......../...77.../.77777O./..7777..',16],
+ ['A10','......../......../..2A..../..A22.../...A.A1./....A1A./....111./........'],
+ ['i20,c6','......../X5eX.*../Xeee*bb./5eee*b*X/55ee*bXX/.1.**1../......../........'],
+ ['c8,m1','XX....XX/2X....XX/......../......../5......X/......../......../...11...'],
+ ['i16,l8','7......7/.7....7./..****../..*gg*../7.****.7/.7*bb*7./..7..7../...77...'],
+ ['i12,m1','aa1..1aa/a11..11a/......../......../......../......../*......*/**....**'],
+ ['x6,s2400','33....33/33....33/......../......../......../......../..3333../..3..3..'],
+ ['b4,C4','333..333/......../......../......../......../......../O2....2O/3O3..3O3',14],
+ ['A8,l8','......../.6....6./666..666/66A..A66/A......A/111..111/..A..A../........'],
+ ['i24,m2','66....66/6f****f6/.*6666*./.*6**6*./.*.**.*./.f....f./.*ffff*./..6666..'],
+ ['l12','......../......../......../......../......../3......3/3.7..7.3/377..773'],
+ ['b2,c6','......../22....X2/XO....X2/2......2/......../XO5..5X5/.5....X./........',12],
+ ['b4,l10','......../O7....7O/......../777..777/......../......../4O4..4O4/........',8],
+ ['c6,C12','..CC77../..C..C../......../..XX2X../..X2XX../......../......../........'],
+ ['b3,s2400','......../......../......../55....55/.OO2225./..2O22../...22.../........',9],
+ ['i16,s1000','......../......../********/.....111/......33/***a***c/...13.../...133..'],
+ ['i16,l14','......../.**..**./.**..**./......../......../7g*..*g7/7gg..gg7/777..777'],
+ ['C6,i16','......../......../********/......../5......5/ee****ee/5C.CC.C5/..6666..'],
+ ['c8','X.X..X.X/......../4......4/......../......../X......X/......../4.X..X.4'],
+ ['c6,B14','22....2B/2X....22/..22BX../..B..B../2X....22/......../..X..2../..XX22..'],
+ ['c8,l8','6X....6X/66....XX/..6666../...X6.../......../......../..6..X../..X6X6..'],
+ ['i16,m1','..3333../3cc..cc3/.**..**./......../......../.**..**./.*c33c*./........'],
+ ['B6,s1000','3......B/......../....B.../..11B.../...1B1../...B..../......../3......B'],
+ ['x7,s2400','.66...../6666..../26666.../..66666./...6666./....6..6/...2..../........'],
+ ['m2,l12','.4....4./4..22..4/......../.2....2./.2....2./......../4..22..4/.4....4.'],
+ ['l13','......../......../44....44/......../..7777../......../......../444..444'],
+ ['B17','......../......../4..BB..4/......../......../BB....BB/......../444..444'],
+ ['c10,C12','XX...3X5/XC...X3C/33....../......../......../......33/XCC...33/XXX...X5'],
+ ['i13,c4','......../..X*3.../..c*cX2./.cc***../..***33./.2Xc.3../...3.X../........'],
+ ['i12,s3000','cc3333c*/c.333.3*/3.333.3./.33333../...3..../...3..../*.222..*/**....**'],
+ ['C7,A7','...6..../...6..../..666.../..6A6.../.C6A66../.6566C../..666.../........'],
+ ['i16,l10','.....1../.*b..a*./1ab..bb./......../......../.bb..ba1/.*a..b*./..1.....'],
+ ['B17','..3BB3../..3333../..3BB3../..B44B../......../......../......../........'],
+ ['s1100','......../....77../....77../.....76./.77..66./.777666./...666../........'],
+ ['B14,i16','66....66/6f*..*f6/.*d..d*./..44B4../4B....44/.**..**./.**..**./..1BB1..'],
+ ['x4,l12','......../......../......../..6666../......../......../..3333../111..111'],
+ ['b2,s600','......../......../...O455./..4445../..5444../.554O.../......../........',14],
+ ['c12,s900','......../.....XX./.....XX./......XX/......../.XX...../.XXX..../...X....'],
+ ['C8,l8','....C.../..17C7../.1.7C.../.77.C.../1777..../.7....../......../........'],
+ ['b4,c6','XO....OX/X2....2X/..X..X../...OO.../2......2/......../..2..2../........',14],
+ ['x5,l8','.2....../2222.666/.222.666/.22.66../...6..../.666..../.66...../.66.....'],
+ ['c12,m1','......../..X1X.../..41XXX./.X4..1X./.X1..4X./.144XX../...4X1../........'],
+ ['B4,A4,C4','..A11A2./...CC1../....1.../......../......../...1..../..1BB.../.21111..'],
+ ['i16,s2000','.55..55./..4..4../e******e/......../......../e******e/..4..4../.55..55.'],
+ ['i12,c8','**33..**/*.3X2X.*/..X3..../3..3X33./.33X3XX./.3333X../*......*/**....**'],
+ ['C6,m1','......../......../...55.../...5C.../...C5.../.5CC555./..5..5../........'],
+ ['l8','...7...5/..7...5./.7....../7......./.......3/......3./.5...3../5...3...'],
+ ['b2,l10','......../......../..555.../...555../..5OO.../...555../......../........',16],
+ ['A4,B4,C4','....2.../....C2../2B2222B./2A22.2A2/....22../....C.../......../........'],
+ ['c8,m2','......../......../..XX33../......../......../X..3X..3/55X..X55/..X5X5..'],
+ ['C8,i20','......../3.*..*.C/.g****g./.c****c./.C****3./.7.**.C./3......C/........'],
+ ['b3','...1..../...1..../...O..../.....111/11O...../....O.../....1.../....1...',14],
+ ['B8,l8','B2....22/B2....BB/......../..2..2../......../2......B/......../..222B..'],
+ ['m1,l6','......../......../..4444../......../4..44..4/444..444/444..444/........'],
+ ['C6,A6,B6','3......3/....B5../.C..3.../.A3...../.....3A./...3..C./..5B..../3......3'],
+ ['i16','......../..4444../**dddd**/...44.../......../********/.6....6./.666666.'],
+ ['b4,c4','1X....X1/1O....O1/...OO.../..X..X../1......1/1......1/......../........',16],
+ ['C6,i16','..666C../..CC6C../..****../..bbbb../..*bb*../..****../......../........'],
+ ['c12,m1','...5X.../..5XX5../..X55X../X..5X..X/X4....XX/X......4/......../........'],
+ ['b2,C12','..1OO.../..111.../..333.../..111.../1111111./......../......../........',9],
+ ['s1700','55....55/55....55/...66.../......../.6....6./.6....6./..2222../...22...'],
+ ['C14,s1200','......../......../5CC..C55/5..55..5/......../55C..CC5/......../........'],
+ ['b3,C4','......../......../......../..55O5../.55OO55./...66.../......../........',14],
+ ['m1,l6','...4444./...44.44/...4444./4..44.../44.4444./.44444../..4..4../........'],
+ ['x6,l14','...77.../..2..2../.22..22./7......7/7......7/.22..22./..2..2../...77...'],
+ ['A8,l10','......../..A5A5../......../66A..666/......../......../5..5A..5/5..AA..5'],
+ ['B4,C4','..CB66../......../......../......../6..6C..6/77....77/......../77....7B'],
+ ['A5,B5,C5','AC7..7CA/......../6B....B6/......../......../6......6/......../........'],
+ ['c6,C6','......X./CXC...X./......3./......../......../.C....../.X...XC3/.X......'],
+ ['c10,s2500','..X...1./XXX...X./......11/...X5.../...55.../1X....../.X...5X5/.X...5..'],
+ ['s1500','2..22..2/......../......../......../..5555../......../555..555/........'],
+ ['c6,C6','.4....4./C......C/......../...CC.../...XX.../......../X......X/.X....X.'],
+ ['A13','......../55....55/......../..1AA1../......../......../5..55..5/5..AA..5'],
+ ['i13,l10','.7777.../7..g7.../7.**f6../7g***f66/77f**..6/..6f..../...6..../...66...'],
+ ['m2,l16','.....22./....22../...2..../.332..../3323..../3.33..../.333..../........'],
+ ['A3,B3','......../A..BB..A/..6666../77....77/......../666..666/......../........'],
+ ['l14','.46..64./.4....4./......../...44.../...44.../......../.4....4./.46..64.'],
+ ['c10,s2300','7X....7X/7X....XX/7X....XX/X......X/......../......../......../........'],
+ ['i16,s1000','......../777..777/..****../..****../44d**d44/..****../......../444..444'],
+ ['b3,B6','..77..../...O..../7.77...4/777...44/......44/......../...OO.../..444...',9],
+ ['i24,c6','.444...X/.******2/.*....*2/.*.**.*X/2*.**.*./2*....*./X******./2...XXX.'],
+ ['i12','*.f6f6*./.*.*.*.*/a.*1a.*1/11....11/......../......../1......1/........'],
+ ['x4,l14','......../3..33..3/11....11/3......3/......../333..333/......../........'],
+ ['b3,i20','222..O22/..*..*../.******./2b****b2/1O****O1/...**.../......../........',14],
+ ['A7,C7','.4.33.4./4......4/..C..C../A......A/C......C/..5..5../A......A/.4.33.4.'],
+ ['C8,m1','......../..3CC.../......3./.3....2./.2....3./.3....../...CC3../........'],
+ ['C8,s1000','......../.C..66C./.6....../.6....../......6./......6./.C66..C./........'],
+ ['x4','6......2/.6....2./..6..2../...22.../...22.../..6..4../.6....4./6......4'],
+ ['b3,l10','6O55..../66O...../56O6..../5.6...../......../......../......../........',16],
+ ['i16,m1','.2....2./.**..**./2**22**2/..3..3../..3..3../2**22**2/.**..**./.2....2.'],
+ ['b4,s600','......../......../O3....O3/3......3/......../......../2O....2O/3......3',14],
+ ['c12,l14','2X....X2/XX....X2/......../......../......../X1X..X1X/.XX..1X./........'],
+ ['c12','....X6.X/....XX.X/.......X/.......X/X6....../XX....../......../1XX1....'],
+ ['c10,m1','......../.....X../.4XX.X../.....X../..4...../..X.XXX./..X...../........'],
+ ['i20,s1000','...5..../..55..../..11115./..1..155/551**1../.5aaaa../.***ee*./****e***'],
+ ['B5,A3,C3','55....C5/......../......../B3A..33A/..5B5C../......../......../........'],
+ ['m1,l8','2......2/..2..2../.27..72./......../......../.27..72./..2..2../2......2'],
+ ['B14,l10','26.22.6B/B2....B6/......../2......2/2......2/......../B2....B6/26.22.6B'],
+ ['i16,m1','11....11/......../********/777..777/......../********/......../..7777..'],
+ ['m2,l14','......../......../.6....6./.6....6./.6....6./.6....6./.66..66./..6..6..'],
+ ['b2,B6','.5.55.5./55....O5/......../5......5/5......5/......../5O....55/.5.55.5.',12],
+ ['C6,m1','.22C12C./...11.../..CC11../..1111../......../......../......../........'],
+ ['m1,l6','..332.../..322.../......33/22....23/32....22/33....../...223../...233..'],
+ ['x7,s1600','44....44/......../4..44..4/......../666..666/..6666../......../........'],
+ ['i16,l18','f6....6f/6f....f6/..*22*../..2**2../2..**..2/.2*..*2./.*5..5*./*......*'],
+ ['b4,l10','......../..OOOO../22....22/......../......../......../66....66/........',16],
+ ['i16,c6','......../......../********/333..333/X.2222.X/**bbbb**/..XXXX../........'],
+ ['l9','....4.66/....44../....4.../......../444...../.4....../6......./6.......'],
+ ['A12,m1','......../......../...77.../..AA17../..71AA../...77.../......../........'],
+ ['m1,l6','77..55../.77..55./......55/2......5/22....../.2....7./..22..77/5..22..7'],
+ ['b4','......../......../......../.444444./.O7447O./...OO.../......../........',14],
+ ['x5,l8','11....11/11....11/..1..1../..1111../......../11....11/......../..1111..'],
+ ['c10,l8','X6....6X/6X....X6/..6..6../..X..X../XX....6X/.X....6./......../........'],
+ ['b4,c6','......../X......X/......../..OXX3../......../......../......../4OX..XOO',10],
+ ['b3,m1','...5O.../..1..1../55....55/......../......../5O....55/..1..1../...5O...',16],
+ ['b3,i16','77....77/7777OOO./g*a*a*g*/7777777./.7...7../**ggg***/......../........',14],
+ ['i20','......../..*..*../1******1/1a****a1/.5eeee5./..5ee5../......../........'],
+ ['s1700','22....22/22....22/......../..2..2../......../22....22/......../..2222..'],
+ ['c8,B6','......../...BB.../.XXXXXX./...55.../..XBBX../......../......../........'],
+ ['A10,m1','..2..2../..2662../22....22/.6....6./.6....6./A2....2A/..2662../..A..A..'],
+ ['c8,s1300','66X.XX3./6....X../......../......../......../......../..3....X/.3X3.X6X'],
+ ['B8','2......B/......../......../..1111../B......B/......../......../B..1B..B'],
+ ['B8,s2400','......../BB....5B/......../......../......../......../B3....BB/333..333'],
+ ['B6,i16','......../......../..ffff../..****../..****../B.*ff*.6/B......1/6B....B6'],
+ ['B8,l8','......../...2..6./.6..B.../..6..2../...B..2./.2..B.../..B..6../........'],
+ ['i13,s800','.133..../.13*..../.1ccc.../.acc**../..**c31./...c331./.....31./....331.'],
+ ['i20,l8','111..111/..*..*../.******./.*eeee*./..****../...**.../......../111..111'],
+ ['A5,C5','..7..7../..2..2../......../..7..7../..C..C../......../..2..2../..A..A..'],
+ ['b4,i12','cc....cc/cO....3c/......../......../......../......../e5O..O5e/*e5..Oe*',16],
+ ['C5,B5,A5','3..3..3./B.33B.3./33C3333./.A3333../.A1613../.3C333../......../........']
 ].map(([g,p,bt=0,tr])=>({g:g.split(',').map(x=>[x[0],+x.slice(1)]),p:p.split('/'),bt,tr}));
 const HARD=lv=>lv%5===4;
 const GEMS='ABC',GEMC={A:2,B:6,C:1,X:1,O:0};
@@ -2072,7 +2495,7 @@ function scorePop(pts,x,y,box){
  if(lv>=2&&!lineSpark(lv*4))sparkle(X,Y,lv*6,40*SC*lv);
  if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5)}
  if(lv>=2)SND.coin();
- const sc=$('score');sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
+ const sc=scEl();if(!ptsGoal())sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
 }
 const CBR=['#ff4a4a','#ff9a2e','#ffe14d','#5fe35a','#38d9ff','#4d8bff','#c56cff'];
 function comboLine(c){const t=`Combo x${c}`;let j=0;
@@ -2113,8 +2536,9 @@ function banner(cls,html,y,dur,rw,rc){
 /* every 2,000 points: the score glows, a badge pops under it, sparkles and a buzz */
 function mileFx(v){
  if(!S||SCR!=='play')return;
- const sc=$('score');sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
- const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px'; /* clear of the score while it swells to 1.5x */
+ const sc=scEl();sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
+ /* a level with a points goal shows no score, so no badge with the points either */
+ if(!ptsGoal()){const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px';} /* clear of the score while it swells to 1.5x */
  const s=sc.getBoundingClientRect(),X=s.left+s.width/2,Y=s.top+s.height/2;
  ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);
  [84,88,91,96].forEach((m,i)=>bell(m,i*.07,.1,.5));SND.coin();
@@ -2358,6 +2782,7 @@ function hud(){
  $('bar').parentNode.classList.toggle('gone',m==='classic'&&!easy&&S.score>=PRG.best.classic);
  $('ptxt').innerHTML=`${ic(m==='classic'&&!easy?'crown':'target')}${fmt(S.score)} / ${fmt(Math.max(goal,S.score))}`;
  $('goals').hidden=m!=='level';$('bar').parentNode.hidden=m==='level';
+ const pg=ptsGoal();$('play').classList.toggle('pts',!!pg);$('play').classList.toggle('pts1',!!pg&&LV[S.lv].g.length===1);$('sbar').hidden=!pg;
  if(m==='level'){$('sub').textContent='';drawGoals()}
  else if(m==='daily'){const st=starsFor(S.placed,{par:S.par});$('sub').innerHTML=`${t('moves',{n:S.placed})}<span class="ms">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span>`}
  else $('sub').textContent='';
@@ -2367,12 +2792,15 @@ function hud(){
  else{cb.hidden=true;cb.dataset.h=''}
  countUp();
 }
+/* the points a level asks for, 0 when it asks for none; and what shows the points: the score, or the bar in its place */
+const ptsGoal=()=>{const g=S&&S.mode==='level'&&LV[S.lv].g.find(g=>g[0]==='s');return g?g[1]:0},scEl=()=>$(ptsGoal()?'sbar':'score');
 function drawGoals(){
+ const pg=ptsGoal();if(pg){const b=$('sbar'),ok=S.score>=pg;b.firstElementChild.style.width=Math.min(100,S.score/pg*100)+'%';b.lastElementChild.innerHTML=`${goalIc('s')}${ok?ic('i-check'):fmt(pg)}`;b.setAttribute('aria-label',`${goalTxt('s',pg)}: ${fmt(S.score)}`)}
  const L=LV[S.lv],e=$('goals'),h=L.g.map(([k,n],i)=>{const v=k==='s'?Math.min(n,S.score):S.gp[i],ok=v>=n;
-  return[ok?' ok':'',`${goalIc(k)}<b>${ok?ic('i-check'):`${fmt(v)}<small>/${fmt(n)}</small>`}</b><i style="width:${v/n*100}%"></i>`]});
+  return[(k==='s'?' s':'')+(ok?' ok':''),ok,`${goalIc(k)}<b>${ok?ic('i-check'):`${fmt(v)}<small>/${fmt(n)}</small>`}</b><i style="width:${v/n*100}%"></i>`]});
  e.setAttribute('aria-label',L.g.map(([k,n])=>goalTxt(k,n)).join(', '));
- if(e.children.length!==h.length||+e.dataset.lv!==S.lv){e.dataset.lv=S.lv;e.innerHTML=h.map(([c,x])=>`<span class="gl${c}">${x}</span>`).join('');e._h=h.map(x=>x[1]);return}
- h.forEach(([c,x],i)=>{if(e._h[i]===x)return;const g=e.children[i];if(c&&!g.classList.contains('ok')){g.classList.add('ok');SND.star(1)}g.innerHTML=x;e._h[i]=x});
+ if(e.children.length!==h.length||+e.dataset.lv!==S.lv){e.dataset.lv=S.lv;e.innerHTML=h.map(([c,,x])=>`<span class="gl${c}">${x}</span>`).join('');e._h=h.map(x=>x[2]);return}
+ h.forEach(([,ok,x],i)=>{if(e._h[i]===x)return;const g=e.children[i];if(ok&&!g.classList.contains('ok')){g.classList.add('ok');SND.star(1)}g.innerHTML=x;e._h[i]=x});
 }
 function htime(){const s=Math.max(0,Math.ceil(S.left)),e=$('timer');e.querySelector('b').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;e.classList.toggle('low',s<=20);$('pmas')?.classList.toggle('low',s<=20&&S.phase==='play')}
 let cuR=0,cuN=0;
@@ -2780,15 +3208,22 @@ const JP=Array.from({length:PN},(_,i)=>{
  const c=i%PC,r=i/PC|0,x=c*PW,y=r*PH,X=x+PW,Y=y+PH,v=k=>k<1||k>=PC?0:(k+r)%2?1:-1,h=r0=>r0===1?(c%2?1:-1):0;
  return`M${x} ${y}${jside(x,y,X,y,0,h(r))}${jside(X,y,X,Y,v(c+1),0)}${jside(X,Y,x,Y,0,h(r+1))}${jside(x,Y,x,y,v(c),0)}Z`;
 });
+/* the cuts between the pieces, each one once: its line and the two pieces beside it */
+const CUTS=JP.flatMap((_,i)=>{
+ const c=i%PC,r=i/PC|0,X=c*PW+PW,y=r*PH,o=[];
+ if(c<PC-1)o.push([`M${X} ${y}${jside(X,y,X,y+PH,(c+1+r)%2?1:-1,0)}`,i,i+1]);
+ if(i+PC<PN)o.push([`M${X} ${y+PH}${jside(X,y+PH,X-PW,y+PH,0,c%2?1:-1)}`,i,i+PC]);
+ return o;
+});
 /* what the Collection shows: 0 the shelf, 1 the picture being put together, 2 the eight of set VS put together into one */
 let jid=0,VW=0,VS=0;
 const jimg=(i,x='')=>`<image href="${art(AL.o[i])}" width="500" height="300"${x}/>`;
-/* the picture at place i: its line drawing, the outlines still empty, the pieces in place; nw = the piece that has just gone in */
+/* the picture at place i: its line drawing, the cuts still open, the pieces in place; nw = the piece that has just gone in */
 function picSVG(i,nw=-1){
  const d=AL.d[i],id='jc'+ ++jid,on=JP.filter((_,p)=>d>>p&1);
  return`<svg class="jig" viewBox="0 0 500 300" role="img" aria-label="${t('picN',{n:i+1})} ${bits(d)}/${PN}">`+
   (picFull(i)?jimg(i):`${jimg(i).replace(art(AL.o[i]),ink(AL.o[i]))}${on.length?`<clipPath id="${id}">${on.map(p=>`<path d="${p}"/>`).join('')}</clipPath>${jimg(i,` clip-path="url(#${id})"`)}`:''}`+
-   JP.map((p,k)=>d>>k&1?'':`<path class="slot0" d="${p}"/>`).join('')+on.map(p=>`<path class="seam" d="${p}"/>`).join(''))+
+   CUTS.map(([p,a,b])=>`<path class="${d>>a&d>>b&1?'seam':'slot0'}" d="${p}"/>`).join(''))+
   (nw<0?'':`<path class="new" d="${JP[nw]}"/>`)+`</svg>`;
 }
 /* piece p (0-7) of the picture at place i, alone; its box is the piece's cell with KN all round for the knobs */
@@ -2880,17 +3315,20 @@ function mini(L){
   else put(pal()[ch<='7'?ch-1:ch.charCodeAt(0)-97],sq)}));
  return`<svg class="mini" viewBox="0 0 8 8" aria-hidden="true">${Object.entries(by).map(([c,d])=>`<path fill="${c}" d="${d}"/>`).join('')}</svg>`;
 }
-/* the levels screen: page LP of the list, LPG levels to a page. It opens on the page of the level left half-way, or of the next one to win.
+/* the levels screen: page LP of the list, LPG levels to a page, HPG pages to each tab of a hundred. It opens on the page of the level left half-way, or of the next one to win.
    A level's card: its number, its board and what it asks for; a green tick once it is won, only a lock while it is closed */
-const LPG=25;let LP=0;
+const LPG=25,HPG=4;let LP=0;
 function renderLevels(){
- $('lpcs').textContent=`${cleared()}/${LV.length}`;
  $('lalb').innerHTML=`${ic('i-pic')}<span>${t('album')}<small>${albSub()}</small></span>${looseN()?`<b class="bdg">${looseN()}</b>`:''}`;
  const cur=LV.findIndex((_,i)=>!pcGot(i));
- $('lvtabs').innerHTML=Array.from({length:Math.ceil(LV.length/LPG)},(_,p)=>{const a=p*LPG,b=Math.min(LV.length,a+LPG),all=LV.slice(a,b).every((_,k)=>pcGot(a+k));
-  return`<button class="${p===LP?'on':cur>=a&&cur<b?'here':''}" data-act="lvp" data-k="${p}" aria-pressed="${p===LP}" aria-label="${t('levels')} ${a+1}–${b}">${all?ic('i-check'):''}${a+1}–${b}</button>`}).join('');
+ /* a tab for levels a+1 to b: green tick when all are won (green number in the row of hundreds), a dot when the next level to win is in there and the tab is not open */
+ const tab=(a,b,on,p,ok=LV.slice(a,b).every((_,k)=>pcGot(a+k)))=>`<button class="${on?'on':cur>=a&&cur<b?'here':ok?'ok':''}" data-act="lvp" data-k="${p}" aria-pressed="${on}" aria-label="${t('levels')} ${a+1}–${b}">${ok?ic('i-check'):''}${a+1}–${b}</button>`;
+ /* only what the player has got to is listed: a page's tab once its first level is open, the row of hundreds from level 101 on, no tabs at all before level 26 */
+ let end=LV.length;while(end>1&&!pcGot(end-1)&&!pcGot(end-2))end--;
+ const H=LPG*HPG,h0=LP/HPG|0,cp=cur<0?-1:cur/LPG|0,row=(n,f)=>Array.from({length:Math.max(0,n)},(_,k)=>f(k)).join('');
+ $('lvtabs').innerHTML=(end>H?`<div class="hn">${row(Math.ceil(end/H),h=>tab(h*H,h*H+H,h===h0,h===h0?LP:(cp/HPG|0)===h&&cp>=0?cp:h*HPG))}</div>`:'')+(end>LPG?`<div>${row(Math.min(HPG,Math.ceil(end/LPG)-h0*HPG),k=>{const p=h0*HPG+k;return tab(p*LPG,p*LPG+LPG,p===LP,p)})}</div>`:'');
  $('lvgrid').innerHTML=LV.slice(LP*LPG,(LP+1)*LPG).map((L,k)=>{const i=LP*LPG+k,got=pcGot(i),open=got||i===0||pcGot(i-1);
-  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh">${i+1}</span>${open?`${mini(L)}<span class="lvg">${L.g.map(([k])=>goalIc(k)).join('')}</span>`:'<svg class="lk"><use href="#i-lock"/></svg>'}${got?'<svg class="dn"><use href="#i-check"/></svg>':''}</button>`}).join('');
+  return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh${i>98?' n3':''}">${i+1}</span>${open?`${mini(L)}<span class="lvg">${L.g.map(([k])=>goalIc(k)).join('')}</span>`:'<svg class="lk"><use href="#i-lock"/></svg>'}${got?'<svg class="dn"><use href="#i-check"/></svg>':''}</button>`}).join('');
 }
 function renderPlay(anim){mood();drawBoard();drawTray(anim);hud()}
 function rerender(){if(SCR==='home')renderHome();else if(SCR==='levels')renderLevels();else if(SCR==='album')renderAlbum();else if(S){drawBoard();drawTray(false);hud();wpk()}}
