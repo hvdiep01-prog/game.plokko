@@ -167,15 +167,13 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 
 /* levels */
 .ttl{margin:0;font:800 32px/1 var(--f)}
-.lvs{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 2px;flex:none}
-.lvs .pill{height:48px;font-size:19px;padding:0 14px 0 9px}
-.lvs .big{flex:1;min-width:0;min-height:58px;padding:5px 12px;gap:10px;font-size:21px}
-.lvs .big>svg{width:32px;height:32px}
-.lvs .big small{font-size:13px}
+/* the way to the Collection, at the foot of the levels screen */
+#lalb{flex:none;margin:auto 0 8px;min-height:62px;padding:6px 16px}
 .big.v{--b1:#ffb36a;--b2:#f4702a;--b3:#9a3a0c;--bt:#fff}
 .bdg{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:#e5233d;color:#fff;font:800 18px/1 var(--f);box-shadow:0 0 0 3px #fff}
-/* the list shows LPG levels at a time, all on one screen; the tabs above it turn the page. The side padding leaves room for the glow of the current level */
-.lvtabs{width:100%;margin-top:10px;padding:5px;border-radius:18px;background:#00000038}
+/* the list shows LPG levels at a time, all on one screen; the tabs above it turn the page, and are there only once there is a second page to go to. The side padding leaves room for the glow of the current level */
+.lvtabs:empty{display:none}
+.lvtabs{flex:none;width:100%;margin-top:10px;padding:5px;border-radius:18px;background:#00000038}
 .lvtabs>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
 .lvtabs button{position:relative;height:36px;border-radius:13px;font:800 16px/1 var(--f);color:var(--ink2);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:2px}
 .lvtabs svg{flex:none;width:15px;height:15px;color:#7be07a}
@@ -188,7 +186,7 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 .lvtabs .hn .ok{color:#7be07a}
 .lvtabs .hn .on{background:none;box-shadow:none;color:var(--acc)}
 .lvtabs .hn .on::before{content:'';position:absolute;left:12px;right:12px;bottom:-6px;height:3px;border-radius:2px;background:var(--acc)}
-#lvgrid{width:calc(100% + 12px);flex:1;min-height:0;max-height:614px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:9px 7px;margin-top:4px;padding:8px 6px}
+#lvgrid{width:calc(100% + 12px);flex:1;min-height:0;max-height:660px;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:9px 7px;margin-top:4px;padding:8px 6px}
 .lvc{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:20px minmax(0,1fr) 17px;justify-items:center;align-items:center;gap:4px;padding:6px 4px 7px;border-radius:16px;background:linear-gradient(var(--pn1),var(--pn2));border:2.5px solid var(--pnb);box-shadow:0 4px 0 #0000003a;color:var(--ink);transition:transform .12s}
 .lvh{font:800 19px/1 var(--f)}
 .lvh.n3{font-size:17px;letter-spacing:-.3px}
@@ -284,6 +282,21 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 #play .info:has(#goals:not([hidden])){height:36px;margin-top:5px}
 #stage #play:has(#goals:not([hidden])) .srow{height:84px}
 #play:has(#goals:not([hidden])) .mid{padding-top:8px}
+/* a level that asks for points: no score, but a bar in its place that fills up to the points asked for; the other goals keep their chips below.
+   A level that asks for points alone has no chips: their room goes to the bar, so the board stays where it is */
+#sbar{flex:none;width:100%;height:38px;padding:0;color:#fff;background:#00000047;--bs:1.05}
+#sbar[hidden]{display:none}
+#sbar i{border-radius:0;background:linear-gradient(#a5e83a,#58b81c)}
+#sbar span{justify-content:space-between;padding:0 14px 0 6px;font-size:21px}
+#sbar span svg{width:28px;height:28px}
+#sbar.bump,#sbar.mile{animation:bump .4s}
+#play.pts #score,#goals .gl.s{display:none}
+#play.pts1 .info{display:none}
+#stage #play.pts1:has(#goals:not([hidden])) .srow{height:125px}
+body.vmode #play.pts1 .info{display:flex}
+body.vmode #play #sbar:not([hidden]){display:block;width:132px;height:28px}
+body.vmode #stage #play:has(#goals:not([hidden])) .srow{height:42px}
+body.vmode #sbar span{font-size:16px}body.vmode #sbar span svg{width:20px;height:20px}
 .toast.lvt .how{margin-top:9px;font-size:14.500px}
 .gfly{position:absolute;left:0;top:0;width:32px;height:32px}
 .gfly svg{width:32px;height:32px;filter:drop-shadow(2px 3px 0 #0000004d)}
@@ -1013,9 +1026,9 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
   </section>
   <section id="levels" class="scr" hidden>
    <div class="top"><button class="ib" data-act="back" data-tl="home"><svg><use href="#i-back"/></svg></button><h1 class="ttl" data-t="levels">Levels</h1><i class="ibsp" aria-hidden="true"></i></div>
-   <div class="lvs"><div class="pill"><svg><use href="#flag"/></svg><span id="lpcs">0/100</span></div><button class="big v" data-act="album" id="lalb"></button></div>
    <div class="lvtabs" id="lvtabs"></div>
    <div id="lvgrid"></div>
+   <button class="big v" data-act="album" id="lalb"></button>
   </section>
   <section id="album" class="scr" hidden>
    <div class="top"><button class="ib" data-act="albback" data-tl="levels"><svg><use href="#i-back"/></svg></button><h1 class="ttl" id="alt">Collection</h1><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div>
@@ -1023,7 +1036,7 @@ body[data-world=wood] .b:not(.wb)::before,body[data-world=sand] .b:not(.wb)::bef
   </section>
   <section id="play" class="scr" hidden>
    <div class="top"><button class="ib" data-act="home" data-tl="home" id="hexit"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
-   <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
+   <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><button class="prog" id="sbar" data-act="goals" hidden><i></i><span></span></button><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
    <div class="info"><div class="prog"><i id="bar"></i><span id="ptxt"></span></div><button class="gls" id="goals" data-act="goals" hidden></button><div id="timer" hidden><svg><use href="#i-clock"/></svg><b>2:00</b></div></div>
    <div class="mid" id="mid"><div class="frame" id="frame"><div class="lights" id="lights" aria-hidden="true"></div><div id="board"></div></div><div class="tray" id="tray"></div><div id="wpick" role="radiogroup" hidden></div></div>
    <div id="tut" hidden><div class="tx"><b id="tuT"></b><span id="tuS"></span></div><button id="tuSkip"></button></div>
@@ -2482,7 +2495,7 @@ function scorePop(pts,x,y,box){
  if(lv>=2&&!lineSpark(lv*4))sparkle(X,Y,lv*6,40*SC*lv);
  if(lv>=3){ring(X,Y,110*SC,'#ffd84a',5)}
  if(lv>=2)SND.coin();
- const sc=$('score');sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
+ const sc=scEl();if(!ptsGoal())sc.style.setProperty('--bs',1.08+lv*.08);sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
 }
 const CBR=['#ff4a4a','#ff9a2e','#ffe14d','#5fe35a','#38d9ff','#4d8bff','#c56cff'];
 function comboLine(c){const t=`Combo x${c}`;let j=0;
@@ -2523,8 +2536,9 @@ function banner(cls,html,y,dur,rw,rc){
 /* every 2,000 points: the score glows, a badge pops under it, sparkles and a buzz */
 function mileFx(v){
  if(!S||SCR!=='play')return;
- const sc=$('score');sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
- const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px'; /* clear of the score while it swells to 1.5x */
+ const sc=scEl();sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
+ /* a level with a points goal shows no score, so no badge with the points either */
+ if(!ptsGoal()){const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px';} /* clear of the score while it swells to 1.5x */
  const s=sc.getBoundingClientRect(),X=s.left+s.width/2,Y=s.top+s.height/2;
  ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);
  [84,88,91,96].forEach((m,i)=>bell(m,i*.07,.1,.5));SND.coin();
@@ -2768,6 +2782,7 @@ function hud(){
  $('bar').parentNode.classList.toggle('gone',m==='classic'&&!easy&&S.score>=PRG.best.classic);
  $('ptxt').innerHTML=`${ic(m==='classic'&&!easy?'crown':'target')}${fmt(S.score)} / ${fmt(Math.max(goal,S.score))}`;
  $('goals').hidden=m!=='level';$('bar').parentNode.hidden=m==='level';
+ const pg=ptsGoal();$('play').classList.toggle('pts',!!pg);$('play').classList.toggle('pts1',!!pg&&LV[S.lv].g.length===1);$('sbar').hidden=!pg;
  if(m==='level'){$('sub').textContent='';drawGoals()}
  else if(m==='daily'){const st=starsFor(S.placed,{par:S.par});$('sub').innerHTML=`${t('moves',{n:S.placed})}<span class="ms">${[0,1,2].map(j=>`<svg class="${j<st?'on':''}"><use href="#star"/></svg>`).join('')}</span>`}
  else $('sub').textContent='';
@@ -2777,12 +2792,15 @@ function hud(){
  else{cb.hidden=true;cb.dataset.h=''}
  countUp();
 }
+/* the points a level asks for, 0 when it asks for none; and what shows the points: the score, or the bar in its place */
+const ptsGoal=()=>{const g=S&&S.mode==='level'&&LV[S.lv].g.find(g=>g[0]==='s');return g?g[1]:0},scEl=()=>$(ptsGoal()?'sbar':'score');
 function drawGoals(){
+ const pg=ptsGoal();if(pg){const b=$('sbar'),ok=S.score>=pg;b.firstElementChild.style.width=Math.min(100,S.score/pg*100)+'%';b.lastElementChild.innerHTML=`${goalIc('s')}${ok?ic('i-check'):fmt(pg)}`;b.setAttribute('aria-label',`${goalTxt('s',pg)}: ${fmt(S.score)}`)}
  const L=LV[S.lv],e=$('goals'),h=L.g.map(([k,n],i)=>{const v=k==='s'?Math.min(n,S.score):S.gp[i],ok=v>=n;
-  return[ok?' ok':'',`${goalIc(k)}<b>${ok?ic('i-check'):`${fmt(v)}<small>/${fmt(n)}</small>`}</b><i style="width:${v/n*100}%"></i>`]});
+  return[(k==='s'?' s':'')+(ok?' ok':''),ok,`${goalIc(k)}<b>${ok?ic('i-check'):`${fmt(v)}<small>/${fmt(n)}</small>`}</b><i style="width:${v/n*100}%"></i>`]});
  e.setAttribute('aria-label',L.g.map(([k,n])=>goalTxt(k,n)).join(', '));
- if(e.children.length!==h.length||+e.dataset.lv!==S.lv){e.dataset.lv=S.lv;e.innerHTML=h.map(([c,x])=>`<span class="gl${c}">${x}</span>`).join('');e._h=h.map(x=>x[1]);return}
- h.forEach(([c,x],i)=>{if(e._h[i]===x)return;const g=e.children[i];if(c&&!g.classList.contains('ok')){g.classList.add('ok');SND.star(1)}g.innerHTML=x;e._h[i]=x});
+ if(e.children.length!==h.length||+e.dataset.lv!==S.lv){e.dataset.lv=S.lv;e.innerHTML=h.map(([c,,x])=>`<span class="gl${c}">${x}</span>`).join('');e._h=h.map(x=>x[2]);return}
+ h.forEach(([,ok,x],i)=>{if(e._h[i]===x)return;const g=e.children[i];if(ok&&!g.classList.contains('ok')){g.classList.add('ok');SND.star(1)}g.innerHTML=x;e._h[i]=x});
 }
 function htime(){const s=Math.max(0,Math.ceil(S.left)),e=$('timer');e.querySelector('b').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;e.classList.toggle('low',s<=20);$('pmas')?.classList.toggle('low',s<=20&&S.phase==='play')}
 let cuR=0,cuN=0;
@@ -3294,13 +3312,14 @@ function mini(L){
    A level's card: its number, its board and what it asks for; a green tick once it is won, only a lock while it is closed */
 const LPG=25,HPG=4;let LP=0;
 function renderLevels(){
- $('lpcs').textContent=`${cleared()}/${LV.length}`;
  $('lalb').innerHTML=`${ic('i-pic')}<span>${t('album')}<small>${albSub()}</small></span>${looseN()?`<b class="bdg">${looseN()}</b>`:''}`;
  const cur=LV.findIndex((_,i)=>!pcGot(i));
  /* a tab for levels a+1 to b: green tick when all are won (green number in the row of hundreds), a dot when the next level to win is in there and the tab is not open */
  const tab=(a,b,on,p,ok=LV.slice(a,b).every((_,k)=>pcGot(a+k)))=>`<button class="${on?'on':cur>=a&&cur<b?'here':ok?'ok':''}" data-act="lvp" data-k="${p}" aria-pressed="${on}" aria-label="${t('levels')} ${a+1}–${b}">${ok?ic('i-check'):''}${a+1}–${b}</button>`;
- const end=LV.length,H=LPG*HPG,h0=LP/HPG|0,cp=cur<0?-1:cur/LPG|0;
- $('lvtabs').innerHTML=`<div class="hn">${Array.from({length:Math.ceil(end/H)},(_,h)=>tab(h*H,Math.min(end,h*H+H),h===h0,h===h0?LP:(cp/HPG|0)===h&&cp>=0?cp:h*HPG)).join('')}</div><div>${Array.from({length:HPG},(_,k)=>h0*HPG+k).filter(p=>p*LPG<end).map(p=>tab(p*LPG,Math.min(end,p*LPG+LPG),p===LP,p)).join('')}</div>`;
+ /* only what the player has got to is listed: a page's tab once its first level is open, the row of hundreds from level 101 on, no tabs at all before level 26 */
+ let end=LV.length;while(end>1&&!pcGot(end-1)&&!pcGot(end-2))end--;
+ const H=LPG*HPG,h0=LP/HPG|0,cp=cur<0?-1:cur/LPG|0,row=(n,f)=>Array.from({length:Math.max(0,n)},(_,k)=>f(k)).join('');
+ $('lvtabs').innerHTML=(end>H?`<div class="hn">${row(Math.ceil(end/H),h=>tab(h*H,h*H+H,h===h0,h===h0?LP:(cp/HPG|0)===h&&cp>=0?cp:h*HPG))}</div>`:'')+(end>LPG?`<div>${row(Math.min(HPG,Math.ceil(end/LPG)-h0*HPG),k=>{const p=h0*HPG+k;return tab(p*LPG,p*LPG+LPG,p===LP,p)})}</div>`:'');
  $('lvgrid').innerHTML=LV.slice(LP*LPG,(LP+1)*LPG).map((L,k)=>{const i=LP*LPG+k,got=pcGot(i),open=got||i===0||pcGot(i-1);
   return`<button class="lvc${open?'':' lock'}${i===cur&&open?' cur':''}" data-act="${open?'lv':'locked'}" data-k="${i}" aria-label="${t('level')} ${i+1}: ${L.g.map(([k,n])=>goalTxt(k,n)).join(', ')}"><span class="lvh${i>98?' n3':''}">${i+1}</span>${open?`${mini(L)}<span class="lvg">${L.g.map(([k])=>goalIc(k)).join('')}</span>`:'<svg class="lk"><use href="#i-lock"/></svg>'}${got?'<svg class="dn"><use href="#i-check"/></svg>':''}</button>`}).join('');
 }
