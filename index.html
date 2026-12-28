@@ -4663,7 +4663,7 @@ const TRK=()=>TRACKS[SET.track]||TRACKS.world;
    Kept only in this browser (IndexedDB), played in order and looped. If storage is not available they last until the game is closed. */
 const MY={list:[],i:0,mem:new Map(),ready:0,on:0,el:null,node:null,g:null,url:'',cur:-1,bad:0,err:0,tmp:0,unl:0};
 const MYV=.6; /* songs are mastered loud: keep them a little under the game sounds */
-const MUSV=1.9; /* loudness of the built-in music */
+const MUSV=1.2; /* loudness of the built-in music */
 const useMine=()=>SET.track==='mine'&&MY.list.length>0;
 const musIdle=()=>!MSQ.iv&&!MY.on;
 const curTrk=()=>SET.track==='mine'&&(MY.list.length||!MY.ready)?'mine':(TRACKS[SET.track]?SET.track:'world');
