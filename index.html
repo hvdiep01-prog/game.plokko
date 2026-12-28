@@ -2103,16 +2103,15 @@ const tw4=(x,y,R,f=W,k='')=>star(x,y,R,f,k?st(k,1.5):'',.3,4);
  const pile=(t,u,L)=>L.slice(0,Math.round(1+(L.length-1)*Math.min(1,t))).map(([x,y],j)=>coin(x,y+(t<1?0:sin(u*6.283+j)*1.1))).join('');
  /* the horns */
  const horn=k=>mr(p('M4 15.5C3 9 4 5 7 1.5C9.500 6 13.5 7.5 17 8C15 12.5 9.5 15 4 15.5Z',k,O)),hn=horn('#fff3d6');
- /* the greedy one's mouth, with a banknote for a tongue, y: how far it is out */
- const gr='M10.500 32Q24 36.5 37.5 32C37.500 38 32 41 24 41S10.500 38 10.5 32Z';
- const note=y=>cp('g',gr,p(gr,'#7a1020')+p('M9 29H39V34.200Q24 38.8 9 34.2Z',W,st(N,1.4)))+p(gr,'none',O)+cp('n','M14 33.5H34V48H14Z',g(`translate(0 ${f1(y)})`,p('M17.500 20H30.500V44.500Q27 42.8 24 44.5T17.500 44.5Z','#43b857',O)+c(24,39,2.5,'#d6f7c9',st('#12702f',1.2))+l('M20 36.5V37.500M28 41V42M20 28V29M28 32V33','#12702f',1.5)+l('M17.500 34.5H30.500',N,2)));
+ /* the greedy one licks its lips, k: where the tongue is, from the left corner of the smile (0) to the right (1) */
+ const lick=k=>{const o=1-k,x=12*o*o+48*o*k+36*k*k,y=34*o*o+84*o*k+33*k*k,a=Math.atan2(16*o-18*k,24)*57.3;return l('M12 34Q24 42 36 33',N,2.9)+g(`translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})`,p('M-5.7 0C-6.5 9.5 6.5 9.5 5.7 0Z','#ff6f86',O)+l('M0 .8V4','#c92f55',1.5)+l('M-7 0H7',N,2.9))};
  /* the angry one's mouth: shut and pulled down, two tusks up; then a roar, o: how wide */
  const ro='M11.500 41C10.500 34 16 31 24 31S37.500 34 36.5 41C36 44 12 44 11.5 41Z';
  const jaw=o=>o<=0?mr(p('M12.800 39.3L14.500 31.2L20.300 36.7Z',W,st(N,1.9)))+l('M11.500 41.8Q14.500 36.4 24 36.4T36.500 41.8',N,3):at(24,31,1,o,0,cp('g',ro,p(ro,'#7a1020')+p('M10 29H38V34.300Q24 32.3 10 34.3Z',W,st(N,1.5))+e(24,43.5,5.5,4,'#ff6f86',st(N,1.3)))+p(ro,'none',O))+mr(p(`M12.800 ${f1(31+11.5*o)}L14.800 ${f1(31+1.5*o)}L20.300 ${f1(31+12*o)}Z`,W,st(N,1.9)));
  /* t: how far each has given in; u: the round after that */
  const T=[(t,u)=>{const a=M(q[0],'#d3121f',t*.6);return tb(a)+wh(hn+lids(14.5,33.5,22.5,6.8,a,1.2,2.5,.62)+jaw(t<1?t<.35?0:lp(.6,1,bk(sg(t,.35,.6))):1+.05*sin(u*25.133))+flame(t<1?bk(sg(t,.05,.45)):1+.08*sin(u*12.566),t<=0?0:1.3*sin((t<1?t*3:u*2)*6.283)))},
    (t,u)=>{const n=chew(t),o=ch(t);return tb(q[1])+wh(hn+eyes(n>2?3:0,14,34,21,1.4,N)+(n<3?p(`M11 30.5Q24 34 37 30.5Q36 ${f1(43+o)} 24 ${f1(43+o)}T11 30.5Z`,'#7a1420',O)+e(24,40.5,6,2.5,'#ff6f86'):l('M14 32Q24 41 34 32',N,2.6)+p('M26 36.5Q32 35 32.5 32.5Q36.500 38 32.5 41Q27 42.5 26 36.5Z','#ff6f86',O))+(n<3?meat(n,0,37-1.5*o):''))},
-   (t,u)=>tb(q[2])+wh(hn+[14,34].map(x=>c(x,21.5,7.2,W,O)+l(`M${x+2.9} 18.7C${x+1.3} 16.8 ${x-3} 17 ${x-3} 19.7S${x+3} 21.2 ${x+3} 23.7S${x-1.5} 26.5 ${x-3.2} 24.5M${x} 15.9V27.100`,'#12803a',2)).join('')+note(t<=0?0:t<1?-6*abs(sin(t*9.425)):-5*abs(sin(u*6.283)))+(t>0?pile(t,u,[[41,42.5],[7,42.5],[13.5,44.5],[34.5,44.5],[39.5,35],[8.5,35]]):'')),
+   (t,u)=>tb(q[2])+wh(hn+[14,34].map(x=>c(x,21.5,7.2,W,O)+l(`M${x+2.9} 18.7C${x+1.3} 16.8 ${x-3} 17 ${x-3} 19.7S${x+3} 21.2 ${x+3} 23.7S${x-1.5} 26.5 ${x-3.2} 24.5M${x} 15.9V27.100`,'#12803a',2)).join('')+(t>0?pile(t,u,[[41.5,42.5],[6.5,42.5],[33,46],[15,46],[43,33.5],[5,33.5]]):'')+lick(t<=0?.76:.5+.26*Math.cos(t<1?t*12.566:u*6.283))),
    (t,u)=>{const x=t<=0?2.8:t<1?sin(t*9)*3.2:u<.5?3.2:-3.2,a=M(q[3],'#1f9a4a',t*.6);return tb(a)+wh(hn+lids(14.5,33.5,23,6.8,a,x,-1.2,.55)+l('M13 38.5Q17 33 21.5 36T29 36.5T35.500 34.5',N,2.7)+l('M8.500 13.5',N))},
    (t,u)=>{const b=t<1?sg(t,.2,.95):.75+.25*sin(u*6.283);return tb(q[4])+wh(hn+l('M8 23Q14 28.5 20 23M28 23Q34 28.5 40 23',N,3)+e(24,35.5,4.5,3.5+1.5*b,'#7a1430',O)+p('M20.500 38C19.500 43 24 44 24 39.5Z','#d8f6ff',S)+(t>0?c(32,32,.6+7*b,'#d8f6ff',st('#1d4a86',1.6)+' fill-opacity=".85"'):'')+(t<=0?zz(22.5,8.5,1.1)+zz(27.5,16,.7):[0,.33,.66].map(o=>{const v=((t<1?t*1.5:u)+o)%1;return zz(lp(27,23,v)+1.5*sin(v*6.283),lp(29,5,v),.55+.6*v)}).join('')))},
    /* one brow up and one corner of the mouth: then the horns turn to gold and the teeth show, with a glint */
