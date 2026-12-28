@@ -208,8 +208,8 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 .apn{border-radius:22px;background:linear-gradient(var(--pn1),var(--pn2));border:3px solid var(--pnb);box-shadow:0 5px 0 #0000003a;color:var(--ink)}
 .apic{width:100%;flex:none;padding:7px}
 .jig{display:block;width:100%;height:auto;border-radius:13px;overflow:hidden;background:#231c47}
-.jig .slot0{fill:none;stroke:#7b3ff2;stroke-width:1.800;stroke-dasharray:7 5;opacity:.75}
-.jig .seam{fill:none;stroke:#fff;stroke-width:1.500;opacity:.5}
+.jig .slot0{fill:none;stroke:#f2542d;stroke-width:2.200;stroke-dasharray:7 5}
+.jig .seam{fill:none;stroke:#fff;stroke-width:1.500;opacity:.75}
 .jig .new{fill:#fff;animation:jnew .7s both}
 @keyframes jnew{from{opacity:.85}to{opacity:0}}
 .jpc{display:block;overflow:visible}
@@ -3208,15 +3208,22 @@ const JP=Array.from({length:PN},(_,i)=>{
  const c=i%PC,r=i/PC|0,x=c*PW,y=r*PH,X=x+PW,Y=y+PH,v=k=>k<1||k>=PC?0:(k+r)%2?1:-1,h=r0=>r0===1?(c%2?1:-1):0;
  return`M${x} ${y}${jside(x,y,X,y,0,h(r))}${jside(X,y,X,Y,v(c+1),0)}${jside(X,Y,x,Y,0,h(r+1))}${jside(x,Y,x,y,v(c),0)}Z`;
 });
+/* the cuts between the pieces, each one once: its line and the two pieces beside it */
+const CUTS=JP.flatMap((_,i)=>{
+ const c=i%PC,r=i/PC|0,X=c*PW+PW,y=r*PH,o=[];
+ if(c<PC-1)o.push([`M${X} ${y}${jside(X,y,X,y+PH,(c+1+r)%2?1:-1,0)}`,i,i+1]);
+ if(i+PC<PN)o.push([`M${X} ${y+PH}${jside(X,y+PH,X-PW,y+PH,0,c%2?1:-1)}`,i,i+PC]);
+ return o;
+});
 /* what the Collection shows: 0 the shelf, 1 the picture being put together, 2 the eight of set VS put together into one */
 let jid=0,VW=0,VS=0;
 const jimg=(i,x='')=>`<image href="${art(AL.o[i])}" width="500" height="300"${x}/>`;
-/* the picture at place i: its line drawing, the outlines still empty, the pieces in place; nw = the piece that has just gone in */
+/* the picture at place i: its line drawing, the cuts still open, the pieces in place; nw = the piece that has just gone in */
 function picSVG(i,nw=-1){
  const d=AL.d[i],id='jc'+ ++jid,on=JP.filter((_,p)=>d>>p&1);
  return`<svg class="jig" viewBox="0 0 500 300" role="img" aria-label="${t('picN',{n:i+1})} ${bits(d)}/${PN}">`+
   (picFull(i)?jimg(i):`${jimg(i).replace(art(AL.o[i]),ink(AL.o[i]))}${on.length?`<clipPath id="${id}">${on.map(p=>`<path d="${p}"/>`).join('')}</clipPath>${jimg(i,` clip-path="url(#${id})"`)}`:''}`+
-   JP.map((p,k)=>d>>k&1?'':`<path class="slot0" d="${p}"/>`).join('')+on.map(p=>`<path class="seam" d="${p}"/>`).join(''))+
+   CUTS.map(([p,a,b])=>`<path class="${d>>a&d>>b&1?'seam':'slot0'}" d="${p}"/>`).join(''))+
   (nw<0?'':`<path class="new" d="${JP[nw]}"/>`)+`</svg>`;
 }
 /* piece p (0-7) of the picture at place i, alone; its box is the piece's cell with KN all round for the knobs */
