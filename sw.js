@@ -3,13 +3,16 @@
    and fetches a fresh one in the background, so a new version shows up on the next visit.
    Videos and video sites (YouTube, TikTok…) are never kept: they always come from the network.
    Change VERSION when files are removed or renamed, so old caches are cleared. */
-const VERSION = 'puzzly-v2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png',
-  ...Array.from({ length: 24 }, (_, k) => k + 1).flatMap(i => [`./art/${i}.webp`, `./art/${i}-line.webp`]), './art/dragon-shadow.webp', './art/phoenix-shadow.webp', './art/tree-shadow.webp'];
+const VERSION = 'puzzly-v3';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
+/* small copies of the pictures of Collect and of their dark shapes (about 2 MB). The large ones (about 16 MB in all) are not fetched ahead:
+   each is kept once it has been shown, and until then its small copy stands in when there is no network. One that fails to load does not stop
+   the game from being kept */
+const ART = ['ship', 'tree', 'rocket', 'balloon', 'castle', 'windmill', 'train', 'noodle', 'lantern', 'peacock', 'turtle', 'ocean', 'lighthouse', 'mushroom', 'ice', 'phoenix', 'demon', 'beasts', 'clock', 'giant', 'dragon', 'fox', 'whale', 'kraken', 'lion', 'knight'].flatMap(n => [`./art/${n}-s.webp`, `./art/${n}-shadow-s.webp`]);
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).then(() => Promise.allSettled(ART.map(f => c.add(f))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
