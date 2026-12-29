@@ -5279,7 +5279,7 @@ function lvGo(){
 }
 /* ---------- cells that think ----------
    PXA th (the thoughts): how many there are. S.th: what each cell of the board makes a block think, dealt anew for every game and, for the cells that were cleared, after every line; no two
-   neighbours alike; a piece thinks as one, what the cell under its first block says, and so do its cells from then on. The game itself goes by S.grid, as everywhere. On the board a block has the class th<n>; the strips are those of the thoughts (<n>_0, <n>_L), not of the colours */
+   neighbours alike; a piece thinks as one, what the cell under its first block says, and so do its cells from then on; a line about to go thinks what the piece in it does, and goes so. The game itself goes by S.grid, as everywhere. On the board a block has the class th<n>; the strips are those of the thoughts (<n>_0, <n>_L), not of the colours */
 const thOn=c=>wPic()&&!!PXA[PSET].th&&!(pkOn()&&PICS[c]);
 function thDeal(t,ks){
  const T=PXA[PSET].th,n=Array(T).fill(0);t.forEach(v=>v>=0&&n[v]++);
@@ -5291,9 +5291,6 @@ const thPc=(t,cells)=>t[Math.min(...cells)],thAt=(sh,r,c)=>thPc(thAll(),sh.map((
 /* blocks that were there before: those of one colour that touch think as one */
 function thJoin(t){const G=S.grid.flat(),z=new Set;G.forEach((v,k)=>{if(v<0||z.has(k))return;const q=[k];z.add(k);while(q.length){const n=q.pop(),c=n%N;t[n]=t[k];for(const m of[n-N,n+N,c?n-1:-1,c<N-1?n+1:-1])if(m>=0&&m<N*N&&G[m]===v&&!z.has(m)){z.add(m);q.push(m)}}})}
 function thNew(cells){const t=thAll();cells.forEach(k=>t[k]=-1);thDeal(t,[...cells])}
-/* the thought there is most of in the lines; of those there are as many of, one that was just put down */
-function thMost(rows,cols,drop){const t=thAll(),n={},a=[];rows.forEach(r=>{for(let c=0;c<N;c++)a.push(r*N+c)});cols.forEach(c=>{for(let r=0;r<N;r++)a.push(r*N+c)});
- a.forEach(k=>n[t[k]]=(n[t[k]]||0)+(drop.has(k)?1.01:1));return+Object.keys(n).reduce((x,y)=>n[y]>n[x]?y:x)}
 /* the piece in the hand: over r,c it thinks what the cell under its first block says; nowhere (no r): "…" */
 function thHand(sh,r,c){
  const p=S.tray[D.i];if(!p||!thOn(p.c))return;const w=sz(sh)[1],cs=$('float').children,n=r==null?-1:thAt(sh,r,c);
@@ -6656,7 +6653,7 @@ function drawBoard(o={}){
  const jn=pic&&PXA[PSET].j?jMask(S.grid.flat().map((v,k)=>{const r=k/N|0,c=k%N;return L&&(L.rows.includes(r)||L.cols.includes(c))?-1:v>=0?v:o.ghost&&o.ghost.cells.has(k)?o.ghost.c+10:-1}),N):null;
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
   const k=r*N+c,v=SK?skSee(k):S.grid[r][c],g=o.ghost&&o.ghost.cells.has(k),hot=o.hot&&(o.hot.rows.includes(r)||o.hot.cols.includes(c)),ln=o.lines&&(o.lines.rows.includes(r)||o.lines.cols.includes(c));
-  const gt=TH&&o.ghost?thPc(TH,o.ghost.cells):0,tc=ci=>TH&&thOn(ci)?' th'+(g?gt:TH[k]):'',tv=ci=>TH&&thOn(ci)?g?gt:TH[k]:ci;
+  const gt=TH&&(g||hot||ln)&&(o.ghost?thPc(TH,o.ghost.cells):o.drop&&o.drop.size?thPc(TH,o.drop):TH[k]),tc=ci=>TH&&thOn(ci)?' th'+(g||hot||ln?gt:TH[k]):'',tv=ci=>TH&&thOn(ci)?gt:ci;
   let inner='';const xs=`;--r:${r};--k:${c}`;
   if(v>=0)inner=blk(hot?o.ghost.c:ln?o.lines.c:v,(o.drop&&o.drop.has(k)?'drop':'')+tc(hot?o.ghost.c:ln?o.lines.c:v)+(pv&&(hot||ln)?' pv':hot&&pic?' hl':'')+(jn&&!hot&&!ln&&jOn(v)?jCls(v,jn(r,c)):'')+(hot||ln?'':lvC(LD,v,r,c)[0]+(o.sk&&o.sk.has(k)?' sk'+o.sk.get(k):'')),xs+(o.sk&&o.sk.has(k)&&o.skd?`;--kd:${Math.round(o.skd(r,c))}ms`:'')+(pv&&(hot||ln)?pvS(pv(r,c),tv(hot?o.ghost.c:o.lines.c)):lvC(LD,v,r,c)[1]),S.ov?ovl(S.ov[k],S.bt[k]):'');
   else if(g)inner=blk(o.ghost.c,'ghost'+tc(o.ghost.c)+(hot?pv?' hot pv':pic?' hot hl':' hot':'')+(jn&&!hot&&jOn(o.ghost.c)?jCls(o.ghost.c,jn(r,c),2):''),xs+(pv&&hot?pvS(pv(r,c),tv(o.ghost.c)):''),o.ghost.g&&o.ghost.g[0]===k?ovl(o.ghost.g[1]):'');
@@ -6833,7 +6830,7 @@ function place(i,r,c){
   S.score+=pts;
   if(S.gp)hitGoals(cells,n);
   LASTD=dropSet;clearFx(cells,rows,cols,p.c,n,pts,perfect,cc);
-  if(thOn(p.c)){const id=PSET,t=thMost(rows,cols,dropSet);setTimeout(()=>{if(SCR==='play'&&PSET===id)capSay(t)},PXA[id].cb);thNew(cells)}
+  if(thOn(p.c)){const id=PSET,t=thPc(thAll(),dropSet);setTimeout(()=>{if(SCR==='play'&&PSET===id)capSay(t)},PXA[id].cb);thNew(cells)}
  }else{
   S.since++;
   if(S.since>=3)S.combo=0;
@@ -6863,7 +6860,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  const pk=!!(PBK&&!LT&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ);
  /* the picture worlds: every block breaks as its picture would (PB), the line and the frame join in (PL, PF) */
  const pw=picOn(ci);
- const wd=document.body.dataset.world,bs=pw&&BS[wd],bt=new Set,TH=thOn(ci)?thAll().slice():null;
+ const wd=document.body.dataset.world,bs=pw&&BS[wd],bt=new Set,TH=thOn(ci)?thPc(thAll(),LASTD&&LASTD.size?LASTD:cells):-1;
  if(pw){picLines(rows,cols,br,cs,ox,oy);brkSnd(BL[wd],wd,{rows,cols})}else if(dk&&DBK===6)lineGlow(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy,rbw);else if(dk&&DBK>=7)lineOut(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy);else if(pk){if(PBK===3)lineFlash(rows,cols);else lineGlow(rows,cols,picGlow(),ox,oy)}else beams(rows,cols,()=>pal()[Math.random()*7|0]);
  /* any board wiped clean brings another world (the opening puzzle of a Classic game too), but not the first-time lesson,
     and not when a world was chosen in the row above the board */
@@ -6877,7 +6874,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
   const inR=rows.includes(y),v=!inR||(cols.includes(x)&&j%2),ln={v,z:cs,r:v?[br.left+x*cs,br.top,cs,br.height]:[br.left,br.top+y*cs,br.width,cs]};
   const X=br.left+(x+.5)*cs,Y=br.top+(y+.5)*cs;
   if(pw){const w=wd,d=PBS[w]?v?N-1-y:x:v?Math.abs(y-oy):Math.abs(x-ox),m=(v?y:x)-3.5,o=(v?y-oy:x-ox)>0||(v?y-oy:x-ox)===0&&Math.random()<.5?1:-1;
-   setTimeout(()=>{if(el)el.remove();const b={i:TH?TH[y*N+x]:ci,x,j,v,o,off:m,fl:N-y-.5,X,Y,S:(n,q)=>{if(!(q.e&&j%2&&(cells.size>16||LT)))SP(n,X,Y,cs,q)}};PB[w](b);
+   setTimeout(()=>{if(el)el.remove();const b={i:TH<0?ci:TH,x,j,v,o,off:m,fl:N-y-.5,X,Y,S:(n,q)=>{if(!(q.e&&j%2&&(cells.size>16||LT)))SP(n,X,Y,cs,q)}};PB[w](b);
     /* blocks that go at the same moment sound as one */
     const q=Math.round(d*2);if(bs&&!bt.has(q)){bt.add(q);brkSnd(bs,w,b,bt.size-1)}},Math.round(d*(PBD[w]??20)));return}
   if(pk){const d=v?Math.abs(y-oy):Math.abs(x-ox),o2={cx:br.left+br.width/2,cy:br.top+br.height/2};setTimeout(()=>{if(el)(PBK===1?picGlass:PBK===2?picPix:picSnap)(el,ln,o2)},Math.round(d*(PBK===3?28:18)));return}
