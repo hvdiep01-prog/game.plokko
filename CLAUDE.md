@@ -33,4 +33,8 @@ Người dùng viết tiếng Việt, nên trả lời bằng tiếng Việt.
 ## Các quy tắc khác của người dùng
 
 - Không làm nền động (nền chuyển động) ở bất kỳ chủ đề hay thế giới nào.
+- Nền thế giới dùng một màu từ trên xuống dưới. Hạn chế nền hoà trộn màu trên khác màu dưới.
+- Không để nền tối phía sau khối đã đặt. Ô có khối phải cùng màu với ô trống của bảng.
+  - Khối không phủ kín ô thì thêm tên thế giới vào danh sách `body:is([data-world=…])` có `#board .cell:not(:empty)::before` trong `index.html`.
+  - Khối đang cầm có bóng cạnh sắc, không có quầng tối.
 - Hướng dẫn chơi lần đầu (`TUT_ON`) để tắt cho đến khi người dùng bảo bật.
