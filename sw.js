@@ -8,7 +8,7 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', 
 /* small copies of the pictures of Collect and of their dark shapes (about 2 MB). The large ones (about 16 MB in all) are not fetched ahead:
    each is kept once it has been shown, and until then its small copy stands in when there is no network. One that fails to load does not stop
    the game from being kept */
-const ART = ['ship', 'tree', 'rocket', 'balloon', 'castle', 'windmill', 'train', 'noodle', 'lantern', 'peacock', 'turtle', 'ocean', 'lighthouse', 'mushroom', 'ice', 'phoenix', 'demon', 'beasts', 'clock', 'giant', 'dragon', 'fox', 'whale', 'kraken', 'lion', 'knight'].flatMap(n => [`./art/${n}-s.webp`, `./art/${n}-shadow-s.webp`]);
+const ART = ['ship', 'tree', 'rocket', 'balloon', 'castle', 'windmill', 'train', 'noodle', 'lantern', 'peacock', 'turtle', 'ocean', 'lighthouse', 'mushroom', 'ice', 'phoenix', 'demon', 'beasts', 'clock', 'giant', 'dragon', 'fox', 'whale', 'kraken', 'lion', 'knight', 'sage'].flatMap(n => [`./art/${n}-s.webp`, `./art/${n}-shadow-s.webp`]);
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
