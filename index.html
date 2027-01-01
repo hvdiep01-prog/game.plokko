@@ -8223,7 +8223,7 @@ function place(i,r,c){
  const p=S.tray[i],sh=SH[p.s],dropSet=new Set(sh.map(([a,b])=>(r+a)*N+c+b)),before=S.score,wasTut=S.tut;
  if(wasTut){S.tut=0;sv(KT,1)}tutMove=!!wasTut;
  S.top=S.top||Array(N*N).fill(0);sh.forEach(([a,b],j)=>{S.grid[r+a][c+b]=p.c;S.top[(r+a)*N+c+b]=sh.length===3?TOP3[j]:0;ROLL[(r+a)*N+c+b]=performance.now()});
- /* of a piece that fills a line, the blocks in the line shake with it; the ones left over roll to the end, as they do anywhere else */
+ /* of a piece that fills a line, the blocks in the line shake with it; the ones left over, fewer than three, have no 6, 3, 1: they roll together and stop on the number of their colour, as any other piece */
  S.sk=S.sk||Array(N*N).fill(0);dropSet.forEach(k=>S.sk[k]=0);
  {const t=thOn(p.c)?thAll():S.th;if(t){const v=thPc(t,dropSet);dropSet.forEach(k=>t[k]=v)}}
  if(p.g&&S.ov){const[a,b]=sh[p.g[0]];S.ov[(r+a)*N+c+b]=p.g[1]}
@@ -8232,7 +8232,7 @@ function place(i,r,c){
  const{rows,cols}=full(S.grid),n=rows.length+cols.length,gone=new Set();
  rows.forEach(y=>{for(let x=0;x<N;x++)gone.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)gone.add(y*N+x)});
  /* a piece that fills a line is not heard landing: the breaking is */
- if(!n){SND.drop();picDrop(p.c,dropSet)}
+ if(!n){SND.drop();picDrop(p.c,dropSet)}else dropSet.forEach(k=>S.top[k]=0);
  const boom=S.bt?tickBombs(gone):false;
  /* lines it fills keep the piece's colour, as they showed while it was dragged, until they break (no flash back to each block's own colour) */
  drawBoard({drop:dropSet,lines:n?{rows,cols,c:p.c}:null,sk:!n&&skOn()?skTake(dropSet,p.c):null});
