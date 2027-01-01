@@ -466,6 +466,9 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 /* ---------- effects ---------- */
 #fx{position:fixed;inset:0;width:100%;height:var(--fh,100%);pointer-events:none;z-index:45}
 #fxl{position:absolute;inset:0;pointer-events:none;z-index:30}
+/* the points and "Combo xN" of a clear: over the flying pieces (#fx), under the piece in the hand. Laid out like #stage (see fxEl) */
+#fxt{position:fixed;left:0;top:0;width:420px;height:800px;transform-origin:0 0;pointer-events:none;z-index:46}
+body:not([data-scr=play]) #fxt,#app:has(#modal:not([hidden]))~#fxt{display:none}
 /* DBK 6: a thin glowing outline round a broken line, in the colour of the piece that broke it */
 .lgl{position:absolute;pointer-events:none;z-index:2;overflow:hidden;border-radius:7px;border:2.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:0 0 9px var(--c),0 0 20px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--c) 45%,transparent);animation:lgl .75s ease-out forwards}
 .pfl{position:absolute;pointer-events:none;z-index:2;border-radius:5px;background:#fff;box-shadow:0 0 16px #fff,0 0 34px #ffffffb0}
@@ -1147,6 +1150,7 @@ body[data-skin=mosaic] .b::before,body[data-skin=duo] .b::before{border-radius:0
  </div>
 </div>
 <canvas id="fx"></canvas>
+<div id="fxt"></div>
 <div id="taps"></div>
 <div id="thint" hidden></div>
 <div id="float" hidden></div>
@@ -7894,7 +7898,9 @@ function firework(x,y){const c=cpal()[Math.random()*7|0];ring(x,y,90*SC,c,4);
 
 /* ---------- on-stage effects ---------- */
 function rel(el){const r=el.getBoundingClientRect(),s=$('stage').getBoundingClientRect();return{x:(r.left-s.left)/SC,y:(r.top-s.top)/SC,w:r.width/SC,h:r.height/SC}}
-function fxEl(cls,html,x,y,ms){const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';$('fxl').appendChild(e);setTimeout(()=>e.remove(),ms);return e}
+function fxEl(cls,html,x,y,ms){const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.left=x+'px';e.style.top=y+'px';
+ const tx=/^(sp|pr)\b/.test(cls),p=$(tx?'fxt':'fxl');if(tx){const a=$('stage').style;for(const k of['left','top','height','transform'])p.style[k]=a[k]}
+ p.appendChild(e);setTimeout(()=>e.remove(),ms);return e}
 const PRW=[[],['Good!','Nice!'],['Great!','Cool!','Sweet!'],['Excellent!','Awesome!','Brilliant!'],['Amazing!','Fantastic!','Superb!'],['Incredible!','Unbelievable!','Legendary!'],['Perfect!']];
 const PDUR=[0,1000,1150,1300,1450,1650,2000];
 let lastW='';
@@ -7913,7 +7919,7 @@ function callout(k,c,box){
  fxEl('pr',`<div class="wd" style="--dur:${PDUR[k]}ms">${k===6?`<span class="s2">${t('bClear')}</span>`:''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,box.y,PDUR[k]+150).setAttribute('role','status');
 }
 /* messages a newer one replaces fade out quickly instead of staying underneath it */
-function hush(sel){document.querySelectorAll('#fxl :is('+sel+')').forEach(e=>{if(e.dataset.bye)return;e.dataset.bye=1;try{e.animate({opacity:0},{duration:160,fill:'forwards'})}catch(x){}setTimeout(()=>e.remove(),170)})}
+function hush(sel){document.querySelectorAll(':is(#fxl,#fxt) :is('+sel+')').forEach(e=>{if(e.dataset.bye)return;e.dataset.bye=1;try{e.animate({opacity:0},{duration:160,fill:'forwards'})}catch(x){}setTimeout(()=>e.remove(),170)})}
 const SPZ=[28,34,42,54],SPR=[70,70,70,90];
 const spLv=pts=>pts<100?0:pts<300?1:pts<700?2:3;
 /* where the points stand (their middle), their size and how far they rise */
