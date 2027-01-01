@@ -3122,7 +3122,8 @@ const iso=(a,b,d,k,w=1.8)=>`<g transform="matrix(1.313 -.688 1.313 .688 3 13)">$
   t:(i,h,m,s,u=0)=>s===1?at(24,24,.92,.92,-14,die(i,...R[i%4])):s===2?at(24,24,.94,.94,u*90-45,die(i,...R[Math.floor(u*4)%4])):die(i%10,...up(i)),
   o(i,u){const a=-14+329*u*u,k=Math.floor((a+45)/90);return g(`translate(0 ${f1(-3*Math.abs(Math.sin(u*u*12.566)))})`,at(24,24,.93,.93,a,die(i,...R[k<=0?i%4:k%4])))},
   n:(i,t)=>t<.72?tum(i%10,Math.floor(t*11),12*Math.abs(Math.sin(t*8.7))*(1-t),t*360/.72):jig((t-.72)/.28,die(i%10,...up(i)),.16,46),
-  k:(i,t,u)=>{const v=t<1?t:u,j=Math.floor(v*8);return g(`translate(0 ${f1(-2.4*Math.abs(Math.sin(v*12.566)))}) rotate(${f1(6*Math.sin(v*12.566))} 24 40)`,die(i,1+(F[i][0]+j)%7,1+(j*2+1)%6,1+(j+3)%6))},
+  /* in a line about to go they all shake alike, each with its number kept */
+  k:(i,t,u)=>{const w=Math.sin((t<1?t:u)*12.566);return g(`translate(${f1(1.6*w)} ${f1(-1.6*Math.abs(w))}) rotate(${f1(10*w)} 24 26)`,at(24,26,.94,.94,0,die(i,...F[i])))},
   s:{...each('f',48,48,i=>die(i,...F[i])),...each('g',48,48,i=>die(i,...R[1])),...each('e',48,48,i=>die(i,...R[0]))}}}
 /* 23. the vault: all seven are gold. Nuggets in the tray, molten in the hand, and on the board a bar, a coin, a crown, a cup, a ring, a boat ingot, a bell */
 {const q=['#ff5a3a','#ff9a1f','#ffd42a','#5ac84a','#2ac0d8','#4a80f0','#b060f0'],G='#ffc61f',D1='#6a3400',N=['heart','flower','star','leaf','moon','bolt','crown'];
@@ -8222,6 +8223,7 @@ function place(i,r,c){
  const p=S.tray[i],sh=SH[p.s],dropSet=new Set(sh.map(([a,b])=>(r+a)*N+c+b)),before=S.score,wasTut=S.tut;
  if(wasTut){S.tut=0;sv(KT,1)}tutMove=!!wasTut;
  S.top=S.top||Array(N*N).fill(0);sh.forEach(([a,b],j)=>{S.grid[r+a][c+b]=p.c;S.top[(r+a)*N+c+b]=sh.length===3?TOP3[j]:0;ROLL[(r+a)*N+c+b]=performance.now()});
+ /* a piece that fills a line does not roll for 6, 3, 1: it shakes with the line, and what is left of it lands as any other */
  S.sk=S.sk||Array(N*N).fill(0);dropSet.forEach(k=>S.sk[k]=0);
  {const t=thOn(p.c)?thAll():S.th;if(t){const v=thPc(t,dropSet);dropSet.forEach(k=>t[k]=v)}}
  if(p.g&&S.ov){const[a,b]=sh[p.g[0]];S.ov[(r+a)*N+c+b]=p.g[1]}
@@ -8230,7 +8232,7 @@ function place(i,r,c){
  const{rows,cols}=full(S.grid),n=rows.length+cols.length,gone=new Set();
  rows.forEach(y=>{for(let x=0;x<N;x++)gone.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)gone.add(y*N+x)});
  /* a piece that fills a line is not heard landing: the breaking is */
- if(!n){SND.drop();picDrop(p.c,dropSet)}
+ if(!n){SND.drop();picDrop(p.c,dropSet)}else dropSet.forEach(k=>ROLL[k]=-1e4);
  const boom=S.bt?tickBombs(gone):false;
  /* lines it fills keep the piece's colour, as they showed while it was dragged, until they break (no flash back to each block's own colour) */
  drawBoard({drop:dropSet,lines:n?{rows,cols,c:p.c}:null,sk:!n&&skOn()?skTake(dropSet,p.c):null});
