@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plokko">
 <script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has a Collect mode, 1540 boards with pre-placed blocks and changing goals (points, gems, ice, crates, bombs, lines, combos), where two mystery cards a day give twenty-six pictures to complete, and every win gives a random jigsaw piece that flies to its place in a picture hidden behind its dark shape (20 to 100 pieces make a picture; the larger the picture, the harder its boards), a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, eight single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
+<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has a Collect mode, 1540 boards with pre-placed blocks and changing goals (points, gems, ice, crates, bombs, lines, combos), where two mystery cards a day give twenty-six pictures to complete, and every win gives a random jigsaw piece that flies to its place in a picture hidden behind its dark shape (20 to 100 pieces make a picture; the larger the picture, the harder its boards), an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, eight single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -8405,14 +8405,6 @@ $('wpick').addEventListener('click',ev=>{const b=ev.target.closest('.wo');if(!b|
  if(i<0){SET.tsel='auto';tourNext()}else{if(SET.tsel===i&&tourI()===i)return;SET.tsel=i;tourNext(i)}
  sv(KS,SET);wpk();SND.tap&&SND.tap()});
 function go(s){flyStop();SCR=s;hush('.toast');$('app').scrollTop=0;document.body.dataset.scr=s;worldSet();['home','levels','album','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home'){recIn();renderHome()}if(s==='levels')renderLevels();if(s==='album')renderArt();if(s==='play')duoFit();rootBg()}
-const mname=g=>g.mode==='level'?t('levels'):t(g.mode);
-/* calendar icon with today's date on it */
-const calIc=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="18" rx="3.5" fill="#fff"/><path d="M2.5 7.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v2.5h-19z" fill="#ff4f6a"/><path d="M7.5 2v4M16.5 2v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="12" y="19.6" text-anchor="middle" font-size="10" font-weight="800" font-family="system-ui,sans-serif" fill="#0b5c9a">${new Date().getDate()}</text></svg>`;
-function dailyBtn(){
- const dk=dayKey(),dd=PRG.dd,done=dd.last===dk,alive=done||dd.last===dayKey(new Date(Date.now()-864e5)),p=dailyPlan(dk);
- const sub=done?`<span class="ok">${ic('i-check')}${t('dDone')}${dd.streak>1?` · ${t('streak',{n:dd.streak})}`:''}</span>`:`${t('goal',{n:fmt(p.goal)})}${alive&&dd.streak?` · ${t('streak',{n:dd.streak})}`:''}`;
- return`<button class="big dl" data-act="daily">${calIc()}<span>${t('daily')}<small>${sub}</small></span></button>`;
-}
 /* logo: a long flat shadow falls down-right from every letter, from DROP & POP and from the little blocks
    that burst round the word. Built once, the first time the home screen is drawn; nothing moves. */
 function logoFx(){
@@ -8452,12 +8444,9 @@ function recCount(){
  const f=()=>{const k=Math.max(0,Math.min(1,(performance.now()-REC.t-350)/800));e.textContent=fmt(n*(1-(1-k)**3));if(k<1&&e.isConnected&&SCR==='home')REC.raf=requestAnimationFrame(f)};f();
 }
 function renderHome(){
- const g=savedGame();
  logoFx();
  [...$('logo').querySelectorAll(':scope>.lt')].forEach((s,i)=>{const P=pal();s.style.setProperty('--c',P[i%P.length]);s.style.setProperty('--i',i)});
- $('menu').innerHTML=(g?`<button class="big g" data-act="cont">${ic('i-play')}<span>${t('cont')}<small>${mname(g)} · ${fmt(g.score)}</small></span></button>`:'')+
-  dailyBtn()+
-  `<button class="big" data-act="levels">${ic('i-grid')}<span>${t('levels')}</span>${cdLeft()&&ART.some((_,a)=>!pic(a))?`<b class="bdg">${cdLeft()}</b>`:''}</button>`+
+ $('menu').innerHTML=`<button class="big" data-act="levels">${ic('i-grid')}<span>${t('levels')}</span>${cdLeft()&&ART.some((_,a)=>!pic(a))?`<b class="bdg">${cdLeft()}</b>`:''}</button>`+
   `<button class="big p" data-act="classic">${ic('i-inf')}<span>${t('classic')}</span>${recTag()}</button>`;
  recCount();
 }
@@ -8937,7 +8926,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset.act,k=b.dataset.k;
  if(a==='levels'){CTAB=k?+k:SCR==='album'&&artFull(AP)?1:0;closeModal();go('levels')}   // from a whole picture back to the whole ones
  else if(a==='back'){if(SCR==='levels'&&CTAB>1){CTAB=0;renderLevels()}else go('home')}
- else if(a==='classic'||a==='daily')startGame(a);
+ else if(a==='classic'){const g=savedGame();if(g&&g.mode===a)contGame();else startGame(a)} /* an unfinished game of Classic goes on where it was */
  /* play for the next piece of picture k; a level of it left half-way goes on where it was */
  else if(a==='play'){closeModal();const g=savedGame();if(g&&g.mode==='level'&&artOf(g.lv)===+k)contGame();else startGame('level',rndLv(+k))}
  else if(a==='put'){if(SCR==='album')putAll();else{closeModal();goArt(artOf(S.lv));setTimeout(()=>{if($('modal').hidden)putAll()},480)}}
@@ -8954,7 +8943,6 @@ document.addEventListener('click',e=>{
  else if(a==='ctab'){CTAB=+k;renderLevels()}
  else if(a==='goals')lvToast();
  else if(a==='locked'){SND.lock();buzz(30);b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}
- else if(a==='cont')contGame();
  else if(a==='home')leaveGame();
  else if(a==='set')openSettings();
  else if(a==='rs')askRestart();
