@@ -5784,10 +5784,10 @@ const SND={
  bad(){tone(260,.16,{v:.14,sl:.55});tone(620,.17,{type:'triangle',v:.24,sl:.55});tone(480,.2,{type:'triangle',v:.2,at:.08,sl:.6})},
  lock(){tone(300,.08,{type:'square',v:.16,lp:2600});tone(225,.12,{type:'square',v:.16,at:.08,lp:2600})},
  clear(n){[72,76,79,84].slice(0,n+2).forEach((m,i)=>bell(m,i*.085,.08,.35));BRT=AC?AC.currentTime+.085*Math.min(4,n+2)+.1:0},
- /* a few notes going up, one by one, once the breaking has been heard (BRT); higher with every line of a combo. PRT: when they are over */
+ /* a few notes going up, one by one, once the breaking has been heard (BRT). A combo has no notes, unless it wipes the board clean (see clearFx). PRT: when they are over */
  praise(k){
-  if(!AC)return;const at=Math.max(0,BRT-AC.currentTime),up=S&&S.phase==='play'&&SCR==='play'?Math.min(7,Math.max(0,S.combo-1)):0,A=[[],[79,84],[76,79,84],[76,79,84,88],[72,76,79,84],[72,76,79,84,88],[72,76,79,84,91]][k];
-  A.forEach((m,i)=>bell(m+up,at+i*.085,.07+k*.005,i===A.length-1?.6:.3));PRT=AC.currentTime+at+A.length*.085;
+  if(!AC)return;const at=Math.max(0,BRT-AC.currentTime),A=[[],[79,84],[76,79,84],[76,79,84,88],[72,76,79,84],[72,76,79,84,88],[72,76,79,84,91]][k];
+  A.forEach((m,i)=>bell(m,at+i*.085,.07+k*.005,i===A.length-1?.6:.3));PRT=AC.currentTime+at+A.length*.085;
  },
  boom(){tone(110,.5,{v:.3,sl:.35});noise(.5,{f:400,v:.1,ft:'lowpass'});noise(.35,{f:1500,f2:500,v:.2,q:.6})},
  coin(){tone(hz(88),.07,{type:'square',v:.045,lp:5000});tone(hz(93),.3,{type:'square',v:.045,at:.07,lp:5000})},
@@ -8535,7 +8535,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  const cmb=S.combo;praiseUntil=performance.now()+2600;
  const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N,box=cBox(k,cmb,rows,cols,spAt(pts,px,py,null));
  popOld();popW={g:S,pts,x:px,y:py};
- setTimeout(()=>{recShrink();hush('.pr,.sp:not(.old),.ban,.toast');scoreBump(pts);SND.praise(k);tierFx(k)},calm()?60:140);
+ setTimeout(()=>{recShrink();hush('.pr,.sp:not(.old),.ban,.toast');scoreBump(pts);if(cmb<2||k===6)SND.praise(k);tierFx(k)},calm()?60:140);
  const far=Math.max(...[...cells].map(q=>rows.includes(q/N|0)?Math.abs(q%N-ox):Math.abs((q/N|0)-oy)));
  afterBreak(()=>{popW=null;callout(k,cmb,box);scorePop(pts,px,py,box);praiseUntil=performance.now()+(box?PDUR[k]*.8:900)},pw&&!calm()?(PBS[document.body.dataset.world]?N-1:far)*(PBD[document.body.dataset.world]??20)+40:520,pw?txtRects(pts,px,py,box):null);
  mood('joy');
