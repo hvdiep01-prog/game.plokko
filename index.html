@@ -5962,7 +5962,7 @@ const BS={
  autumn(){SX.gr(0,10,.28,3600,.4,{q:1})},
  winter(){SX.gr(0,8,.12,1700,.5,{q:.9});SX.poof(.18,.8)},
  roach(c,k){if(k%2===0){SX.n(0,.035,1700,.9,{q:.6});SX.thud(0,.8)}SX.gr(.18,9,.42,4200,.22,{q:3})},
- micro(c){if(c&&c.mv!=null&&c.mv<1){SX.n(.2,.35,c.mv<-10?900:600,.5,{f2:300,q:.6,a:.06});return}SX.clack(.28,.8,900);SX.pop(.31,.5,600)},
+ micro(c){if(c&&c.mv!=null&&c.mv<0){SX.n(.2,.35,c.mv<-20?900:600,.5,{f2:300,q:.6,a:.06});return}SX.clack(.28,.8,900);SX.pop(.31,.5,600)},
  battery(){SX.zap(.04,1)},
  gym(c,k){SX.wsh(.2,.5,.25);SX.clank(.12+dn(4.5,Math.min(Math.max(.6,c.fl),2.5)),.9,rv(430,620))},
  glitch(c,k){const f=[784,622,698,523][k%4];SX.t(0,.13,f,.2,{type:'square',lp:5000});SX.t(0,.13,f*1.5,.1,{type:'square',lp:5000})},
@@ -6665,20 +6665,22 @@ const topRoll=D=>{const L=lvK(D).L,m=Math.round(L*D.fx),n=lvN(D,'L'),T=D.Tn*m/L;
 const skCss=(D,id)=>D.cm?[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.sk${i}::after{background:${tileU(id,i)} center/100% 100% no-repeat}`).join(''):'';
 const topCss=(D,id)=>D.fx?topRoll(D)+TOP3.map(x=>[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.x${x}.c${i}{--t:${tileU(id,x*10+i)};--L:var(--p${x*10+i}_L,none);--y:var(--q${x*10+i}_L,var(--t))}`).join('')).join(''):'';
 /* ---------- microwaves that count (PXA mb) ----------
-   S.mw: the seconds left in the oven of each cell, 3 to 60 when it lands, one less every second of play. From 10 the number is red; at 0 the food is burnt (.mb1) and the count goes on
-   below 0: more and more smoke down to -10, then a fire that grows to -20 (.mb2), where it stays. The number, the smoke and the fire lie over the block (MWO) */
-const mwOn=()=>wPic()&&!!PXA[PSET].mb,mwZ=v=>v>0?0:v>-11?1:2;
+   S.mw: the seconds left in the oven of each cell, one less every second of play. It begins at what its food needs (MWS0, by colour), always over 60. From 10 the number is red;
+   from -1 to -20 the food is burnt and there is more and more smoke (.mb1); at -21 the oven is on fire (.mb2) and its display goes out. The fire grows for 10 seconds more.
+   The number, the smoke and the fire lie over the block (MWO) */
+const MWS0=[85,95,80,65,90,75,70]; /* pizza, chicken, popcorn, hot cup, fish, egg, hearts */
+const mwOn=()=>wPic()&&!!PXA[PSET].mb,mwZ=v=>v>=0?0:v>-21?1:2;
 const MWS={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'},MWL={a:[0,0,3,0],b:[3,0,3,3.5],c:[3,3.5,3,7],d:[0,7,3,7],e:[0,3.5,0,7],f:[0,0,0,3.5],g:[0,3.5,3,3.5]};
 function mwD(v){const z=1.2,t=`${Math.abs(v)}`,w=3*z,W=t.length*w+(t.length-1)*2.5+(v<0?4.3:0);let x=37-W/2,h='';
  if(v<0){h=`M${x.toFixed(1)} 14.4h2.1`;x+=4.3}
  for(const d of t){for(const k of MWS[d]){const L=MWL[k];h+=`M${(x+L[0]*z).toFixed(1)} ${(10.2+L[1]*z).toFixed(1)}L${(x+L[2]*z).toFixed(1)} ${(10.2+L[3]*z).toFixed(1)}`}x+=w+2.5}return h}
-const mwCls=v=>'mwo'+(v<=10?' rd':'')+(v<0?' s'+(v>-4?1:v>-8?2:3):'')+(v<-10?' fr':''),mwSt=v=>`--z:${v<-10?(.34+.03*Math.min(10,-10-v)).toFixed(2):0}`;
-const mwO=v=>`<span class="${mwCls(v)}" style="${mwSt(v)}"><i></i><i></i><i></i><u></u><svg viewBox="0 0 48 48"><path d="${mwD(v)}"></path></svg></span>`;
+const mwCls=v=>'mwo'+(v<=10?' rd':'')+(v<0?' s'+(v>-7?1:v>-14?2:3):'')+(v<-20?' fr':''),mwSt=v=>`--z:${v<-20?(.34+.03*Math.min(10,-21-v)).toFixed(2):0}`;
+const mwO=v=>`<span class="${mwCls(v)}" style="${mwSt(v)}"><i></i><i></i><i></i><u></u><svg viewBox="0 0 48 48"><path d="${v>-21?mwD(v):''}"></path></svg></span>`;
 /* every oven on the board has its time; cells without one have none */
-function mwFill(){S.mw=S.mw||[];S.grid.flat().forEach((v,k)=>{if(v<0)S.mw[k]=null;else if(S.mw[k]==null)S.mw[k]=3+Math.floor(Math.random()*58)})}
+function mwFill(){S.mw=S.mw||[];S.grid.flat().forEach((v,k)=>{if(v<0)S.mw[k]=null;else if(S.mw[k]==null)S.mw[k]=MWS0[v]})}
 /* how an oven breaks that was left on too long. z 1: no bell, black smoke and a lump of coal; 2: flames (the larger the longer it burned), ash and sparks */
 function mwBreak(c,z){
- const o=c.o,f=z>1?Math.min(1,(-c.mv-10)/10):0;
+ const o=c.o,f=z>1?Math.min(1,(-c.mv-20)/10):0;
  c.S('bb'+c.i,{t:1200,f:(k,s)=>{const p=Math.max(0,s-.3);return[Math.sin(s*80)*.04*(s<.28?1:0),9.5*p*p,-o*1.1*p,1,1,fdo(k,.9)]}});
  if(z>1)c.S('fl',{w:1.1,d:60,t:620,f:k=>{const q=(.55+.45*f)*swl(k*4);return[-.1,-.35-.35*k,Math.sin(k*22)*.12,q*(1+.1*Math.sin(k*40)),q,fdo(k,.6)]}});
  for(let m=0;m<2;m++)c.S('ds',{e:m>0,w:1.15,d:150+m*170,t:1100,f:k=>{const q=.5+.75*swl(k*2);return[o*(m?-.3:.15)*(1+k),-.2-(1.4+m*.4)*k,c.j+m,q,q,fdo(k,.45)]}});
@@ -6693,9 +6695,9 @@ let MWT=0;
 function mwTick(){
  if(!S||S.phase!=='play'||SCR!=='play'||document.hidden||!mwOn()||!S.mw)return;
  const bd=$('board').children;
- S.grid.flat().forEach((g,k)=>{let v=S.mw[k];if(g<0||v==null||v<=-20)return;v=--S.mw[k];
+ S.grid.flat().forEach((g,k)=>{let v=S.mw[k];if(g<0||v==null||v<=-31)return;v=--S.mw[k];
   const b=bd[k]&&bd[k].querySelector('.b:not(.ghost)'),o=b&&b.querySelector('.mwo');if(!o)return;
-  const c=mwCls(v);if(o.className!==c)o.className=c;o.setAttribute('style',mwSt(v));o.querySelector('path').setAttribute('d',mwD(v));
+  const c=mwCls(v);if(o.className!==c)o.className=c;o.setAttribute('style',mwSt(v));o.querySelector('path').setAttribute('d',v>-21?mwD(v):'');
   const z=mwZ(v);b.classList.toggle('mb1',z===1);b.classList.toggle('mb2',z===2)});
 }
 function mwCss(D){if(!D.mb)return'';const u=(w,h,x)=>`url("${svgW(w,h,x,4)}")`,P='body[data-wk=p] #board .mwo';
