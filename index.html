@@ -294,7 +294,7 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 #sbar i{border-radius:0;background:linear-gradient(#a5e83a,#58b81c)}
 #sbar span{justify-content:space-between;padding:0 14px 0 6px;font-size:21px}
 #sbar span svg{width:28px;height:28px}
-#sbar.bump,#sbar.mile{animation:bump .4s}
+#sbar.bump{animation:bump .4s}
 #play.pts #score,#goals .gl.s{display:none}
 #play.pts1 .info{display:none}
 #stage #play.pts1:has(#goals:not([hidden])) .srow{height:125px}
@@ -536,13 +536,13 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 .toast span{display:block;font:700 18px/1.3 var(--f)}
 .toast small{display:block;font:700 14px/1.3 var(--f);color:var(--ink2)}
 @keyframes toast{0%{scale:.5;opacity:0}12%{scale:1.05;opacity:1}20%{scale:1}80%{opacity:1}100%{opacity:0;scale:.9}}
-/* score milestones (every 2,000): the score itself glows gold and a badge pops under it */
-#score.mile{animation:mile 1.2s cubic-bezier(.2,1.4,.4,1)}
-@keyframes mile{0%{scale:1}18%{scale:1.5;color:#ffe14d;text-shadow:0 4px 0 #a86a00,0 0 26px #ffd21f,0 0 50px #ff9a00}60%{color:#ffe14d;text-shadow:0 4px 0 #a86a00,0 0 18px #ffd21f}100%{scale:1}}
-.mtag{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:5px 16px 5px 10px;border-radius:99px;background:linear-gradient(#ffe14d,#ffae1f);color:#3b2400;font:800 22px/1 var(--f);white-space:nowrap;box-shadow:0 4px 0 #b36a0b,0 0 22px #ffd21faa;animation:mtag 1.7s cubic-bezier(.3,1.5,.5,1) forwards;z-index:3}
-.mtag svg{width:22px;height:22px;fill:#fff;filter:drop-shadow(0 1px 0 #a86a00)}
-@keyframes mtag{0%{scale:0;opacity:0}14%{scale:1.25;opacity:1}24%{scale:1}80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -24px}}
-/* big milestones (every 10,000) and a new record: a banner across the screen */
+/* score milestones (every 10,000): only the score itself, a little bigger and in another colour for 3.5s. Yellow up to 100,000, red (m2) up to 300,000,
+   the rainbow (m3) from 310,000. A sharp dark edge keeps it readable on every world's background */
+body #play #score.mile{--me:#5a2f00;color:#ffdc1f;-webkit-text-stroke:5px var(--me);paint-order:stroke fill;text-shadow:0 4px 0 var(--me);animation:mile 3.5s ease-out both}
+body #play #score.mile.m2{--me:#4a0008;color:#ff3b3b}
+body #play #score.mile.m3{--me:#1d1038;color:transparent;-webkit-text-stroke:0;text-shadow:none;background:linear-gradient(90deg,#ff4a4a,#ff9a2e,#ffe14d,#5fe35a,#38d9ff,#4d8bff,#c56cff);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(2px 0 0 var(--me)) drop-shadow(-2px 0 0 var(--me)) drop-shadow(0 -2px 0 var(--me)) drop-shadow(0 4px 0 var(--me))}
+@keyframes mile{0%,100%{scale:1}6%,94%{scale:1.18}}
+/* a new record: a banner across the screen */
 .ban{position:absolute;left:0;right:0;display:grid;justify-items:center;pointer-events:none;text-align:center;z-index:4}
 .ban .rays{position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rw);margin:calc(var(--rw)/-2) 0 0 calc(var(--rw)/-2);border-radius:50%;background:repeating-conic-gradient(var(--rc) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 15%,transparent);mask:radial-gradient(closest-side,#000 15%,transparent);animation:spin 4s linear infinite,raysIn var(--dur) ease-out forwards}
 .ban .in{position:relative;display:grid;justify-items:center;animation:banA var(--dur) cubic-bezier(.2,1,.3,1) forwards}
@@ -550,9 +550,6 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 .ban .big1{font:800 var(--z,96px)/1 var(--f);background:linear-gradient(100deg,#ffe57a 0%,#ffc21f 25%,#fff 42%,#ffb300 58%,#ff8c00 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px #6b2a00;filter:drop-shadow(0 6px 0 #6b2a00) drop-shadow(0 0 26px #ffd24a);animation:shine 1.4s linear infinite}
 .ban .sub{margin-top:8px;display:flex;align-items:center;gap:8px;font:800 26px/1 var(--f);color:#fff;text-shadow:0 3px 0 #6b2a00,0 0 14px #ffb300}
 .ban .sub svg{width:34px;height:34px}
-.ban .stars{display:flex;gap:6px;margin-top:6px}
-.ban .stars svg{width:40px;height:40px;fill:#ffd21f;filter:drop-shadow(0 3px 0 #a86a00);animation:starIn .55s cubic-bezier(.3,1.8,.5,1) backwards}
-.ban .stars svg:nth-child(2){width:52px;height:52px;animation-delay:.15s}.ban .stars svg:nth-child(3){animation-delay:.3s}
 .ban.rec .big1{--z:64px;background-image:linear-gradient(100deg,#fff 0%,#ffe57a 30%,#fff 45%,#ffd21f 60%,#fff 100%)}
 .ban.rec .crn{width:96px;height:96px;margin-bottom:-6px;filter:drop-shadow(0 6px 0 #0005) drop-shadow(0 0 20px #ffd21f);animation:wob .5s ease-in-out 4 alternate}
 #taps{position:fixed;inset:0;height:var(--fh,auto);pointer-events:none;z-index:60;overflow:hidden}
@@ -7965,25 +7962,11 @@ function banner(cls,html,y,dur,rw,rc){
  e.style.cssText=`top:${y}px;transform:translateY(-50%);--dur:${dur}s;--rw:${rw}px;--rc:${rc}`;
  e.innerHTML=`<div class="rays"></div><div class="in">${html}</div>`;$('fxl').appendChild(e);setTimeout(()=>e.remove(),dur*1000+100);return e;
 }
-/* every 2,000 points: the score glows, a badge pops under it, sparkles and a buzz */
+/* every 10,000 points: the score at the top is a little bigger and coloured for 3.5s (see #score.mile). No sound, no praise, no other effects */
+let mileT=0;
+function mileOff(){clearTimeout(mileT);$('score').classList.remove('bump','mile','m2','m3')}
 function mileFx(v){
- if(!S||SCR!=='play')return;
- const sc=scEl();sc.classList.remove('mile');void sc.offsetWidth;sc.classList.add('mile');setTimeout(()=>sc.classList.remove('mile'),1300);
- /* a level with a points goal shows no score, so no badge with the points either */
- if(!ptsGoal()){const r=rel(sc),tg=fxEl('mtag',`${ic('star')}${fmt(v)}`,0,r.y+r.h/2,1800),tw=tg.offsetWidth;tg.style.left=Math.max(tw/2+4,r.x+r.w/2-r.w*.75-10-tw/2)+'px';} /* clear of the score while it swells to 1.5x */
- const s=sc.getBoundingClientRect(),X=s.left+s.width/2,Y=s.top+s.height/2;
- ring(X,Y,90*SC,'#ffd84a',5);sparkle(X,Y,16,70*SC);
- [84,88,91,96].forEach((m,i)=>bell(m,i*.07,.1,.5));SND.coin();
- buzz([30,40,30,40,90]);
-}
-/* every 10,000 points: a big number across the screen with fireworks */
-function bigMile(v){
- const b=rel($('board')),br=$('board').getBoundingClientRect(),txt=fmt(v),z=Math.min(100,390/(txt.length*.6));
- banner('bigm',`<div class="big1" style="--z:${z}px">${txt}</div><div class="stars">${ic('star')}${ic('star')}${ic('star')}</div>`,b.y+b.h*.42,2.6,560,'#fff3a050');
- flash(.8);shake(3);ring(br.left+br.width/2,br.top+br.height*.42,br.width*.8,'#ffd84a',8);
- for(let j=0;j<8;j++)setTimeout(()=>firework(rnd(.1,.9)*innerWidth,rnd(.1,.55)*innerHeight),150+j*200);
- SND.praise(6);setTimeout(()=>SND.win(),300);say(v.toLocaleString('en-US')+' points!',6);
- buzz([80,40,80,40,220]);
+ mileOff();const sc=$('score');void sc.offsetWidth;sc.classList.add('mile');if(v>300000)sc.classList.add('m3');else if(v>100000)sc.classList.add('m2');mileT=setTimeout(mileOff,3500);
 }
 /* first time the score passes the saved record in this game */
 function recordFx(){
@@ -7996,8 +7979,7 @@ function recordFx(){
 function scoreEvents(b,n){
  const m=S.mode,a=S.score;if(m!=='classic'&&m!=='rush')return;
  const d0=n?1300:250;
- if(Math.floor(a/2000)>Math.floor(b/2000)){const v=Math.floor(a/2000)*2000;setTimeout(()=>mileFx(v),n?450:150);
-  if(Math.floor(a/10000)>Math.floor(b/10000))later(()=>bigMile(Math.floor(a/10000)*10000),d0,2700)}
+ const v=Math.floor(a/10000)*10000;if(v>Math.floor(b/10000)*10000){const g=S;setTimeout(()=>{if(g===S&&SCR==='play')mileFx(v)},n?450:150)}
  if(!S.rb&&PRG.best[m]>0&&a>PRG.best[m]){S.rb=1;later(recordFx,d0,2700)}
 }
 const mas=()=>'';const masOld=(id,cls='')=>`<svg class="mas ${cls}"${id?` id="${id}"`:''} viewBox="0 0 120 120" aria-hidden="true"><use href="#pz"/><g class="cm"><use class="ey" href="#pz-e"/><use href="#pz-m"/></g><use class="hp" href="#pz-h"/><use class="xx" href="#pz-x"/><path class="sw2" d="M101 28c5 7 5 12 0 13s-6-6 0-13z" fill="#7fd6ff" stroke="#2a7fb0" stroke-width="1.5"/></svg>`;
@@ -8695,7 +8677,7 @@ function tourNext(to){
 $('wpick').addEventListener('click',ev=>{const b=ev.target.closest('.wo');if(!b||D)return;const i=+b.dataset.wi;
  if(i<0){SET.tsel='auto';tourNext()}else{if(SET.tsel===i&&tourI()===i)return;SET.tsel=i;tourNext(i)}
  sv(KS,SET);wpk();SND.tap&&SND.tap()});
-function go(s){flyStop();SCR=s;hush('.toast');$('app').scrollTop=0;document.body.dataset.scr=s;worldSet();['home','levels','album','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home')renderHome();if(s==='levels')renderLevels();if(s==='album')renderArt();if(s==='play')duoFit();rootBg()}
+function go(s){flyStop();mileOff();SCR=s;hush('.toast');$('app').scrollTop=0;document.body.dataset.scr=s;worldSet();['home','levels','album','play'].forEach(id=>{const e=$(id),on=id===s;e.hidden=!on;if(on){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}});if(s==='home')renderHome();if(s==='levels')renderLevels();if(s==='album')renderArt();if(s==='play')duoFit();rootBg()}
 const mname=g=>g.mode==='level'?t('levels'):t(g.mode);
 /* calendar icon with today's date on it */
 const calIc=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="18" rx="3.5" fill="#fff"/><path d="M2.5 7.5a3.5 3.5 0 0 1 3.5-3.5h12a3.5 3.5 0 0 1 3.5 3.5v2.5h-19z" fill="#ff4f6a"/><path d="M7.5 2v4M16.5 2v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="12" y="19.6" text-anchor="middle" font-size="10" font-weight="800" font-family="system-ui,sans-serif" fill="#0b5c9a">${new Date().getDate()}</text></svg>`;
