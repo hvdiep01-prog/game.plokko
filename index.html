@@ -3118,7 +3118,7 @@ const iso=(a,b,d,k,w=1.8)=>`<g transform="matrix(1.313 -.688 1.313 .688 3 13)">$
   /* a colour of 10 and more: that die with a number of its own up, 10 times that */
   FX={6:[6,4,5],3:[3,1,5],1:[1,2,3]},up=i=>i>9?FX[i/10|0]:F[i];
  const tum=(i,j,y=0,a=0)=>g(`translate(0 ${f1(-y)}) rotate(${f1(a)} 24 24)`,die(i,...R[j%4]));
- D.dice={fx:1,s2:1,fr:1,To:1100,Tb:600,Tn:640,A:8,L:8,Ti:420,Tl:520,d:50,
+ D.dice={fx:.72,s2:1,fr:1,To:1100,Tb:600,Tn:640,A:8,L:8,Ti:420,Tl:520,d:50,
   t:(i,h,m,s,u=0)=>s===1?at(24,24,.92,.92,-14,die(i,...R[i%4])):s===2?at(24,24,.94,.94,u*90-45,die(i,...R[Math.floor(u*4)%4])):die(i%10,...up(i)),
   o(i,u){const a=-14+329*u*u,k=Math.floor((a+45)/90);return g(`translate(0 ${f1(-3*Math.abs(Math.sin(u*u*12.566)))})`,at(24,24,.93,.93,a,die(i,...R[k<=0?i%4:k%4])))},
   n:(i,t)=>t<.72?tum(i%10,Math.floor(t*11),12*Math.abs(Math.sin(t*8.7))*(1-t),t*360/.72):jig((t-.72)/.28,die(i%10,...up(i)),.16,46),
@@ -6575,10 +6575,13 @@ function jTurn(){
  const a=[1,...jHas(),2],d=D,go=k=>{if(D!==d)return;d.js=a[k];document.querySelectorAll('#float .b.j').forEach(e=>{e.className=e.className.replace(/\bj[a-k]?(\d+)_(\d+)\b/,(z,c,m)=>jCls(+c,+m,a[k]).slice(3))})};
  if(a.length<3||LT||calm())return;go(0);for(let k=1;k<a.length;k++)setTimeout(go,200+PXA[PSET].To*k/(a.length-1),k);
 }
-/* PXA fx: a piece of three blocks lands with 6, 3 and 1 up, in the order they are read (S.top: which block shows which; its strip is that of the colour + 10 times the number) */
+/* PXA fx: a piece of three blocks lands with 6, 3 and 1 up, in the order they are read (S.top: which block shows which; its strip is that of the colour + 10 times the number).
+   They roll together and stop one after the other: fx is the share of Tn a block rolls before it stops, and the second and the third roll that part once and twice more first */
 const TOP3=[6,3,1];
+const topRoll=D=>{const L=lvK(D).L,m=Math.round(L*D.fx),n=lvN(D,'L'),T=D.Tn*m/L;
+ return`@keyframes lvr{from{background-position:${lvAt(0,n)}}to{background-position:${lvAt(m,n)}}}`+TOP3.map((x,j)=>j?`body[data-wk=p] #board .b.lv.drop.x${x}{animation:drop .28s cubic-bezier(.3,1.6,.5,1),lvr ${T}ms steps(${m}) ${j},lvn ${D.Tn}ms steps(${L}) ${T*j}ms}`:'').join('')};
 const skCss=(D,id)=>D.cm?[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.sk${i}::after{background:${tileU(id,i)} center/100% 100% no-repeat}`).join(''):'';
-const topCss=(D,id)=>D.fx?TOP3.map(x=>[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.x${x}.c${i}{--t:${tileU(id,x*10+i)};--L:var(--p${x*10+i}_L,none);--y:var(--q${x*10+i}_L,var(--t))}`).join('')).join(''):'';
+const topCss=(D,id)=>D.fx?topRoll(D)+TOP3.map(x=>[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.x${x}.c${i}{--t:${tileU(id,x*10+i)};--L:var(--p${x*10+i}_L,none);--y:var(--q${x*10+i}_L,var(--t))}`).join('')).join(''):'';
 /* the pictures of the colours on the board and in the tray are asked for before the previews */
 function lvAsk(){const D=lvD();if(!D||!S)return;if(D.th&&S.tray&&S.grid&&thAll())return thAsk(D);const a=new Set,add=n=>a.add(n);
  S.tray.forEach(p=>{if(p){add(p.c+'_H');add(p.c+'_L');if(D.fx&&SH[p.s].length===3)TOP3.forEach(x=>add(x*10+p.c+'_L'))}});
@@ -8202,9 +8205,10 @@ meow:{vi:['MÉOOO!!!','Hừm… đáng ngờ','Cho em pate đi…','Hê hê, xon
 /* what some worlds add when a piece lands and no line goes: a word (not every time), a sound of their own under the piece's */
 let SAYN=0;
 function picDrop(c,cells){
- const id=PSET;if(!picOn(c))return;const s=PSD[id];if(s){SX.g=.8;s(c);SX.g=1}
+ const id=PSET;if(!picOn(c))return;const s=PSD[id];if(s){SX.g=.8;s(c,cells.size);SX.g=1}
  if((id==='sins'||id==='meow')&&++SAYN%2)capSay(c,id)}
-const PSD={key:c=>SX.clack(0,.8,1350+c*150),bricks:()=>{SX.clack(0,.7,1500);SX.clack(.05,.45,2000)},neon:()=>{SX.zap(0,.3);SX.sizz(.05,.5,.22)},origami:()=>SX.flap(0,.5,2,.05),tarot:()=>SX.flap(0,.5,2,.06),foil:()=>SX.squeak(.02,.4,900),
+/* three dice: a click for each as it comes to rest, lower every time */
+const PSD={dice:(c,n)=>{if(n!==3)return;const t=.46;for(let j=0;j<8;j++)SX.clack(.05+j*.155,.22,rv(1900,2500));for(const j of[0,1,2]){SX.clack(t*(j+1),.95,[1750,1450,1150][j]);SX.thud(t*(j+1),.3)}},key:c=>SX.clack(0,.8,1350+c*150),bricks:()=>{SX.clack(0,.7,1500);SX.clack(.05,.45,2000)},neon:()=>{SX.zap(0,.3);SX.sizz(.05,.5,.22)},origami:()=>SX.flap(0,.5,2,.05),tarot:()=>SX.flap(0,.5,2,.06),foil:()=>SX.squeak(.02,.4,900),
  retro:c=>[()=>SX.shut(0,.6),()=>SX.clack(0,.7,900),()=>{SX.t(0,.06,1318,.14,{type:'square',lp:5000});SX.t(.08,.09,1760,.14,{type:'square',lp:5000})},()=>{SX.t(0,.07,1047,.16,{type:'square',lp:5000});SX.t(.07,.3,2093,.16,{type:'square',lp:5000})},()=>{for(const[t,f]of[[0,1320],[.1,1180],[.2,740],[.3,830]])SX.t(t,.09,f,.12,{type:'square',lp:4500})},()=>SX.clack(0,.5,2600),()=>SX.n(0,.35,500,.25,{f2:2600,q:3})][c]()};
 /* a line said when a piece has landed, in the worlds that have one (PXA cap: which list): two halves, what one thought and what it is */
 let CPT=0;
