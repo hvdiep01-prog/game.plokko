@@ -6504,7 +6504,7 @@ const LVMS=45,lvD=()=>PSK&&wPic()&&PXA[PSET].fr!=null?PXA[PSET]:null;
 const lvK=D=>D.lk||(D.lk={O:D.o?Math.round(D.To/LVMS):0,B:D.Tb?D.B||Math.round(D.Tb/LVMS):1,L:Math.round(D.Tn/(D.mn||LVMS)),M:D.sq?D.sq.length:D.fr||1,P:(D.pt||[]).length});
 const lvF=(D,v,c,j)=>{const k=lvK(D);if(v==='H')return j<k.O?D.o(c,j/k.O):D.t(c,0,0,2,(j-k.O)/k.B);if(j<k.L)return D.n(c,(j+1)/k.L);j-=k.L;return j<k.M?(D.bd||((c,u)=>D.t(c,0,0,0,u)))(c,D.sq?D.sq[j][0]:j/k.M):D.pt[j-k.M].d(c)};
 const lvN=(D,v)=>{const k=lvK(D);return v==='H'?k.O+k.B:k.L+k.M+k.P};
-const lvC=(D,c,r,k)=>D&&!(pkOn()&&PICS[c])?[' lv'+(D.fx&&S.top&&S.top[r*N+k]?' x'+S.top[r*N+k]:''),`;--fp:var(--f${(r*3+k*2)%4})`+(D.pt?`;--ph:${LVB[r*N+k]?0:(r*3+k*2)%4};--bt:${LVB[r*N+k]||0}`:'')]:['',''];
+const lvC=(D,c,r,k)=>D&&!(pkOn()&&PICS[c])?[' lv'+(D.fx&&S.top&&S.top[r*N+k]?' x'+S.top[r*N+k]+(rolls(r*N+k)?' rl':''):''),`;--fp:var(--f${(r*3+k*2)%4})`+(D.fx&&rolls(r*N+k)?`;--rd:${Math.round(ROLL[r*N+k]-performance.now())}ms`:'')+(D.pt?`;--ph:${LVB[r*N+k]?0:(r*3+k*2)%4};--bt:${LVB[r*N+k]||0}`:'')]:['',''];
 /* when the block of each cell had landed (ms): its loose parts begin there, where the landing left them; 0: it was there before */
 let LVB=[];
 function lvLand(drop){const D=lvD(),t=document.timeline?document.timeline.currentTime:null;S.grid.flat().forEach((v,k)=>{if(v<0)LVB[k]=0;else if(drop&&drop.has(k))LVB[k]=D&&t!=null?Math.round(t+D.Tn):0})}
@@ -6578,8 +6578,10 @@ function jTurn(){
 /* PXA fx: a piece of three blocks lands with 6, 3 and 1 up, in the order they are read (S.top: which block shows which; its strip is that of the colour + 10 times the number).
    They roll together and stop one after the other: fx is the share of Tn a block rolls before it stops, and the second and the third roll that part once and twice more first */
 const TOP3=[6,3,1];
+/* when each block began to roll: the board is drawn anew as soon as the next piece is picked up, and the dice roll on where they were (--rd) */
+let ROLL=[];const rolls=k=>performance.now()-(ROLL[k]??-1e4)<1600;
 const topRoll=D=>{const L=lvK(D).L,m=Math.round(L*D.fx),n=lvN(D,'L'),T=D.Tn*m/L;
- return`@keyframes lvr{from{background-position:${lvAt(0,n)}}to{background-position:${lvAt(m,n)}}}`+TOP3.map((x,j)=>j?`body[data-wk=p] #board .b.lv.drop.x${x}{animation:drop .28s cubic-bezier(.3,1.6,.5,1),lvr ${T}ms steps(${m}) ${j},lvn ${D.Tn}ms steps(${L}) ${T*j}ms}`:'').join('')};
+ return`@keyframes lvr{from{background-position:${lvAt(0,n)}}to{background-position:${lvAt(m,n)}}}`+TOP3.map((x,j)=>`body[data-wk=p] #board .b.lv.rl.x${x}{animation:drop .28s cubic-bezier(.3,1.6,.5,1) var(--rd,0ms),${j?`lvr ${T}ms steps(${m}) var(--rd,0ms) ${j},`:''}lvn ${D.Tn}ms steps(${L}) calc(var(--rd,0ms) + ${T*j}ms)}`).join('')};
 const skCss=(D,id)=>D.cm?[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.sk${i}::after{background:${tileU(id,i)} center/100% 100% no-repeat}`).join(''):'';
 const topCss=(D,id)=>D.fx?topRoll(D)+TOP3.map(x=>[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #board .b.lv.x${x}.c${i}{--t:${tileU(id,x*10+i)};--L:var(--p${x*10+i}_L,none);--y:var(--q${x*10+i}_L,var(--t))}`).join('')).join(''):'';
 /* the pictures of the colours on the board and in the tray are asked for before the previews */
@@ -8219,7 +8221,7 @@ let CHB=0;const CHP=150;
 function place(i,r,c){
  const p=S.tray[i],sh=SH[p.s],dropSet=new Set(sh.map(([a,b])=>(r+a)*N+c+b)),before=S.score,wasTut=S.tut;
  if(wasTut){S.tut=0;sv(KT,1)}tutMove=!!wasTut;
- S.top=S.top||Array(N*N).fill(0);sh.forEach(([a,b],j)=>{S.grid[r+a][c+b]=p.c;S.top[(r+a)*N+c+b]=sh.length===3?TOP3[j]:0});
+ S.top=S.top||Array(N*N).fill(0);sh.forEach(([a,b],j)=>{S.grid[r+a][c+b]=p.c;S.top[(r+a)*N+c+b]=sh.length===3?TOP3[j]:0;ROLL[(r+a)*N+c+b]=performance.now()});
  S.sk=S.sk||Array(N*N).fill(0);dropSet.forEach(k=>S.sk[k]=0);
  {const t=thOn(p.c)?thAll():S.th;if(t){const v=thPc(t,dropSet);dropSet.forEach(k=>t[k]=v)}}
  if(p.g&&S.ov){const[a,b]=sh[p.g[0]];S.ov[(r+a)*N+c+b]=p.g[1]}
