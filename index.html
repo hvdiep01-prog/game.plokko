@@ -520,6 +520,7 @@ body:not([data-scr=play]) #fxt,#app:has(#modal:not([hidden]))~#fxt{display:none}
 .sp{position:absolute;transform:translate(-50%,-50%);font:800 var(--z)/1 var(--f);white-space:nowrap;animation:spUp var(--d,1s) cubic-bezier(.2,1,.3,1) forwards}
 @keyframes spUp{0%{scale:.4;opacity:0}15%{scale:1.2;opacity:1}30%{scale:1}80%{opacity:1}100%{translate:0 calc(var(--rise,70px)*-1);opacity:0}}
 .sp.old{--z:24px;--d:.75s;color:#fff;text-shadow:0 3px 0 #0009}
+.sp.rlp{--z:22px;--d:1.2s;--rise:0px}
 .sp.l0{--z:28px;color:#fff;text-shadow:0 3px 0 #0007,0 0 2px #000}
 .sp.l1{--z:34px;color:#fff36b;text-shadow:0 3px 0 #9a5a00,0 0 12px #ffd21f}
 .sp.l2{--z:42px;--d:1.25s;color:#ffb12e;text-shadow:0 4px 0 #7a2c00,0 0 18px #ff8a1f}
@@ -7414,7 +7415,6 @@ const bnc=(vx,vy,F,{G=26,b=.5,r=2.2,end=.86}={})=>(k,s)=>{let t=s,v=vy,y0=0;for(
 const runs=(L,n,o,V,f=()=>0)=>L.S(n,{t:(L.len||10.5)/V*1000,...o,f:(k,s)=>{const[x,y]=al(L,-5.2+V*s,f(s));return[x,y,L.v?1.571:0,1,1,1]}});
 /* TG1 */
 also('wood',c=>{if(c.j%2===0){const V=c.o*rnd(1.5,3);c.S('rg'+c.i,{z1:1,w:1,d:40,t:1500,f:bnc(V,-rnd(3,6),Math.max(.4,c.fl-.35),{b:.42,r:2.7})})}});
-also('sand',c=>{if(c.j%3===1)c.S('rl'+(c.i+(c.j/3|0))%3,{z1:1,w:1.15,d:260,t:1250,f:(k,s)=>{const q=swl(k*4);return[0,.15-.75*q,Math.sin(s*7)*.12,q,q,fdo(k,.82)]}})});
 also('lacquer',c=>{for(let m=0;m<2;m++){const w=rnd(7,12);c.S('mp'+(c.i+m*3+c.j)%7,{e:m,w:rnd(.9,1.3),d:50,t:1200,f:(k,s)=>{const[x,y,a]=thr((m?1:-1)*c.o*(1+c.j%3),-5-m*2,17,4,s);return[x,y,a,Math.cos(s*w)||.01,1,fdo(k,.85)]}})}});
 only('ceramic',(c,o)=>{if(c.n<2)return o(c);c.S('t'+c.i,{t:430,f:k=>[0,0,0,1,1,1]});c.S('kin',{t:430,f:k=>[0,0,0,1,1,cl1(k*5)]});o(late(c,420))});
 line('lantern',L=>{if(!L.m)rest(()=>[{filter:'none'},{filter:'brightness(1.55)',offset:.35},{filter:'none'}],{duration:620,delay:60,easing:'ease-in-out'})});
@@ -8410,6 +8410,20 @@ const PSD={paint:()=>SX.splat(0,.55),dice:(c,n)=>{if(n!==3)return;const t=.46;fo
 let CPT=0;
 function capSay(c,say){const C=CAPS[say||PXA[PSET].cap],W=(C[SET.lang]||C.en)[c];if(!W)return;let e=$('cap');if(!e){e=document.createElement('div');e.id='cap';e.setAttribute('aria-live','polite');$('frame').appendChild(e)}
  e.innerHTML=say?`<b>${W}</b>`:`<b>${W[0]}</b><b>${W[1]}</b>`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(CPT);CPT=setTimeout(()=>e.classList.remove('on'),say?1300:2600)}
+/* the desert: the stone may hide relics. Whether it does: 1 in 5 for one line, 2 in 5 for two, 3 in 5 for three and more; then one, two or three of them, the more the rarer.
+   Each is worth RLP, shown beside it: the "+points" of the lines do not count it */
+const RLP=100,rlRoll=n=>{if(Math.random()>=[0,.2,.4,.6][Math.min(3,n)])return 0;const v=Math.random();return v<.6?1:v<.9?2:3};
+/* m relics come up out of the lines (cells), apart from each other and from the texts at (rectangles on the screen). far(k): how far the cell is from the piece, in cells */
+function relics(m,cells,at,far){
+ const br=$('board').getBoundingClientRect(),cs=br.width/N,s=$('stage').getBoundingClientRect(),g=S,kind=[0,1,2].sort(()=>Math.random()-.5),got=[];
+ const mid=k=>[br.left+(k%N+.5)*cs,br.top+((k/N|0)+.5)*cs],hit=(x,y)=>at.some(a=>x+cs>a[0]&&x-cs<a[2]&&y+cs*.8>a[1]&&y-cs*1.3<a[3]);
+ for(let i=0;i<m;i++){
+  let b=null;for(const k of cells){const[x,y]=mid(k),d=Math.min(4,...got.map(q=>Math.hypot(k%N-q%N,(k/N|0)-(q/N|0)))),v=(hit(x,y)?-20:0)+(d<2?-40:0)+d+Math.random()*4;if(!b||v>b.v)b={k,v}}
+  got.push(b.k);const[X,Y]=mid(b.k),d=240+far(b.k)*35+i*110;
+  SP('rl'+kind[i],X,Y,cs,{z1:1,w:1.45,d,t:1500,f:(k,t)=>{const q=swl(k*4);return[0,.1-.6*q,Math.sin(t*6)*.1,q,q,fdo(k,.86)]}});
+  setTimeout(()=>{if(g===S&&SCR==='play')fxEl('sp rlp','+'+RLP,(X-s.left)/SC,(Y+cs*.3-s.top)/SC,1300)},d+120);
+ }
+}
 /* the chameleons: how many of the lines that go were of one look from end to end, and what each is worth */
 let CHB=0;const CHP=150;
 /* ---------- the bin of the rubbish world ----------
@@ -8471,9 +8485,9 @@ function place(i,r,c){
   cells.forEach(k=>S.grid[k/N|0][k%N]=-1);
   pts+=CHB*CHP;
   const perfect=S.grid.every(row=>row.every(v=>v<0));if(perfect)pts+=500;
-  S.score+=pts;
+  const rl=document.body.dataset.world==='sand'&&picOn(p.c)?rlRoll(n):0;S.score+=pts+rl*RLP;
   if(S.gp)hitGoals(cells,n);
-  LASTD=dropSet;clearFx(cells,rows,cols,p.c,n,pts,perfect,cc);
+  LASTD=dropSet;clearFx(cells,rows,cols,p.c,n,pts,perfect,cc,rl);
   if(thOn(p.c)){const id=PSET,t=thPc(thAll(),dropSet);setTimeout(()=>{if(SCR==='play'&&PSET===id)capSay(t)},PXA[id].cb);thNew(cells)}
  }else{
   S.since++;
@@ -8490,7 +8504,7 @@ function place(i,r,c){
  if(boom){S.phase='end';textThen(()=>{if(!S||S.phase!=='end')return;explode();SND.lose();setTimeout(()=>finish('bomb'),1100)},n?700:300);return}
  if(!S.tray.some(x=>x&&anyFit(x.s))){if(binOk())return void setTimeout(roomChk,n?1100:300);S.phase='end';stopTimer();textThen(stuck,n?900:450)}
 }
-function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
+function clearFx(cells,rows,cols,ci,n,pts,perfect,cc,rl){
  const open=perfect&&S.open,k=tierOf(n,S.combo,perfect),w=open?'CLEAR!':pickWord(k);
  const br=$('board').getBoundingClientRect(),cs=br.width/N,col=pal()[ci],cp=cpal(),bd=$('board').children;
  /* broken blocks burst in many colours (single-colour themes keep their one colour) */
@@ -8533,8 +8547,10 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
  /* the points and "Combo xN" wait until the blocks are gone: before that the pieces flying about would hide them. The sound and the lights come at once */
  const cmb=S.combo;praiseUntil=performance.now()+2600;
- const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N,box=cBox(k,cmb,rows,cols,spAt(pts,px,py,null));
- popOld();popW={g:S,pts,x:px,y:py};
+ const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,
+  /* three relics need the whole width of their rows: the points make way, to under the rows or over them */
+  r0=Math.min(...rows),r1=Math.max(...rows),py=b.y+(rl===3&&!cols.length?r1<6?r1+1.8:r0>1?r0-1.2:sy/m+.5:sy/m+.5)*b.h/N,box=cBox(k,cmb,rows,cols,spAt(pts,px,py,null));
+ popOld();popW={g:S,pts,x:px,y:py};if(rl)relics(rl,cells,txtRects(pts,px,py,box),k=>Math.abs(k%N-ox)+Math.abs((k/N|0)-oy));
  setTimeout(()=>{recShrink();hush('.pr,.sp:not(.old),.ban,.toast');scoreBump(pts);if(cmb<2||k===6)SND.praise(k);tierFx(k)},calm()?60:140);
  const far=Math.max(...[...cells].map(q=>rows.includes(q/N|0)?Math.abs(q%N-ox):Math.abs((q/N|0)-oy)));
  afterBreak(()=>{popW=null;callout(k,cmb,box);scorePop(pts,px,py,box);praiseUntil=performance.now()+(box?PDUR[k]*.8:900)},pw&&!calm()?(PBS[document.body.dataset.world]?N-1:far)*(PBD[document.body.dataset.world]??20)+40:520,pw?txtRects(pts,px,py,box):null);
