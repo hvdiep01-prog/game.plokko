@@ -314,6 +314,19 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 .toast.lvt span{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;font-size:18px}
 .toast.lvt span svg{width:27px;height:27px;flex:none}
 .srow{width:100%;height:90px;display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;flex:none}
+/* the bin of the rubbish world, left of the score: a piece dropped in it is thrown away, BINM times a game */
+#pmasw{position:relative;align-self:stretch}
+#tbin{position:absolute;left:0;bottom:3px;display:flex;align-items:center;gap:4px}
+#tbin[hidden]{display:none}
+#tbin svg{width:50px;height:55px;overflow:visible;flex:none}
+#tbin .ld{transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
+#tbin.op .ld{transform:translate(10px,-22px) rotate(16deg)}
+#tbin b{font-size:15px;line-height:1;padding:4px 7px;border-radius:10px;background:#1b1430;color:#fff;white-space:nowrap}
+#tbin.out b{color:#a99fc4}
+#tbin.hit svg{transform-origin:50% 100%;animation:tb-hit .34s ease-out}
+#tbin.ask svg{transform-origin:50% 100%;animation:tb-ask .5s ease-in-out 3}
+@keyframes tb-hit{25%{transform:scale(1.14,.84)}55%{transform:scale(.94,1.07)}}
+@keyframes tb-ask{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
 #pmas{width:86px;height:86px;filter:drop-shadow(0 4px 5px #0005)}
 .sbox{display:grid;justify-items:center}
 #score{font:800 58px/1 var(--f);text-shadow:0 4px 0 #0000003a;--bs:1.1}
@@ -1117,7 +1130,7 @@ body[data-skin=mosaic] .b::before,body[data-skin=duo] .b::before{border-radius:0
   </section>
   <section id="play" class="scr" hidden>
    <div class="top"><button class="ib" data-act="home" data-tl="home" id="hexit"><svg><use href="#i-home"/></svg></button><div class="pill" id="hpill"></div><div class="grp"><button class="ib" data-act="rs" data-tl="retry"><svg><use href="#i-retry"/></svg></button><button class="ib" data-act="set" data-tl="settings"><svg><use href="#i-gear"/></svg></button></div></div>
-   <div class="srow"><div id="pmasw"></div><div class="sbox"><b id="score">0</b><button class="prog" id="sbar" data-act="goals" hidden><i></i><span></span></button><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
+   <div class="srow"><div id="pmasw"><div id="tbin" role="img" hidden></div></div><div class="sbox"><b id="score">0</b><button class="prog" id="sbar" data-act="goals" hidden><i></i><span></span></button><small id="sub"></small></div><div class="cbw"><div id="combo" hidden></div></div></div>
    <div class="info"><div class="prog"><i id="bar"></i><span id="ptxt"></span></div><button class="gls" id="goals" data-act="goals" hidden></button><div id="timer" hidden><svg><use href="#i-clock"/></svg><b>2:00</b></div></div>
    <div class="mid" id="mid"><div class="frame" id="frame"><div class="lights" id="lights" aria-hidden="true"></div><div id="edl" aria-hidden="true"></div><div id="board"></div></div><div class="tray" id="tray"></div><div id="wbox"><div id="wtabs" role="tablist" hidden></div><div id="wpick" role="radiogroup" hidden></div></div></div>
    <div id="tut" hidden><div class="tx"><b id="tuT"></b><span id="tuS"></span></div><button id="tuSkip"></button></div>
@@ -1153,16 +1166,16 @@ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANGS=[['en','English'],['vi','Tiếng Việt'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['id','Bahasa Indonesia'],['ja','日本語'],['ko','한국어'],['zh','中文']];
 const LOC={en:'en-US',vi:'vi-VN',es:'es-ES',pt:'pt-BR',fr:'fr-FR',de:'de-DE',id:'id-ID',ja:'ja-JP',ko:'ko-KR',zh:'zh-CN'};
 const T={
-en:{swB:'Change the picture',swA:'Change all 3',swN:'Picture {n}',classic:'Classic',rush:'Time Rush',cont:'Continue',best:'Best',target:'Target',settings:'Settings',sfx:'Sound',music:'Music',voice:'Voice',vib:'Vibration',theme:'Theme',lang:'Language',done:'Done',classicD:'Easy blocks to 3,000, then random',mixT:'Random blocks!',mixD:'Any shape can appear now',sk_photo:'Photo',pick:'Choose photo',crop:'Crop photo',cropH:'Drag to move · pinch or scroll to zoom',cropR:'Reset',cropZ:'Zoom',photoErr:"This photo couldn't be used",rushD:'Score 1,000 in 2 minutes',goal:'Reach {n} points',noSpace:'Out of space!',timeUp:"Time's up!",won:'Challenge complete!',newBest:'New best!',retry:'Retry',home:'Home',again:'Play again',moves:'Moves: {n}',par:'3 stars: {n} moves or fewer',score:'Score',timeLeft:'{n}s left',lost:'Combo lost',rushStars:'3 stars: 60s left · 2 stars: 30s left',sk_candy:'Candy',},
-vi:{swB:'Đổi hình khối',swA:'Đổi cả 3 khối',swN:'Hình {n}',classic:'Cổ điển',rush:'Đua giờ',cont:'Chơi tiếp',best:'Kỷ lục',target:'Mục tiêu',settings:'Cài đặt',sfx:'Âm thanh',music:'Nhạc nền',voice:'Giọng đọc',vib:'Rung',theme:'Giao diện',lang:'Ngôn ngữ',done:'Xong',classicD:'Khối dễ đến 3.000 điểm, sau đó ngẫu nhiên',mixT:'Khối ngẫu nhiên!',mixD:'Từ giờ mọi loại khối đều có thể ra',sk_photo:'Ảnh riêng',pick:'Chọn ảnh',crop:'Cắt ảnh',cropH:'Kéo để di chuyển · chụm hoặc lăn chuột để phóng to',cropR:'Đặt lại',cropZ:'Thu phóng',photoErr:'Không dùng được ảnh này',rushD:'Đạt 1.000 điểm trong 2 phút',goal:'Đạt {n} điểm',noSpace:'Hết chỗ rồi!',timeUp:'Hết giờ!',won:'Hoàn thành thử thách!',newBest:'Kỷ lục mới!',retry:'Chơi lại',home:'Trang chủ',again:'Chơi lại',moves:'Lượt: {n}',par:'3 sao: tối đa {n} lượt',score:'Điểm',timeLeft:'còn {n} giây',lost:'Mất combo',rushStars:'3 sao: còn 60 giây · 2 sao: còn 30 giây',sk_candy:'Kẹo ngọt',},
-es:{swB:'Cambiar el dibujo',swA:'Cambiar los 3',swN:'Dibujo {n}',classic:'Clásico',rush:'Contrarreloj',cont:'Continuar',best:'Récord',target:'Meta',settings:'Ajustes',sfx:'Sonido',music:'Música',voice:'Voz',vib:'Vibración',theme:'Tema',lang:'Idioma',done:'Listo',classicD:'Bloques fáciles hasta 3.000, luego al azar',mixT:'¡Bloques al azar!',mixD:'Ahora puede salir cualquier forma',sk_photo:'Foto',pick:'Elegir foto',crop:'Recortar foto',cropH:'Arrastra para mover · pellizca o usa la rueda para hacer zoom',cropR:'Restablecer',cropZ:'Zoom',photoErr:'No se pudo usar esta foto',rushD:'Logra 1.000 puntos en 2 minutos',goal:'Llega a {n} puntos',noSpace:'¡Sin espacio!',timeUp:'¡Se acabó el tiempo!',won:'¡Reto superado!',newBest:'¡Nuevo récord!',retry:'Reintentar',home:'Inicio',again:'Jugar otra vez',moves:'Jugadas: {n}',par:'3 estrellas: {n} jugadas o menos',score:'Puntos',timeLeft:'quedan {n} s',lost:'Combo perdido',rushStars:'3 estrellas: quedan 60 s · 2 estrellas: 30 s',sk_candy:'Caramelo',},
-pt:{swB:'Mudar o desenho',swA:'Mudar os 3',swN:'Desenho {n}',classic:'Clássico',rush:'Contra o tempo',cont:'Continuar',best:'Recorde',target:'Meta',settings:'Ajustes',sfx:'Som',music:'Música',voice:'Voz',vib:'Vibração',theme:'Tema',lang:'Idioma',done:'Pronto',classicD:'Blocos fáceis até 3.000, depois aleatórios',mixT:'Blocos aleatórios!',mixD:'Agora qualquer forma pode aparecer',sk_photo:'Foto',pick:'Escolher foto',crop:'Recortar foto',cropH:'Arraste para mover · faça pinça ou role para dar zoom',cropR:'Redefinir',cropZ:'Zoom',photoErr:'Não foi possível usar esta foto',rushD:'Faça 1.000 pontos em 2 minutos',goal:'Alcance {n} pontos',noSpace:'Sem espaço!',timeUp:'Tempo esgotado!',won:'Desafio concluído!',newBest:'Novo recorde!',retry:'Tentar de novo',home:'Início',again:'Jogar de novo',moves:'Jogadas: {n}',par:'3 estrelas: até {n} jogadas',score:'Pontos',timeLeft:'restam {n} s',lost:'Combo perdido',rushStars:'3 estrelas: restam 60 s · 2 estrelas: 30 s',sk_candy:'Doce',},
-fr:{swB:'Changer le dessin',swA:'Changer les 3',swN:'Dessin {n}',classic:'Classique',rush:'Contre-la-montre',cont:'Continuer',best:'Record',target:'Objectif',settings:'Réglages',sfx:'Sons',music:'Musique',voice:'Voix',vib:'Vibration',theme:'Thème',lang:'Langue',done:'OK',classicD:"Blocs faciles jusqu'à 3 000, puis au hasard",mixT:'Blocs au hasard !',mixD:'Toutes les formes peuvent apparaître',sk_photo:'Photo',pick:'Choisir une photo',crop:'Recadrer la photo',cropH:'Glissez pour déplacer · pincez ou faites défiler pour zoomer',cropR:'Réinitialiser',cropZ:'Zoom',photoErr:"Impossible d'utiliser cette photo",rushD:'1 000 points en 2 minutes',goal:'Atteignez {n} points',noSpace:'Plus de place !',timeUp:'Temps écoulé !',won:'Défi réussi !',newBest:'Nouveau record !',retry:'Réessayer',home:'Accueil',again:'Rejouer',moves:'Coups : {n}',par:'3 étoiles : {n} coups max',score:'Score',timeLeft:'{n} s restantes',lost:'Combo perdu',rushStars:'3 étoiles : 60 s restantes · 2 étoiles : 30 s',sk_candy:'Bonbon',},
-de:{swB:'Bild ändern',swA:'Alle 3 ändern',swN:'Bild {n}',classic:'Klassisch',rush:'Zeitrennen',cont:'Weiter',best:'Rekord',target:'Ziel',settings:'Einstellungen',sfx:'Sound',music:'Musik',voice:'Stimme',vib:'Vibration',theme:'Design',lang:'Sprache',done:'Fertig',classicD:'Leichte Blöcke bis 3.000, dann zufällig',mixT:'Zufällige Blöcke!',mixD:'Jetzt kann jede Form kommen',sk_photo:'Foto',pick:'Foto wählen',crop:'Foto zuschneiden',cropH:'Ziehen zum Verschieben · Finger spreizen oder scrollen zum Zoomen',cropR:'Zurücksetzen',cropZ:'Zoom',photoErr:'Dieses Foto geht leider nicht',rushD:'1.000 Punkte in 2 Minuten',goal:'Erreiche {n} Punkte',noSpace:'Kein Platz mehr!',timeUp:'Zeit abgelaufen!',won:'Herausforderung geschafft!',newBest:'Neuer Rekord!',retry:'Nochmal',home:'Start',again:'Nochmal spielen',moves:'Züge: {n}',par:'3 Sterne: höchstens {n} Züge',score:'Punkte',timeLeft:'noch {n} s',lost:'Combo verloren',rushStars:'3 Sterne: 60 s übrig · 2 Sterne: 30 s',sk_candy:'Bonbon',},
-id:{swB:'Ganti gambar',swA:'Ganti ketiganya',swN:'Gambar {n}',classic:'Klasik',rush:'Lomba Waktu',cont:'Lanjutkan',best:'Rekor',target:'Target',settings:'Pengaturan',sfx:'Efek',music:'Musik',voice:'Suara',vib:'Getar',theme:'Tema',lang:'Bahasa',done:'Selesai',classicD:'Blok mudah sampai 3.000, lalu acak',mixT:'Blok acak!',mixD:'Sekarang semua bentuk bisa muncul',sk_photo:'Foto',pick:'Pilih foto',crop:'Potong foto',cropH:'Geser untuk memindah · cubit atau gulir untuk zoom',cropR:'Atur ulang',cropZ:'Zoom',photoErr:'Foto ini tidak bisa dipakai',rushD:'Raih 1.000 poin dalam 2 menit',goal:'Capai {n} poin',noSpace:'Tidak ada tempat!',timeUp:'Waktu habis!',won:'Tantangan selesai!',newBest:'Rekor baru!',retry:'Ulangi',home:'Beranda',again:'Main lagi',moves:'Langkah: {n}',par:'3 bintang: maks. {n} langkah',score:'Skor',timeLeft:'sisa {n} detik',lost:'Kombo putus',rushStars:'3 bintang: sisa 60 dtk · 2 bintang: sisa 30 dtk',sk_candy:'Permen',},
-ja:{swB:'絵をかえる',swA:'3つともかえる',swN:'絵 {n}',classic:'クラシック',rush:'タイムラッシュ',cont:'つづきから',best:'ベスト',target:'目標',settings:'設定',sfx:'効果音',music:'BGM',voice:'ボイス',vib:'バイブ',theme:'テーマ',lang:'言語',done:'完了',classicD:'3,000点まではかんたん、その後はランダム',mixT:'ランダムブロック！',mixD:'ここからはどんな形も出るよ',sk_photo:'写真',pick:'写真を選ぶ',crop:'写真を切り抜く',cropH:'ドラッグで移動・ピンチかスクロールで拡大',cropR:'リセット',cropZ:'ズーム',photoErr:'この写真は使えません',rushD:'2分で1,000点を目指そう',goal:'{n}点を目指そう',noSpace:'置ける場所がない！',timeUp:'タイムアップ！',won:'チャレンジ達成！',newBest:'ベスト更新！',retry:'リトライ',home:'ホーム',again:'もう一度',moves:'{n}手',par:'星3つ：{n}手以内',score:'スコア',timeLeft:'残り{n}秒',lost:'コンボ終了',rushStars:'星3つ：残り60秒 · 星2つ：残り30秒',sk_candy:'キャンディ',},
-ko:{swB:'그림 바꾸기',swA:'3개 모두 바꾸기',swN:'그림 {n}',classic:'클래식',rush:'타임 러시',cont:'이어하기',best:'최고 기록',target:'목표',settings:'설정',sfx:'효과음',music:'배경음악',voice:'음성',vib:'진동',theme:'테마',lang:'언어',done:'완료',classicD:'3,000점까지 쉬운 블록, 그다음은 랜덤',mixT:'랜덤 블록!',mixD:'이제 모든 모양이 나와요',sk_photo:'사진',pick:'사진 선택',crop:'사진 자르기',cropH:'드래그해서 이동 · 핀치 또는 스크롤로 확대',cropR:'초기화',cropZ:'확대',photoErr:'이 사진은 사용할 수 없어요',rushD:'2분 안에 1,000점',goal:'{n}점 달성',noSpace:'놓을 곳이 없어요!',timeUp:'시간 종료!',won:'도전 성공!',newBest:'최고 기록 경신!',retry:'다시 하기',home:'홈',again:'다시 하기',moves:'{n}수',par:'별 3개: {n}수 이내',score:'점수',timeLeft:'{n}초 남음',lost:'콤보 끊김',rushStars:'별 3개: 60초 남김 · 별 2개: 30초 남김',sk_candy:'캔디',},
-zh:{swB:'更换图案',swA:'三个都换',swN:'图案 {n}',classic:'经典',rush:'限时挑战',cont:'继续',best:'最高分',target:'目标',settings:'设置',sfx:'音效',music:'音乐',voice:'语音',vib:'振动',theme:'主题',lang:'语言',done:'完成',classicD:'3000分前是简单方块，之后随机',mixT:'随机方块！',mixD:'现在任何形状都会出现',sk_photo:'照片',pick:'选择照片',crop:'裁剪照片',cropH:'拖动移动 · 双指或滚轮缩放',cropR:'重置',cropZ:'缩放',photoErr:'无法使用这张照片',rushD:'2分钟内得到1000分',goal:'达到{n}分',noSpace:'没有空位了！',timeUp:'时间到！',won:'挑战成功！',newBest:'新纪录！',retry:'重试',home:'主页',again:'再玩一次',moves:'{n}步',par:'3星：{n}步以内',score:'得分',timeLeft:'剩余{n}秒',lost:'连击中断',rushStars:'3星：剩余60秒 · 2星：剩余30秒',sk_candy:'糖果',}
+en:{binT:'Bin',binH:'Drag a block into the bin to throw it away',swB:'Change the picture',swA:'Change all 3',swN:'Picture {n}',classic:'Classic',rush:'Time Rush',cont:'Continue',best:'Best',target:'Target',settings:'Settings',sfx:'Sound',music:'Music',voice:'Voice',vib:'Vibration',theme:'Theme',lang:'Language',done:'Done',classicD:'Easy blocks to 3,000, then random',mixT:'Random blocks!',mixD:'Any shape can appear now',sk_photo:'Photo',pick:'Choose photo',crop:'Crop photo',cropH:'Drag to move · pinch or scroll to zoom',cropR:'Reset',cropZ:'Zoom',photoErr:"This photo couldn't be used",rushD:'Score 1,000 in 2 minutes',goal:'Reach {n} points',noSpace:'Out of space!',timeUp:"Time's up!",won:'Challenge complete!',newBest:'New best!',retry:'Retry',home:'Home',again:'Play again',moves:'Moves: {n}',par:'3 stars: {n} moves or fewer',score:'Score',timeLeft:'{n}s left',lost:'Combo lost',rushStars:'3 stars: 60s left · 2 stars: 30s left',sk_candy:'Candy',},
+vi:{binT:'Thùng rác',binH:'Kéo một khối vào thùng rác để bỏ đi',swB:'Đổi hình khối',swA:'Đổi cả 3 khối',swN:'Hình {n}',classic:'Cổ điển',rush:'Đua giờ',cont:'Chơi tiếp',best:'Kỷ lục',target:'Mục tiêu',settings:'Cài đặt',sfx:'Âm thanh',music:'Nhạc nền',voice:'Giọng đọc',vib:'Rung',theme:'Giao diện',lang:'Ngôn ngữ',done:'Xong',classicD:'Khối dễ đến 3.000 điểm, sau đó ngẫu nhiên',mixT:'Khối ngẫu nhiên!',mixD:'Từ giờ mọi loại khối đều có thể ra',sk_photo:'Ảnh riêng',pick:'Chọn ảnh',crop:'Cắt ảnh',cropH:'Kéo để di chuyển · chụm hoặc lăn chuột để phóng to',cropR:'Đặt lại',cropZ:'Thu phóng',photoErr:'Không dùng được ảnh này',rushD:'Đạt 1.000 điểm trong 2 phút',goal:'Đạt {n} điểm',noSpace:'Hết chỗ rồi!',timeUp:'Hết giờ!',won:'Hoàn thành thử thách!',newBest:'Kỷ lục mới!',retry:'Chơi lại',home:'Trang chủ',again:'Chơi lại',moves:'Lượt: {n}',par:'3 sao: tối đa {n} lượt',score:'Điểm',timeLeft:'còn {n} giây',lost:'Mất combo',rushStars:'3 sao: còn 60 giây · 2 sao: còn 30 giây',sk_candy:'Kẹo ngọt',},
+es:{binT:'Basura',binH:'Arrastra un bloque al cubo para tirarlo',swB:'Cambiar el dibujo',swA:'Cambiar los 3',swN:'Dibujo {n}',classic:'Clásico',rush:'Contrarreloj',cont:'Continuar',best:'Récord',target:'Meta',settings:'Ajustes',sfx:'Sonido',music:'Música',voice:'Voz',vib:'Vibración',theme:'Tema',lang:'Idioma',done:'Listo',classicD:'Bloques fáciles hasta 3.000, luego al azar',mixT:'¡Bloques al azar!',mixD:'Ahora puede salir cualquier forma',sk_photo:'Foto',pick:'Elegir foto',crop:'Recortar foto',cropH:'Arrastra para mover · pellizca o usa la rueda para hacer zoom',cropR:'Restablecer',cropZ:'Zoom',photoErr:'No se pudo usar esta foto',rushD:'Logra 1.000 puntos en 2 minutos',goal:'Llega a {n} puntos',noSpace:'¡Sin espacio!',timeUp:'¡Se acabó el tiempo!',won:'¡Reto superado!',newBest:'¡Nuevo récord!',retry:'Reintentar',home:'Inicio',again:'Jugar otra vez',moves:'Jugadas: {n}',par:'3 estrellas: {n} jugadas o menos',score:'Puntos',timeLeft:'quedan {n} s',lost:'Combo perdido',rushStars:'3 estrellas: quedan 60 s · 2 estrellas: 30 s',sk_candy:'Caramelo',},
+pt:{binT:'Lixeira',binH:'Arraste um bloco até a lixeira para jogá-lo fora',swB:'Mudar o desenho',swA:'Mudar os 3',swN:'Desenho {n}',classic:'Clássico',rush:'Contra o tempo',cont:'Continuar',best:'Recorde',target:'Meta',settings:'Ajustes',sfx:'Som',music:'Música',voice:'Voz',vib:'Vibração',theme:'Tema',lang:'Idioma',done:'Pronto',classicD:'Blocos fáceis até 3.000, depois aleatórios',mixT:'Blocos aleatórios!',mixD:'Agora qualquer forma pode aparecer',sk_photo:'Foto',pick:'Escolher foto',crop:'Recortar foto',cropH:'Arraste para mover · faça pinça ou role para dar zoom',cropR:'Redefinir',cropZ:'Zoom',photoErr:'Não foi possível usar esta foto',rushD:'Faça 1.000 pontos em 2 minutos',goal:'Alcance {n} pontos',noSpace:'Sem espaço!',timeUp:'Tempo esgotado!',won:'Desafio concluído!',newBest:'Novo recorde!',retry:'Tentar de novo',home:'Início',again:'Jogar de novo',moves:'Jogadas: {n}',par:'3 estrelas: até {n} jogadas',score:'Pontos',timeLeft:'restam {n} s',lost:'Combo perdido',rushStars:'3 estrelas: restam 60 s · 2 estrelas: 30 s',sk_candy:'Doce',},
+fr:{binT:'Poubelle',binH:'Glissez un bloc dans la poubelle pour le jeter',swB:'Changer le dessin',swA:'Changer les 3',swN:'Dessin {n}',classic:'Classique',rush:'Contre-la-montre',cont:'Continuer',best:'Record',target:'Objectif',settings:'Réglages',sfx:'Sons',music:'Musique',voice:'Voix',vib:'Vibration',theme:'Thème',lang:'Langue',done:'OK',classicD:"Blocs faciles jusqu'à 3 000, puis au hasard",mixT:'Blocs au hasard !',mixD:'Toutes les formes peuvent apparaître',sk_photo:'Photo',pick:'Choisir une photo',crop:'Recadrer la photo',cropH:'Glissez pour déplacer · pincez ou faites défiler pour zoomer',cropR:'Réinitialiser',cropZ:'Zoom',photoErr:"Impossible d'utiliser cette photo",rushD:'1 000 points en 2 minutes',goal:'Atteignez {n} points',noSpace:'Plus de place !',timeUp:'Temps écoulé !',won:'Défi réussi !',newBest:'Nouveau record !',retry:'Réessayer',home:'Accueil',again:'Rejouer',moves:'Coups : {n}',par:'3 étoiles : {n} coups max',score:'Score',timeLeft:'{n} s restantes',lost:'Combo perdu',rushStars:'3 étoiles : 60 s restantes · 2 étoiles : 30 s',sk_candy:'Bonbon',},
+de:{binT:'Mülleimer',binH:'Zieh einen Block in den Mülleimer, um ihn wegzuwerfen',swB:'Bild ändern',swA:'Alle 3 ändern',swN:'Bild {n}',classic:'Klassisch',rush:'Zeitrennen',cont:'Weiter',best:'Rekord',target:'Ziel',settings:'Einstellungen',sfx:'Sound',music:'Musik',voice:'Stimme',vib:'Vibration',theme:'Design',lang:'Sprache',done:'Fertig',classicD:'Leichte Blöcke bis 3.000, dann zufällig',mixT:'Zufällige Blöcke!',mixD:'Jetzt kann jede Form kommen',sk_photo:'Foto',pick:'Foto wählen',crop:'Foto zuschneiden',cropH:'Ziehen zum Verschieben · Finger spreizen oder scrollen zum Zoomen',cropR:'Zurücksetzen',cropZ:'Zoom',photoErr:'Dieses Foto geht leider nicht',rushD:'1.000 Punkte in 2 Minuten',goal:'Erreiche {n} Punkte',noSpace:'Kein Platz mehr!',timeUp:'Zeit abgelaufen!',won:'Herausforderung geschafft!',newBest:'Neuer Rekord!',retry:'Nochmal',home:'Start',again:'Nochmal spielen',moves:'Züge: {n}',par:'3 Sterne: höchstens {n} Züge',score:'Punkte',timeLeft:'noch {n} s',lost:'Combo verloren',rushStars:'3 Sterne: 60 s übrig · 2 Sterne: 30 s',sk_candy:'Bonbon',},
+id:{binT:'Tempat sampah',binH:'Seret satu blok ke tempat sampah untuk membuangnya',swB:'Ganti gambar',swA:'Ganti ketiganya',swN:'Gambar {n}',classic:'Klasik',rush:'Lomba Waktu',cont:'Lanjutkan',best:'Rekor',target:'Target',settings:'Pengaturan',sfx:'Efek',music:'Musik',voice:'Suara',vib:'Getar',theme:'Tema',lang:'Bahasa',done:'Selesai',classicD:'Blok mudah sampai 3.000, lalu acak',mixT:'Blok acak!',mixD:'Sekarang semua bentuk bisa muncul',sk_photo:'Foto',pick:'Pilih foto',crop:'Potong foto',cropH:'Geser untuk memindah · cubit atau gulir untuk zoom',cropR:'Atur ulang',cropZ:'Zoom',photoErr:'Foto ini tidak bisa dipakai',rushD:'Raih 1.000 poin dalam 2 menit',goal:'Capai {n} poin',noSpace:'Tidak ada tempat!',timeUp:'Waktu habis!',won:'Tantangan selesai!',newBest:'Rekor baru!',retry:'Ulangi',home:'Beranda',again:'Main lagi',moves:'Langkah: {n}',par:'3 bintang: maks. {n} langkah',score:'Skor',timeLeft:'sisa {n} detik',lost:'Kombo putus',rushStars:'3 bintang: sisa 60 dtk · 2 bintang: sisa 30 dtk',sk_candy:'Permen',},
+ja:{binT:'ゴミ箱',binH:'ブロックをゴミ箱に入れて捨てよう',swB:'絵をかえる',swA:'3つともかえる',swN:'絵 {n}',classic:'クラシック',rush:'タイムラッシュ',cont:'つづきから',best:'ベスト',target:'目標',settings:'設定',sfx:'効果音',music:'BGM',voice:'ボイス',vib:'バイブ',theme:'テーマ',lang:'言語',done:'完了',classicD:'3,000点まではかんたん、その後はランダム',mixT:'ランダムブロック！',mixD:'ここからはどんな形も出るよ',sk_photo:'写真',pick:'写真を選ぶ',crop:'写真を切り抜く',cropH:'ドラッグで移動・ピンチかスクロールで拡大',cropR:'リセット',cropZ:'ズーム',photoErr:'この写真は使えません',rushD:'2分で1,000点を目指そう',goal:'{n}点を目指そう',noSpace:'置ける場所がない！',timeUp:'タイムアップ！',won:'チャレンジ達成！',newBest:'ベスト更新！',retry:'リトライ',home:'ホーム',again:'もう一度',moves:'{n}手',par:'星3つ：{n}手以内',score:'スコア',timeLeft:'残り{n}秒',lost:'コンボ終了',rushStars:'星3つ：残り60秒 · 星2つ：残り30秒',sk_candy:'キャンディ',},
+ko:{binT:'쓰레기통',binH:'블록을 쓰레기통에 끌어다 버리세요',swB:'그림 바꾸기',swA:'3개 모두 바꾸기',swN:'그림 {n}',classic:'클래식',rush:'타임 러시',cont:'이어하기',best:'최고 기록',target:'목표',settings:'설정',sfx:'효과음',music:'배경음악',voice:'음성',vib:'진동',theme:'테마',lang:'언어',done:'완료',classicD:'3,000점까지 쉬운 블록, 그다음은 랜덤',mixT:'랜덤 블록!',mixD:'이제 모든 모양이 나와요',sk_photo:'사진',pick:'사진 선택',crop:'사진 자르기',cropH:'드래그해서 이동 · 핀치 또는 스크롤로 확대',cropR:'초기화',cropZ:'확대',photoErr:'이 사진은 사용할 수 없어요',rushD:'2분 안에 1,000점',goal:'{n}점 달성',noSpace:'놓을 곳이 없어요!',timeUp:'시간 종료!',won:'도전 성공!',newBest:'최고 기록 경신!',retry:'다시 하기',home:'홈',again:'다시 하기',moves:'{n}수',par:'별 3개: {n}수 이내',score:'점수',timeLeft:'{n}초 남음',lost:'콤보 끊김',rushStars:'별 3개: 60초 남김 · 별 2개: 30초 남김',sk_candy:'캔디',},
+zh:{binT:'垃圾桶',binH:'把方块拖进垃圾桶丢掉',swB:'更换图案',swA:'三个都换',swN:'图案 {n}',classic:'经典',rush:'限时挑战',cont:'继续',best:'最高分',target:'目标',settings:'设置',sfx:'音效',music:'音乐',voice:'语音',vib:'振动',theme:'主题',lang:'语言',done:'完成',classicD:'3000分前是简单方块，之后随机',mixT:'随机方块！',mixD:'现在任何形状都会出现',sk_photo:'照片',pick:'选择照片',crop:'裁剪照片',cropH:'拖动移动 · 双指或滚轮缩放',cropR:'重置',cropZ:'缩放',photoErr:'无法使用这张照片',rushD:'2分钟内得到1000分',goal:'达到{n}分',noSpace:'没有空位了！',timeUp:'时间到！',won:'挑战成功！',newBest:'新纪录！',retry:'重试',home:'主页',again:'再玩一次',moves:'{n}步',par:'3星：{n}步以内',score:'得分',timeLeft:'剩余{n}秒',lost:'连击中断',rushStars:'3星：剩余60秒 · 2星：剩余30秒',sk_candy:'糖果',}
 };
 /* the three photo themes: photo as background / photo spread over the blocks / both at once */
 Object.entries({en:['Background','Photo blocks','Both','Your photo'],vi:['Ảnh nền','Ảnh trên khối','Nền + khối','Ảnh của bạn'],es:['Fondo','Foto en bloques','Fondo + bloques','Tu foto'],pt:['Fundo','Foto nos blocos','Fundo + blocos','Sua foto'],fr:['Fond','Photo en blocs','Fond + blocs','Ta photo'],de:['Hintergrund','Fotoblöcke','Beides','Dein Foto'],id:['Latar foto','Foto di blok','Latar + blok','Fotomu'],ja:['背景写真','写真ブロック','背景+ブロック','あなたの写真'],ko:['배경 사진','사진 블록','배경+블록','내 사진'],zh:['背景照片','照片方块','背景+方块','我的照片']}).forEach(([l,[a,b,c,d]])=>{Object.assign(T[l],{sk_photo:a,sk_mosaic:b,sk_duo:c,myph:d})});
@@ -8150,7 +8163,7 @@ $('tray').addEventListener('click',e=>{
 document.addEventListener('pointerdown',e=>{if(SWI>=0&&!e.target.closest('#swp,.swb'))swClose()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')swClose()});
 function hud(){
- if(!S)return;const m=S.mode;
+ if(!S)return;const m=S.mode;binDraw();
  const hp=$('hpill');
  hp.innerHTML=m==='level'?`${ic('piece')}<span>${artGot(artOf(S.lv))}/${artN(artOf(S.lv))}</span>`:m==='daily'?`${ic('i-cal')}<span>${dayLabel(S.day)}</span>`:`${ic('crown')}<span>${fmt(Math.max(PRG.best[m],S.score))}</span>`;
  /* in a level the corner button leads out to the list of levels, elsewhere to the home screen */
@@ -8219,6 +8232,37 @@ function capSay(c,say){const C=CAPS[say||PXA[PSET].cap],W=(C[SET.lang]||C.en)[c]
  e.innerHTML=say?`<b>${W}</b>`:`<b>${W[0]}</b><b>${W[1]}</b>`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(CPT);CPT=setTimeout(()=>e.classList.remove('on'),say?1300:2600)}
 /* the chameleons: how many of the lines that go were of one look from end to end, and what each is worth */
 let CHB=0;const CHP=150;
+/* ---------- the bin of the rubbish world ----------
+   A waiting piece dropped in it is thrown away, BINM times a game (S.bin: how many so far). While it can still be used a game with no room left is not over */
+const BINM=2;
+const binHas=()=>!!S&&!S.tut&&document.body.dataset.world==='trash',binOk=()=>binHas()&&(S.bin||0)<BINM;
+function binDraw(){
+ const e=$('tbin'),on=binHas();e.hidden=!on;if(!on)return;
+ const n=Math.min(BINM,S.bin||0),k=String(n);e.setAttribute('aria-label',`${t('binT')} ${n}/${BINM}`);if(e.dataset.n===k)return;e.dataset.n=k;
+ const s=PXA.trash.s,out=n>=BINM,z=out?'':'2',pt=(q,i)=>(typeof s[q]==='function'?s[q]():s[q])[2].replace(/(id="|url\(#)(\w+)/g,'$1tb'+i+'$2');
+ e.classList.toggle('out',out);e.innerHTML=`<svg viewBox="0 -7 136 150" aria-hidden="true">${pt('bk',0)}${pt('bf'+z,1)}<g class="ld"><g transform="translate(0 -7)">${pt('ld'+z,2)}</g></g></svg><b>${n}/${BINM}</b>`;
+}
+/* is the piece in hand over the bin: its middle or the finger */
+function binOver(d){
+ if(!binOk()||d.L==null)return false;const r=$('tbin').querySelector('svg').getBoundingClientRect(),m=16*SC,at=(x,y)=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m/2;
+ return at(d.L+d.W/2,d.T+d.H/2)||at(d.x,d.y);
+}
+const binAct=(c,ms)=>{const e=$('tbin');e.classList.remove('hit','ask');void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)};
+function toss(d){
+ const f=$('float'),r=$('tbin').querySelector('svg').getBoundingClientRect(),q=calm()?0:220,k=.14;
+ S.tray[d.i]=null;S.bin=(S.bin||0)+1;buzz(14);
+ f.style.transition=`transform ${q}ms cubic-bezier(.5,0,.9,.6)`;f.style.transform=`translate(${r.left+r.width/2-d.W*k/2}px,${r.top+r.height*.3-d.H*k/2}px) scale(${k})`;
+ flySl=null;flyT=setTimeout(endFly,q);
+ setTimeout(()=>{$('tbin').classList.remove('op');binDraw();binAct('hit',360);SX.g=.8;SX.clank(0,1,340);SX.boom(0,.5);SX.g=1},q);
+ const all=S.tray.every(x=>!x);if(all){S.open=0;refill()}
+ drawBoard();drawTray(all);save();setTimeout(roomChk,q+380);
+}
+/* no room for any piece: the bin says it can still help, or the game is over */
+function roomChk(){
+ if(!S||SCR!=='play'||S.phase!=='play'||S.tut||D||!S.tray.some(x=>x)||S.tray.some(x=>x&&anyFit(x.s)))return;
+ if(binOk()){binAct('ask',1500);return toast(t('binT'),t('binH'))}
+ S.phase='end';stopTimer();textThen(stuck,450);
+}
 function place(i,r,c){
  const p=S.tray[i],sh=SH[p.s],dropSet=new Set(sh.map(([a,b])=>(r+a)*N+c+b)),before=S.score,wasTut=S.tut;
  if(wasTut){S.tut=0;sv(KT,1)}tutMove=!!wasTut;
@@ -8263,7 +8307,7 @@ function place(i,r,c){
  const goal=goalOf();
  if(S.gp?lvDone():goal&&S.score>=goal){S.phase='end';stopTimer();return textThen(()=>finish('win'),n?1300:500)}
  if(boom){S.phase='end';textThen(()=>{if(!S||S.phase!=='end')return;explode();SND.lose();setTimeout(()=>finish('bomb'),1100)},n?700:300);return}
- if(!S.tray.some(x=>x&&anyFit(x.s))){S.phase='end';stopTimer();textThen(stuck,n?900:450)}
+ if(!S.tray.some(x=>x&&anyFit(x.s))){if(binOk())return void setTimeout(roomChk,n?1100:300);S.phase='end';stopTimer();textThen(stuck,n?900:450)}
 }
 function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  const open=perfect&&S.open,k=tierOf(n,S.combo,perfect),w=open?'CLEAR!':pickWord(k);
@@ -8447,7 +8491,7 @@ function dloop(){
  const tn=performance.now();if(DSLOW)dslow(true);else if(tn-D.t0>250&&lvD()&&lvD().pt){if(!D.fn||tn-D.fl>250){D.fn=1;D.fs=tn}else if(++D.fn>16){DSLOW=(tn-D.fs)/16>36;D.fn=0}D.fl=tn}
  const{X,Y,k}=dpos();
  $('float').style.transform=`translate(${X-D.W*k/2}px,${Y-D.H*k/2}px) scale(${k})`;lvHand(performance.now());
- dprev();D.raf=requestAnimationFrame(dloop);
+ dprev();$('tbin').classList.toggle('op',D.key==null&&binOver(D));D.raf=requestAnimationFrame(dloop);
 }
 function dprev(){
  const p=S.tray[D.i];if(!p)return;const sh=SH[p.s];
@@ -8475,7 +8519,9 @@ function dend(e){
   const r=Math.round((d.T-d.br.top)/d.cs),c=Math.round((d.L-d.br.left)/d.cs);
   /* in the tutorial the block only goes into the gap */
   if(fits(SH[p.s],r,c,S.grid)){if(!S.tut||r===3&&c===3){$('float').hidden=true;return place(d.i,r,c)}tutNo()}
+  else if(binOver(d))return toss(d);
  }
+ $('tbin').classList.remove('op');
  flyBack(d);if(S&&S.tut)setTimeout(tutHint,300);
 }
 function flyBack(d){
@@ -8526,6 +8572,7 @@ function worldSet(){wpk();const w=worldNow(),W=w?TOUR[w-1]:null,k=W?W.id:'',b=do
  if(W){b.wk=W.k;if(W.l)b.wl='1';else delete b.wl}else{delete b.wk;delete b.wl}
  if(W&&!W.fm)b.nf='1';else delete b.nf;picSet(k);edSet(k);
  if((b.world||'')===k)return false;if(k)b.world=k;else delete b.world;
+ if(S){binDraw();setTimeout(roomChk,60)} /* another world: the bin comes or goes, and a game that only the bin kept going may be over */
  /* each world has its song: the old one fades out and the new one begins */
  if(SET.music&&MSQ.iv&&TRK()===TRACKS.world)musSwitch();return true}
 /* the board cleared completely in the Default theme: a flash, then another world (it waits while a block is being dragged).
@@ -9001,14 +9048,14 @@ function lvToast(){
  if(!S||S.mode!=='level'||SCR!=='play')return;const L=LV[S.lv],bd=rel($('board'));hush('.toast');
  fxEl('toast lvt',`<b>${t('target')}</b>${L.g.map(([k,n])=>`<span>${goalIc(k)}${goalTxt(k,n)}</span>`).join('')}${L.g.some(([k])=>'ABCicb'.includes(k))?`<small class="how">${t('how')}</small>`:''}`,bd.x+bd.w/2,bd.y+bd.h*.45,3300);
 }
-function contGame(){const g=savedGame();if(!g)return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer()}
+function contGame(){const g=savedGame();if(!g)return renderHome();tutStop();$('tut').hidden=true;S=g;S.phase='play';shown=S.score;cancelAnimationFrame(cuR);cuR=0;go('play');renderPlay(true);$('score').textContent=fmt(S.score);runTimer();setTimeout(roomChk,400)}
 function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.phase==='paused')){S.phase='paused';save()}if(S&&S.mode==='level')goArt(artOf(S.lv));else go('home')}
 /* the picture screen of picture a; the Collect screen while the player does not have it */
 function goArt(a){if(!artOpen(a))return go('levels');if(a!==AP){VW.k=1;VW.x=VW.y=0}AP=a;go('album')}
 
 /* ---------- settings & dialogs ---------- */
 function modal(h){const m=$('modal');m.innerHTML=h;m.hidden=false;$('dim').hidden=false;m.querySelector('button')?.focus({preventScroll:true})}
-function closeModal(){const m=$('modal');m.hidden=true;m.innerHTML='';$('dim').hidden=true;if(pausedBySet){pausedBySet=false;if(S&&S.phase==='paused'&&SCR==='play'){S.phase='play';runTimer()}}}
+function closeModal(){const m=$('modal');m.hidden=true;m.innerHTML='';$('dim').hidden=true;if(pausedBySet){pausedBySet=false;if(S&&S.phase==='paused'&&SCR==='play'){S.phase='play';runTimer();setTimeout(roomChk,60)}}}
 /* restart button in play: pause and ask first, so a stray tap does not wipe the game */
 function askRestart(){
  if(!S||SCR!=='play')return;
@@ -9156,7 +9203,7 @@ function boot(d){
  $('lights').innerHTML=[0,1,2,3].map(sd=>Array.from({length:16},(_,i)=>{const p=((i+.5)/16*100).toFixed(2)+'%',e=sd%2?'100%':'0';return`<i style="${sd<2?`left:${p};top:${e}`:`top:${p};left:${e}`}"></i>`}).join('')).join('');
  const g=d&&d.S&&Array.isArray(d.S.grid)?d.S:null;
  window.claude?.hot?.snapshot?.(()=>({S,SCR}));
- if(g&&d.SCR==='play'&&(g.phase==='play'||g.phase==='paused')){S=g;S.phase='play';shown=S.score;go('play');renderPlay(false);$('score').textContent=fmt(S.score);runTimer()}
+ if(g&&d.SCR==='play'&&(g.phase==='play'||g.phase==='paused')){S=g;S.phase='play';shown=S.score;go('play');renderPlay(false);$('score').textContent=fmt(S.score);runTimer();setTimeout(roomChk,400)}
  /* very first start (tutorial never finished, no game in progress): open straight into the tutorial */
  else if(TUT_ON&&!ld(KT,0)&&!ld(KG,null))startTut();
  else go('home');
