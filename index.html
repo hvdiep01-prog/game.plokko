@@ -5922,7 +5922,8 @@ const BS={
  mush(c,k){SX.poof(.05,.8);SX.boing(.06,.4,rv(230,300))},
  key(){SX.clack(0,1,rv(1700,2200));SX.vox(.03,[[0,900],[.05,1500],[.1,1050],[.15,1400],[.24,1200]],.14)},
  slime(){SX.squish(0,.8);SX.splat(.2,.8)},
- paint(c,k){SX.splat(.02,.75);if(k%2)SX.pop(.05,.3,rv(500,900))},
+ /* four bursts however many blocks go, one clear of the next */
+ paint(c,k){if(k)return;[1,.86,1.12,.78].forEach((q,j)=>{const t=.02+j*.085;SX.n(t,.11,1500*q,.62,{f2:380*q,q:.8});SX.t(t,.1,430*q,.42,{sl:.4,type:'triangle'})})},
  foil(c,k){if(k%2===0)SX.brr(.02,.8,rv(.8,1.1),rv(230,330))},
  dubai(){SX.crack(0,1);SX.crunch(.03,1)},
  squish(c,k){SX.squeak(0,.6,rv(700,900));SX.boing(.17,.75,rv(260,360))},
