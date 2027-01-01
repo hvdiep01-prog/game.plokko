@@ -512,7 +512,7 @@ body:not([data-scr=play]) #fxt,#app:has(#modal:not([hidden]))~#fxt{display:none}
 @keyframes wob{from{rotate:-4deg}to{rotate:4deg}}
 .pr .s2{display:block;font:800 26px/1.2 var(--f);color:#fff;text-shadow:0 2px 0 #6b2a00,0 0 10px #ffb300}
 /* "Combo xN" sits in the same block, under the bonus, so the two never cross */
-.pr .cbl{display:block;margin:4px 0;font:800 30px/1 var(--f);color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0009;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
+.pr .cbl{display:block;margin:4px 0;font:800 30px/1 var(--f);color:#fff;-webkit-text-stroke:4px #1a0f2a;paint-order:stroke fill;text-shadow:0 3px 0 #1a0f2a;animation:cbl .5s cubic-bezier(.3,1.6,.5,1) .19s backwards}
 .pr .cbl.cbx{font-size:42px;color:#ffd83a;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 4px 0 #000}
 .pr .cbl.cbred{color:#ff4a4a}
 .pr .cbl.cbpur{color:#c56cff}
@@ -7909,14 +7909,29 @@ const tierOf=(n,c,pf)=>{if(pf)return 6;const p=n*1.2+(c-1)*.6;return p>=6?5:p>=4
 /* what shows on the board after lines clear: "All clear!" in the player's language (k 6; its 500 points are in the "+points") and "Combo xN"; nothing for an ordinary clear. The praise words themselves
    are only spoken, not written. Where the block will sit is known before it shows, so the score that pops up can keep clear of it (cBox),
    and a newer one replaces the last instead of landing on it */
-function cBox(k,c){
- const h=(k===6?31:0)+(c>1?(c>=7?50:38):0);if(!h)return null;
- const b=rel($('board')),y=b.y+b.h*.4;return{y,top:y-h/2-8,bot:y+h/2+8};
+/* the place (middle x,y and size) for "Combo xN": on the board, a cell away from the lines that broke (rows, cols) and clear of the points (sp, from spAt),
+   as near to its usual place as that allows. Where one line of text finds no room beside the columns it stands in two (st) */
+function cBox(k,c,rows,cols,sp){
+ if(k!==6&&c<2)return null;
+ const b=rel($('board')),z=b.w/N;
+ const ob=[...rows.map(y=>[b.x,b.y+y*z,b.x+b.w,b.y+(y+1)*z]),...cols.map(x=>[b.x+x*z,b.y,b.x+(x+1)*z,b.y+b.h])],pt=[sp.x-sp.w/2,sp.y-sp.rise-sp.h/2,sp.x+sp.w/2,sp.y+sp.h/2];
+ const find=st=>{
+  /* the real size of the text, measured unseen */
+  const e=document.createElement('div');e.className='pr';e.style.visibility='hidden';e.innerHTML=`<div class="wd">${calTxt(k,c,st)}</div>`;$('fxt').appendChild(e);
+  const w=e.firstChild.offsetWidth+8,h=e.firstChild.offsetHeight;e.remove();
+  const X=b.x+b.w/2,Y=b.y+b.h*.4;let m=null;
+  /* how far apart two rectangles are, below 0 where they overlap */
+  const gap=(x,y,o)=>{const dx=Math.max(o[0]-x-w/2,x-w/2-o[2]),dy=Math.max(o[1]-y-h/2,y-h/2-o[3]);return dx>0&&dy>0?Math.hypot(dx,dy):Math.max(dx,dy)};
+  for(let y=b.y+h/2+4;y<=b.y+b.h-h/2-4;y+=z/4)for(let x=b.x+w/2+2;x<=b.x+b.w-w/2-2;x+=z/4){
+   const g=Math.min(z,...ob.map(o=>gap(x,y,o)),gap(x,y,pt)*3),q=g*100-Math.hypot(x-X,y-Y);if(!m||q>m.q)m={q,g,x,y,w,h,st,top:y-h/2-8,bot:y+h/2+8}}
+  return m};
+ const a=find(0);if(c<2||a&&a.g>=z*.4)return a;const d=find(1);return!a||d&&d.g>a.g+4?d:a;
 }
 let praiseUntil=0;
+const calTxt=(k,c,st)=>`${k===6?`<span class="s2">${t('bClear')}</span>`:''}${c>1?comboLine(c,st):''}`;
 function callout(k,c,box){
- if(!box)return;const b=rel($('board'));
- fxEl('pr',`<div class="wd" style="--dur:${PDUR[k]}ms">${k===6?`<span class="s2">${t('bClear')}</span>`:''}${c>1?comboLine(c):''}</div>`,b.x+b.w/2,box.y,PDUR[k]+150).setAttribute('role','status');
+ if(!box)return;
+ fxEl('pr',`<div class="wd" style="--dur:${PDUR[k]}ms">${calTxt(k,c,box.st)}</div>`,box.x,box.y,PDUR[k]+150).setAttribute('role','status');
 }
 /* messages a newer one replaces fade out quickly instead of staying underneath it */
 function hush(sel){document.querySelectorAll(':is(#fxl,#fxt) :is('+sel+')').forEach(e=>{if(e.dataset.bye)return;e.dataset.bye=1;try{e.animate({opacity:0},{duration:160,fill:'forwards'})}catch(x){}setTimeout(()=>e.remove(),170)})}
@@ -7926,7 +7941,7 @@ const spLv=pts=>pts<100?0:pts<300?1:pts<700?2:3;
 function spAt(pts,x,y,box){
  const lv=spLv(pts),txt='+'+fmt(pts),h=SPZ[lv]*1.25,gap=8;let rise=document.body.dataset.wk==='p'?12:SPR[lv]; /* among the pictures it stays on the emptied line, where it reads best */
  const b=rel($('board')),w=txt.length*SPZ[lv]*.56;x=Math.min(b.x+b.w-w/2-4,Math.max(b.x+w/2+4,x));
- if(box){
+ if(box&&x+w/2+gap>box.x-box.w/2&&x-w/2-gap<box.x+box.w/2){
   if(y+h/2+gap<=box.top){}                                   /* above the combo: rising takes it further away */
   else if(y-h/2-gap>=box.bot)rise=Math.min(rise,y-h/2-gap-box.bot); /* below: rise only up to the combo */
   else if(box.bot+gap+h<=b.y+b.h){y=box.bot+gap+h/2;rise=0}    /* on it: just under it, where it stays */
@@ -7951,8 +7966,8 @@ function scoreBump(pts){
 }
 /* the places the text of a clear will take, on the screen: [left, top, right, bottom] */
 function txtRects(pts,x,y,box){
- const p=spAt(pts,x,y,box),b=rel($('board')),s=$('stage').getBoundingClientRect(),q=(x,y,w,h)=>[s.left+(x-w/2)*SC,s.top+(y-h/2)*SC,s.left+(x+w/2)*SC,s.top+(y+h/2)*SC];
- return[q(p.x,p.y-p.rise/2,p.w,p.h+p.rise),...(box?[q(b.x+b.w/2,box.y,200,box.bot-box.top-16)]:[])];
+ const p=spAt(pts,x,y,box),s=$('stage').getBoundingClientRect(),q=(x,y,w,h)=>[s.left+(x-w/2)*SC,s.top+(y-h/2)*SC,s.left+(x+w/2)*SC,s.top+(y+h/2)*SC];
+ return[q(p.x,p.y-p.rise/2,p.w,p.h+p.rise),...(box?[q(box.x,box.y,box.w,box.h)]:[])];
 }
 /* fn once the blocks of the lines are gone. ms: when the last of them breaks; at: the places that must be free of flying pieces by then (picture worlds).
    A new clear in the meantime takes its place, and so does leaving the game */
@@ -7965,8 +7980,9 @@ function afterBreak(fn,ms,at){
 /* the end of a game comes after ms, and not before the last points have been read */
 function textThen(fn,ms){const g=S,go=()=>{const w=praiseUntil-performance.now();if(g===S)w>0?setTimeout(go,Math.min(w,200)):fn()};setTimeout(go,ms)}
 const CBR=['#ff4a4a','#ff9a2e','#ffe14d','#5fe35a','#38d9ff','#4d8bff','#c56cff'];
-function comboLine(c){const t=`Combo x${c}`;let j=0;
- const h=c>=27?[...t].map(ch=>ch===' '?ch:`<span style="color:${CBR[j++%7]}">${ch}</span>`).join(''):t;
+function comboLine(c,st){const t=`Combo x${c}`;let j=0;
+ let h=c>=27?[...t].map(ch=>ch===' '?ch:`<span style="color:${CBR[j++%7]}">${ch}</span>`).join(''):t;
+ if(st)h=c>=27?h.replace('</span> <','</span><br><'):h.replace(' ','<br>');
  return`<span class="cbl${c>=27?' cbx':c>=19?' cbx cbpur':c>=13?' cbx cbred':c>=7?' cbx':''}">${h}</span>`}
 function flash(o){const e=fxEl('flash','',0,0,600);e.style.setProperty('--fo',o)}
 function shake(k){if(calm())return;const m=$('mid');m.classList.remove('shk1','shk2','shk3');void m.offsetWidth;m.classList.add('shk'+k)}
@@ -8461,8 +8477,8 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  if(!open)maybeSay(k===6?'Perfect! All clear!':w,k,AC?Math.max(0,BRT-AC.currentTime)*1000:0);
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
  /* the points and "Combo xN" wait until the blocks are gone: before that the pieces flying about would hide them. The sound and the lights come at once */
- const cmb=S.combo,box=cBox(k,cmb);praiseUntil=performance.now()+2600;
- const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N;
+ const cmb=S.combo;praiseUntil=performance.now()+2600;
+ const b=rel($('board')),m=cells.size,px=b.x+(sx/m+.5)*b.w/N,py=b.y+(sy/m+.5)*b.h/N,box=cBox(k,cmb,rows,cols,spAt(pts,px,py,null));
  popOld();popW={g:S,pts,x:px,y:py};
  setTimeout(()=>{recShrink();hush('.pr,.sp:not(.old),.ban,.toast');scoreBump(pts);SND.praise(k);tierFx(k,{open})},calm()?60:140);
  const far=Math.max(...[...cells].map(q=>rows.includes(q/N|0)?Math.abs(q%N-ox):Math.abs((q/N|0)-oy)));
