@@ -5694,7 +5694,6 @@ function noise(d,o={}){
 const hz=m=>440*2**((m-69)/12);
 const bell=(m,at=0,v=.1,d=.5)=>{tone(hz(m),d,{v,at,a:.004});tone(hz(m)*2,d*.5,{v:v*.3,at});tone(hz(m)*3.01,d*.25,{v:v*.12,at})};
 const SND={
- click(){tone(880,.08,{type:'triangle',v:.42,sl:1.5});tone(1760,.05,{v:.18,at:.01})},
  on(){bell(76,0,.09,.2);bell(83,.07,.09,.3)},
  off(){bell(79,0,.08,.2);bell(72,.07,.08,.3)},
  pick(){tone(480,.1,{v:.24,sl:2.1});tone(960,.07,{type:'triangle',v:.2,at:.03,sl:1.4})},
@@ -5718,7 +5717,6 @@ const SND={
  star(i){bell(79+i*4,0,.13,.7);noise(.25,{f:6000,v:.04,ft:'highpass'})},
  win(){[60,64,67,72,76,79,84].forEach((m,i)=>bell(m,i*.08,.11,.6));[72,76,79].forEach(m=>tone(hz(m),.9,{type:'triangle',v:.05,at:.6}))},
  lose(){[67,64,60,55].forEach((m,i)=>{tone(hz(m),.32,{type:'triangle',v:.16,at:i*.17,sl:.98});bell(m+12,i*.17,.06,.3)})},
- whoosh(){noise(.3,{f:600,f2:3400,v:.2,q:.8})},
  beep(){tone(880,.06,{type:'square',v:.13,lp:4000})}
 };
 
@@ -8538,7 +8536,7 @@ function openCard(b){
  const f=o.querySelector('.cdf'),q=f.getBoundingClientRect(),y=f.querySelector('.cdy');
  y.style.setProperty('--fx',`${((r.left+r.width/2-q.left-q.width/2)/z).toFixed(1)}px`);y.style.setProperty('--fy',`${((r.top+r.height/2-q.top-q.height/2)/z).toFixed(1)}px`);
  const at=(ms,g)=>cdT.push(setTimeout(()=>{if(f.isConnected)g()},calm()?0:ms)),X=q.left+q.width/2,Y=q.top+q.height/2;
- cdT.forEach(clearTimeout);cdT=[];SND.whoosh();buzz(20);[560,760,960].forEach((ms,i)=>at(ms,()=>{SND.lock();buzz(15+i*10)}));at(1200,()=>SND.whoosh());
+ cdT.forEach(clearTimeout);cdT=[];buzz(20);[560,760,960].forEach((ms,i)=>at(ms,()=>{SND.lock();buzz(15+i*10)}));
  at(1480,()=>{SND.praise(2+k);buzz(k>2?[60,30,60,30,160]:40);ring(X,Y,(170+k*38)*SC,KC[k],6);sparkle(X,Y,14+k*7,190*SC);for(let i=0;i<k*3;i++)setTimeout(()=>firework(rnd(.1,.9)*innerWidth,rnd(.08,.55)*innerHeight),120+i*170);if(k>2)SND.boom()});
  at(1850,()=>f.classList.add('ok'));
 }
@@ -8757,7 +8755,7 @@ function leaveGame(){if(D)cancelDrag();stopTimer();if(S&&(S.phase==='play'||S.ph
 function goArt(a){if(!artOpen(a))return go('levels');if(a!==AP){VW.k=1;VW.x=VW.y=0}AP=a;go('album')}
 
 /* ---------- settings & dialogs ---------- */
-function modal(h,quiet){const m=$('modal');m.innerHTML=h;m.hidden=false;$('dim').hidden=false;if(!quiet)SND.whoosh();m.querySelector('button')?.focus({preventScroll:true})}
+function modal(h){const m=$('modal');m.innerHTML=h;m.hidden=false;$('dim').hidden=false;m.querySelector('button')?.focus({preventScroll:true})}
 function closeModal(){const m=$('modal');m.hidden=true;m.innerHTML='';$('dim').hidden=true;if(pausedBySet){pausedBySet=false;if(S&&S.phase==='paused'&&SCR==='play'){S.phase='play';runTimer()}}}
 /* restart button in play: pause and ask first, so a stray tap does not wipe the game */
 function askRestart(){
@@ -8805,7 +8803,7 @@ function openSettings(re){
  <div class="lpop" id="lpop" role="menu" aria-label="${t('lang')}" hidden>${LANGS.map(([k,n])=>`<button class="chip${SET.lang===k?' sel':''}" role="menuitemradio" aria-checked="${SET.lang===k}" data-act="lang" data-k="${k}" lang="${k}">${n}</button>`).join('')}</div></div></div>
  </div>
  <div class="sg"><div class="vhd"><h3>${t('lite')}</h3><button class="vsw" role="switch" aria-checked="${LT}" aria-label="${t('lite')}" data-act="lite"><i class="sw"></i></button></div></div>
- <button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`,re);
+ <button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`);
  if(re){const s=$('modal').querySelector('.set');s.scrollTop=top}
 }
 function toggle(k){
@@ -8821,7 +8819,6 @@ function toggle(k){
 addEventListener('pointerdown',e=>{
  ac();if(e.pointerType==='mouse')unlockVoice();if(SET.music&&musIdle())musOn();
  tapFx(e.clientX,e.clientY);
- const b=e.target.closest('button,.jp');if(b&&!b.classList.contains('tg')&&b.dataset.act!=='locked')SND.click();
 },true);
 addEventListener('pointerup',()=>{ac();unlockVoice();if(SET.music){loudSet();if(musIdle())musOn()}},true);
 /* a phone may let the sound start again on one of these only */
@@ -9072,7 +9069,7 @@ async function vLs(re){
  ${dev?`<h3>${t('vOnDev')}</h3><div class="vll">${dev}</div>`:''}
  ${lnk?`<h3>${t('vLinks')}</h3><div class="vll">${lnk}</div>`:''}
  ${!dev&&!lnk?`<p class="sm">${t('vEmpty')}</p>`:''}
- <button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`,re);
+ <button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`);
  if(re){const x=m.querySelector('.vlsh');if(x)x.scrollTop=top}
  if(!re)vTitles();
 }
