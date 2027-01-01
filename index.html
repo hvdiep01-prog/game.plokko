@@ -8410,9 +8410,9 @@ const PSD={paint:()=>SX.splat(0,.55),dice:(c,n)=>{if(n!==3)return;const t=.46;fo
 let CPT=0;
 function capSay(c,say){const C=CAPS[say||PXA[PSET].cap],W=(C[SET.lang]||C.en)[c];if(!W)return;let e=$('cap');if(!e){e=document.createElement('div');e.id='cap';e.setAttribute('aria-live','polite');$('frame').appendChild(e)}
  e.innerHTML=say?`<b>${W}</b>`:`<b>${W[0]}</b><b>${W[1]}</b>`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(CPT);CPT=setTimeout(()=>e.classList.remove('on'),say?1300:2600)}
-/* the desert: the stone may hide relics. Whether it does: 1 in 5 for one line, 2 in 5 for two, 3 in 5 for three and more; then one, two or three of them, the more the rarer.
+/* the desert: the stone may hide relics. Whether it does: 30 in 100 for one line, 50 for two, 70 for three and more; then one, two or three of them, the more the rarer.
    Each is worth RLP, shown beside it: the "+points" of the lines do not count it */
-const RLP=100,rlRoll=n=>{if(Math.random()>=[0,.2,.4,.6][Math.min(3,n)])return 0;const v=Math.random();return v<.6?1:v<.9?2:3};
+const RLP=100,rlRoll=n=>{if(Math.random()>=[0,.3,.5,.7][Math.min(3,n)])return 0;const v=Math.random();return v<.6?1:v<.9?2:3};
 /* m relics come up out of the lines (cells), apart from each other and from the texts at (rectangles on the screen). far(k): how far the cell is from the piece, in cells */
 function relics(m,cells,at,far){
  const br=$('board').getBoundingClientRect(),cs=br.width/N,s=$('stage').getBoundingClientRect(),g=S,kind=[0,1,2].sort(()=>Math.random()-.5),got=[];
