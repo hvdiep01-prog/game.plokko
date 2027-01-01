@@ -978,9 +978,9 @@ body[data-world=dongho] .frame{border-radius:7px;background:linear-gradient(#ffd
 body[data-world=trash] .frame{border-radius:9px;background:repeating-linear-gradient(90deg,#1f6a33 0 1.5px,#7be08c 1.5px 3.5px,#46b05a 3.5px 11px,#328a46 11px 13px)}
 /* where a tile does not fill its cell: behind a block the board is the same colour as in an empty cell (each square, --gl, lies under all the blocks), and the piece in the hand has a sharp shadow, no dark haze.
    In the rubbish world --gl is the dark one and --bd the thin lighter lines */
-body:is([data-world=squish],[data-world=plush],[data-world=app],[data-world=disc],[data-world=stick],[data-world=capy],[data-world=meow],[data-world=drama],[data-world=retro],[data-world=paddle],[data-world=spring],[data-world=summer],[data-world=winter],[data-world=roach],[data-world=micro],[data-world=battery],[data-world=gym],[data-world=toilet],[data-world=glitch],[data-world=ninja],[data-world=slash],[data-world=evo],[data-world=cinema],[data-world=hero],[data-world=kaiju],[data-world=cube],[data-world=mine],[data-world=dice],[data-world=gold],[data-world=bbq],[data-world=dongho],[data-world=chalk],[data-world=trash],[data-world=fill],[data-world=cham],[data-world=think]) #board{isolation:isolate}
-body:is([data-world=squish],[data-world=plush],[data-world=app],[data-world=disc],[data-world=stick],[data-world=capy],[data-world=meow],[data-world=drama],[data-world=retro],[data-world=paddle],[data-world=spring],[data-world=summer],[data-world=winter],[data-world=roach],[data-world=micro],[data-world=battery],[data-world=gym],[data-world=toilet],[data-world=glitch],[data-world=ninja],[data-world=slash],[data-world=evo],[data-world=cinema],[data-world=hero],[data-world=kaiju],[data-world=cube],[data-world=mine],[data-world=dice],[data-world=gold],[data-world=bbq],[data-world=dongho],[data-world=chalk],[data-world=trash],[data-world=fill],[data-world=cham],[data-world=think]) #board .cell:not(:empty)::before{content:'';position:absolute;z-index:-1;inset:calc(var(--u,.4px)*3) calc(var(--u,.4px)*4) calc(var(--u,.4px)*4) calc(var(--u,.4px)*3);background:var(--gl)}
-body:is([data-world=squish],[data-world=plush],[data-world=app],[data-world=disc],[data-world=stick],[data-world=capy],[data-world=meow],[data-world=drama],[data-world=retro],[data-world=paddle],[data-world=spring],[data-world=summer],[data-world=winter],[data-world=roach],[data-world=micro],[data-world=battery],[data-world=gym],[data-world=toilet],[data-world=glitch],[data-world=ninja],[data-world=slash],[data-world=evo],[data-world=cinema],[data-world=hero],[data-world=kaiju],[data-world=cube],[data-world=mine],[data-world=dice],[data-world=gold],[data-world=bbq],[data-world=dongho],[data-world=chalk],[data-world=trash],[data-world=fill],[data-world=cham],[data-world=think]) #float{filter:drop-shadow(5px 6px 0 #0000004d)}
+body:is([data-world=red],[data-world=yellow],[data-world=purple],[data-world=pink],[data-world=squish],[data-world=plush],[data-world=app],[data-world=disc],[data-world=stick],[data-world=capy],[data-world=meow],[data-world=drama],[data-world=retro],[data-world=paddle],[data-world=spring],[data-world=summer],[data-world=winter],[data-world=roach],[data-world=micro],[data-world=battery],[data-world=gym],[data-world=toilet],[data-world=glitch],[data-world=ninja],[data-world=slash],[data-world=evo],[data-world=cinema],[data-world=hero],[data-world=kaiju],[data-world=cube],[data-world=mine],[data-world=dice],[data-world=gold],[data-world=bbq],[data-world=dongho],[data-world=chalk],[data-world=trash],[data-world=fill],[data-world=cham],[data-world=think]) #board{isolation:isolate}
+body:is([data-world=red],[data-world=yellow],[data-world=purple],[data-world=pink],[data-world=squish],[data-world=plush],[data-world=app],[data-world=disc],[data-world=stick],[data-world=capy],[data-world=meow],[data-world=drama],[data-world=retro],[data-world=paddle],[data-world=spring],[data-world=summer],[data-world=winter],[data-world=roach],[data-world=micro],[data-world=battery],[data-world=gym],[data-world=toilet],[data-world=glitch],[data-world=ninja],[data-world=slash],[data-world=evo],[data-world=cinema],[data-world=hero],[data-world=kaiju],[data-world=cube],[data-world=mine],[data-world=dice],[data-world=gold],[data-world=bbq],[data-world=dongho],[data-world=chalk],[data-world=trash],[data-world=fill],[data-world=cham],[data-world=think]) #board .cell:not(:empty)::before{content:'';position:absolute;z-index:-1;inset:calc(var(--u,.4px)*3) calc(var(--u,.4px)*4) calc(var(--u,.4px)*4) calc(var(--u,.4px)*3);background:var(--gl)}
+body:is([data-world=red],[data-world=yellow],[data-world=purple],[data-world=pink],[data-world=squish],[data-world=plush],[data-world=app],[data-world=disc],[data-world=stick],[data-world=capy],[data-world=meow],[data-world=drama],[data-world=retro],[data-world=paddle],[data-world=spring],[data-world=summer],[data-world=winter],[data-world=roach],[data-world=micro],[data-world=battery],[data-world=gym],[data-world=toilet],[data-world=glitch],[data-world=ninja],[data-world=slash],[data-world=evo],[data-world=cinema],[data-world=hero],[data-world=kaiju],[data-world=cube],[data-world=mine],[data-world=dice],[data-world=gold],[data-world=bbq],[data-world=dongho],[data-world=chalk],[data-world=trash],[data-world=fill],[data-world=cham],[data-world=think]) #float{filter:drop-shadow(5px 6px 0 #0000004d)}
 /* the colour worlds of the sixth set */
 body[data-world=fill] .frame{border-radius:12px;background:repeating-linear-gradient(120deg,#ff4b45 0 12px,#1f1830 12px 13.5px,#ff962e 13.5px 25.5px,#1f1830 25.5px 27px,#ffd028 27px 39px,#1f1830 39px 40.5px,#4ac83e 40.5px 52.5px,#1f1830 52.5px 54px,#2fc6ee 54px 66px,#1f1830 66px 67.5px,#4f82ff 67.5px 79.5px,#1f1830 79.5px 81px,#b765ff 81px 93px,#1f1830 93px 94.5px)}
 body[data-world=cham] .frame{border-radius:13px;background:repeating-linear-gradient(120deg,#b4ec6a 0 3px,#7cc83c 3px 17px,#4f9a24 17px 21px,#1f4a14 21px 23px)}
@@ -1477,7 +1477,7 @@ function hueWorld(k){
  const g=k==='black',[h,s,lt,lb]=B[k],c=(S,l,dh=0)=>hslx(h+dh,Math.round(S),Math.round(l));
  /* blocks: the world's own colour, light and deep, and two or three of its neighbours, so that no two are taken for each other */
  const p=HP[k],b0=c(s,(lt+lb)/2);
- return{id:k,hue:1,pl:1,fm:1,ic:0,pal:p,ac:g?'#ffd45a':'#ffe45a',bd:c(g?14:62,g?7:9),gl:'#ffffff14',b0,
+ return{id:k,hue:1,fm:1,ic:0,pal:p,ac:g?'#ffd45a':'#ffe45a',bd:c(g?14:62,g?7:9),gl:'#ffffff14',b0,
   fr:[c(s*.9,lb+20),c(s*.9,lb+2),c(s*.8,5)],lf:g?['#f4f6fa','#c3c9d6','#8e97aa']:[p[3],p[2],p[0]],pn:[c(s*.85,lb+12),c(s*.85,lb),c(s*.75,Math.min(lt+26,78)),c(s*.5,90)]}
 }
 /* the worlds of the Default theme's play screen, besides Default's own look (world 0); SET.tri is the world now, kept from one game to the next.
@@ -2083,19 +2083,6 @@ const wav=x=>Math.sin(x*6.2832);
    +cp('s',`M1 1H47V${H0}H1Z`,c(24,y,R,M(o,'#ff6a3a',s*.5),st(M(m,'#2a1a78',n),1.8))+[y+1.5,y+5,y+8].map((Y,j)=>r(10,Y,28,1.3+j*.4,x(d,2))).join(''))+r(1,H0,46,16,x(m,3))+[34,37.7,41.4].map((Y,j)=>{const h=(9-j*1.8)*(1-.35*s),q=1.6*wav(w+j*.33);return l(`M${f1(24-h+q)} ${Y}H${f1(24+h+q)}`,x(o,4),1.9)}).join('')+l(`M5 ${H0+5}h6M37 ${H0+10}h6`,x(d,4),1.6)
    +(s>.55?[[9,8,2.6],[33,6,2.2],[41,14,2.6],[20,13,1.9]].map(([X,Y,R1],j)=>star(X,Y,R1*1.5*sg(s,.55+j*.08,.75+j*.08)*(1+.2*wav(w+j*.3)),W,'',.32,4)).join(''):'')+B[i]()+p('M1 1H47L44 4H4V44L1 47Z',W,'opacity=".42"')+p('M47 1V47H1L4 44H44V4Z','#000000','opacity=".28"')};
  D.sunset={A:14,L:10,Ti:1200,Tl:1100,d:30,t:i=>Z(i,0,0),k:(i,t,u)=>Z(i,t<1?t*t*(3-2*t):1,t<1?t*2:u),s:{}}}
-/* the seven colour worlds keep to plain blocks: one cut for each world, in the seven colours of its palette (pl: nothing of their own when a line goes) */
-{const Q=Object.fromEntries(TOUR.filter(w=>w.pl).map(w=>[w.id,w.pal]));
- const fc=(P,o,q,s)=>P.map((a,j)=>{const b=P[(j+1)%P.length],x=(a[0]+b[0])/2-24,y=(a[1]+b[1])/2-24,h=-(x*.45+y)/Math.hypot(x,y),A=o[j],B=o[(j+1)%P.length];return p(pg([a,b,B,A]),h>0?li(q,h*s):dk(q,-h*s*.85))}).join('');
- const ng=(n,R,z=0)=>Array.from({length:n},(_,j)=>{const a=(j*360/n+z)*Math.PI/180;return[24+Math.sin(a)*R,24-Math.cos(a)*R]});
- const C={
-  red:q=>tb(q,5)+fc(ng(4,15.5),ng(4,8),q,.6)+p(pg(ng(4,15.5)),'none',st(dk(q,.5),1.8))+p(pg(ng(4,8)),li(q,.2)),
-  yellow:q=>tb(q,4)+c(24,25.5,12.5,dk(q,.45))+c(24,23.5,12.5,li(q,.18),st(dk(q,.5),1.8))+p('M14.500 23A9.500 9.5 0 0 1 24 14','none',`stroke="${W}" stroke-width="2.8" stroke-linecap="round" opacity=".9"`),
-  green:q=>tb(q,3.6)+r(10,11.5,28,28,dk(q,.5),'rx="7"')+r(10,9.5,28,28,li(q,.2),`rx="7" ${st(dk(q,.5),1.8)}`)+l('M15 19V17.500Q15 14.5 18 14.5H21',W,2.8),
-  blue:q=>tb(q,4)+[13,23,33].map(y=>l(`M9 ${y+3.8}Q14 ${y-4.2} 19 ${y+1.8}T29 ${y+1.8}T39 ${y+1.8}`,dk(q,.5),3.6)+l(`M9 ${y+2}Q14 ${y-6} 19 ${y}T29 ${y}T39 ${y}`,li(q,.55),2.6)).join(''),
-  purple:q=>tb(q,4)+star(24,26,17.5,dk(q,.5),'',.42,4)+rot(4,(j,a)=>g(`rotate(${a} 24 24)`,p('M24 6.5L29.200 18.8L24 24Z',[li(q,.38),dk(q,.12),dk(q,.3),li(q,.2)][j])+p('M24 6.5L18.800 18.8L24 24Z',[li(q,.6),li(q,.15),dk(q,.15),li(q,.42)][j])))+star(24,24,17.5,'none',st(dk(q,.55),1.7),.42,4),
-  pink:q=>tb(q,4)+heart(24,26.5,13,dk(q,.5))+heart(24,24.5,13,li(q,.24),st(dk(q,.5),1.8))+l('M14.500 21.5C15 18.5 17 17 19.5 17',W,2.8),
-  black:q=>tb(q,3.4)+r(9,9,30,30,'none',`stroke="${dk(q,.55)}" stroke-width="2.6"`)+r(9.5,10.8,30,30,'none',`stroke="${li(q,.5)}" stroke-width="1.1"`)+r(15,15,18,18,dk(q,.45))+p('M15 33V15H33L30 18H18V30Z',dk(q,.65))+p('M18 30L30 18V30Z',li(q,.12))};
- for(const n in C)D[n]={t:i=>C[n](Q[n][i]),s:{}}}
 /* ---------- the third set (TG3): twenty more picture worlds, made the same way ---------- */
 /* a helper or two more. wh: only inside the block; dash: the first part v (0..1) of a line; tw4: a four-pointed twinkle */
 const wh=z=>cp('w','M1 1H47V47H1Z',z),dash=(d,v,s,w)=>v<=0?'':p(d,'none',`pathLength="100" stroke-dasharray="${f1(v*100)} 200" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
@@ -3652,6 +3639,94 @@ const TN7=[['#ff6a6e','#ec2440','#b8062e','#ffc4c8'],['#ffab4c','#ff7612','#d953
    gs:[26,26,spk(13,13,10.5)],
    dt:[34,30,g('translate(-3.5 -4) scale(.9)',p('M10 28A8 8 0 0 1 10 12.5A10 10 0 0 1 27 9.5A8.500 8.5 0 0 1 32 27.5Z',W,st(Z,2.2))+[13.5,20.5,27.5].map(x=>c(x,19.5,2.3,Z)).join('')+c(9.5,32.5,2.3,W,st(Z,1.7)))],
    qm:[24,32,l('M6 10.5C6 2 18.5 2 18.5 10.5C18.500 15.5 12.2 15.5 12.2 20.5',Z,8.5)+c(12.2,27,4.2,Z)+l('M6 10.5C6 2 18.5 2 18.5 10.5C18.500 15.5 12.2 15.5 12.2 20.5','#ffd02a',4.2)+c(12.2,27,2.3,'#ffd02a')]}}}
+/* ---------- the seven colour worlds: each is one stuff, in seven forms: rubies, coins, jade leaves, waves, amethysts, hearts, steel ---------- */
+{const Q=Object.fromEntries(TOUR.filter(w=>w.hue).map(w=>[w.id,w.pal])),TAU=6.28319;
+ const pts=(n,f)=>Array.from({length:n},(_,j)=>f(j/n*TAU-TAU/4)),ell=(n,a,b,x=24,y=24)=>pts(n,t=>[x+Math.cos(t)*a,y+Math.sin(t)*b]);
+ /* a stone cut in facets: outline P, a table in the middle (k of its size); m turns the light. Lit from the top left */
+ const gem=(P,q,k=.52,m=0,X=24,Y=24)=>{const n=P.length,o=P.map((a,j)=>{const b=P[(j+1)%n];return[X+((a[0]+b[0])/2-X)*k,Y+((a[1]+b[1])/2-Y)*k]}),
+   F=(A,s)=>{const x=(A[0][0]+A[1][0]+A[2][0])/3-X,y=(A[0][1]+A[1][1]+A[2][1])/3-Y,z=Math.hypot(x,y)||1,h=-(x*Math.cos(m*6.283+1.1)*.45+x*.25+y*.85)/z*s+(m?.25*Math.sin(m*12.566+x):0);return p(pg(A),h>0?li(q,Math.min(.72,h*.62)):dv(q,Math.min(.5,-h*.46)))};
+  return P.map((a,j)=>{const b=P[(j+1)%n],c0=o[j],c1=o[(j+1)%n];return F([a,b,c0],1)+F([c0,c1,b],.62)}).join('')+p(pg(o),li(q,.3))+cp('tb',pg(o),p(`M${X-14} ${Y-14}H${X+9}L${X-14} ${Y+7}Z`,li(q,.66))+l(`M${X-5} ${Y+12}L${X+13} ${Y-6}`,li(q,.55),2.4))+p(P.map((a,j)=>`M${f1(a[0])} ${f1(a[1])}L${f1(o[j][0])} ${f1(o[j][1])}L${f1(o[(j+n-1)%n][0])} ${f1(o[(j+n-1)%n][1])}Z`).join(''),'none',st(dv(q,.42),.9))+p(pg(P),'none',st(dv(q,.66),2))};
+ /* a splinter of it: three forms */
+ const sh=(m,q)=>{const[d,a,b]=[['M3 15L14 2L21 17Z','M3 15L14 2L12 12Z','M12 12L21 17L3 15Z'],['M2 7L19 3L15 20Z','M2 7L19 3L12 10Z','M12 10L15 20L2 7Z'],['M11 2L19 11L11 22L5 12Z','M11 2L11 13L5 12Z','M11 13L19 11L11 22Z']][m];return p(d,q)+p(a,li(q,.62))+p(b,dv(q,.3))+p(d,'none',st(dv(q,.66),1.7))};
+ const shs=w=>Object.fromEntries(Q[w].flatMap((q,i)=>[0,1,2].map(m=>['q'+i+m,[24,24,sh(m,q)]])));
+ const tw={tw:[22,22,star(11,11,10.5,W,'',.24,4)]},gl2=(a,t,u)=>a.map(([x,y,s],j)=>{const v=t<1?sg(t,.2+j*.2,1):Math.abs(Math.sin(u*6.283+j*1.05));return v>.05?star(x,y,s*v,W,st('#00000066',.7),.24,4):''}).join('');
+ /* red: seven cuts of ruby */
+ {const q=Q.red,hp=pts(14,t=>{const x=16*Math.sin(t+TAU/4)**3,c1=Math.cos(t+TAU/4),y=-(13*c1-5*Math.cos(2*(t+TAU/4))-2*Math.cos(3*(t+TAU/4))-Math.cos(4*(t+TAU/4)));return[24+x*1.34,23+y*1.32]});
+  const P=[[ell(12,21.5,21.5)],[[[13,3],[35,3],[45,13],[45,35],[35,45],[13,45],[3,35],[3,13]],.6],[pts(12,t=>{const s=Math.sin(t);return[24+Math.cos(t)*(s<0?17*(1+s*.55):19.5),26+(s<0?24*s:18.5*s)]}),.5,24,28],[hp,.46,24,23],
+   [[[24,2.5],[32,8],[39,18],[45.5,31],[43,39],[35,43],[24,44.5],[13,43],[5,39],[2.5,31],[9,18],[16,8]],.5,24,29],[ell(14,17.5,22)],[[[24,2],[43,13],[43,35],[24,46],[5,35],[5,13]],.58]];
+  const J=(i,m=0)=>gem(P[i][0],q[i],P[i][1]||.52,m,P[i][2]||24,P[i][3]||24);
+  D.red={A:10,L:12,d:30,Ti:520,Tl:1300,t:i=>J(i),k:(i,t,u)=>J(i,t<1?t*.5:.5+u*.999)+gl2([[11,10,8],[38,16,6],[30,39,7]],t,u),s:{...shs('red'),...tw}}}
+ /* purple: seven growths of amethyst on a little rock */
+ {const q=Q.purple,rock=(a,b)=>p(`M${a} 46L${a-1.5} 40L${a+5} 36.500L${(a+b)/2} 38.500L${b-6} 36L${b+1.500} 40.500L${b} 46Z`,'#6a5f86',st('#241a3e',1.9))+p(`M${a-1.5} 40L${a+5} 36.500L${(a+b)/2} 38.500L${b-6} 36L${b-9} 40L${a+8} 41Z`,'#a79cc4');
+  const cr=(x,y,w,h,a,q,g0=0)=>{const H=-h,t=H+w*1.05;return g(`translate(${x} ${y}) rotate(${a})`,p(`M${-w} 2V${f1(t)}L0 ${H}L${w} ${f1(t+2)}V2Z`,q)+p(`M${-w} 2V${f1(t)}L${f1(-w*.35)} ${f1(t+2.5)}V2Z`,li(q,.55+g0))+p(`M${f1(w*.45)} 2V${f1(t+3)}L${w} ${f1(t+2)}V2Z`,dv(q,.34-g0*.6))+p(`M${-w} ${f1(t)}L0 ${H}L${f1(-w*.35)} ${f1(t+2.5)}Z`,li(q,.8))+p(`M0 ${H}L${w} ${f1(t+2)}L${f1(w*.45)} ${f1(t+3)}Z`,dv(q,.16))+p(`M0 ${H}L${f1(-w*.35)} ${f1(t+2.5)}L${f1(w*.45)} ${f1(t+3)}Z`,li(q,.34+g0))+l(`M${f1(-w*.02)} ${f1(t+7)}V-3`,li(q,.5),1.3)+p(`M${-w} 2V${f1(t)}L0 ${H}L${w} ${f1(t+2)}V2Z`,'none',st(dv(q,.66),1.9)))};
+  const G=[(q,z)=>cr(24,40,9.5,37,0,q,z)+rock(9,39),(q,z)=>cr(32,40,7,27,22,q,z)+cr(17,40,8.5,36,-7,q,z)+rock(7,41),(q,z)=>cr(13,40,6.5,24,-20,q,z)+cr(35,40,6.5,26,20,q,z)+cr(24,41,8.5,37,0,q,z)+rock(6,42),
+   (q,z)=>c(24,24,21.5,'#7a6c98',st('#241a3e',1.9))+c(24,24,17.5,dv(q,.55))+rot(9,(j,a)=>g(`rotate(${a} 24 24)`,p('M19.500 7L24 20L28.500 7Z',j%2?q:dv(q,.16),st(dv(q,.6),1.2))+p('M19.500 7L24 20L23 7Z',li(q,.6+z))))+c(24,24,3.4,li(q,.8+z*.3)),
+   (q,z)=>g('rotate(38 24 24)',p('M14.500 12L24 1L33.500 12V36L24 47L14.500 36Z',q)+p('M14.500 12L20.500 14.500V33.500L14.500 36Z',li(q,.6))+p('M28.500 14.500L33.500 12V36L28.500 33.500Z',dv(q,.34))+p('M14.500 12L24 1L20.500 14.500Z',li(q,.8))+p('M24 1L33.500 12L28.500 14.500Z',dv(q,.14))+p('M14.500 36L24 47L20.500 33.500Z',dv(q,.12))+p('M24 47L33.500 36L28.500 33.500Z',dv(q,.44))+l('M23 18V30',li(q,.6+z),1.8)+p('M14.500 12L24 1L33.500 12V36L24 47L14.500 36Z','none',st(dv(q,.66),2))),
+   (q,z)=>[[-64,22],[64,22],[-34,29],[34,29]].map(([a,h])=>cr(24,42,5.4,h,a*.9,q,z)).join('')+cr(24,42,6.8,37,0,q,z)+rock(11,37),
+   (q,z)=>[[9,19,-5],[39,23,5],[18,34,-2],[30,39,2]].map(([x,h,a])=>cr(x,42,5.6,h,a,q,z)).join('')+rock(4,44)];
+  D.purple={A:10,L:12,d:32,Ti:560,Tl:1400,t:i=>G[i](q[i],0),k:(i,t,u)=>{const z=t<1?.3*t:.18+.12*Math.cos(u*12.566);return G[i](q[i],+z.toFixed(2))+gl2([[24,6,8],[37,17,6],[10,24,6]],t,u)},s:{...shs('purple'),...tw}}}
+ /* yellow: old coins, each with its own relief; they turn on their edge */
+ {const q=Q.yellow,rl=(z,f,d,Q)=>{const a=`fill="${f}"`;return[
+   ()=>SG.crown(24,24,1.12,f)+l('M14.500 33.500H33.500',f,2.6),()=>star(24,24.5,13,f),()=>c(24,24,6.2,f)+rot(8,(j,a)=>g(`rotate(${a} 24 24)`,p('M21.500 15.500L24 10L26.500 15.500Z',f))),
+   ()=>r(18,18,12,12,'none',`stroke="${f}" stroke-width="2.6"`)+(z?'':r(19.3,19.3,9.4,9.4,d))+l('M24 10.500V15M24 33V37.500M10.500 24H15M33 24H37.500',f,2.8)+[[14.5,14.5],[33.5,14.5],[14.5,33.5],[33.5,33.5]].map(([x,y])=>c(x,y,1.7,f)).join(''),
+   ()=>p('M24 12C27.500 17 27.500 24 24 29C20.500 24 20.500 17 24 12ZM14 17C19 18 22 23 23 30C17 29 13.500 24 14 17ZM34 17C29 18 26 23 25 30C31 29 34.500 24 34 17ZM11.500 27C16 26.500 20 28 23 32C18 34 13 32 11.500 27ZM36.500 27C32 26.500 28 28 25 32C30 34 35 32 36.500 27Z',f)+l('M17 35.500H31',f,2.2),
+   ()=>p('M11 27C14 17 20 13.500 24 14.500L30 11.500L29 16C33 18 34.500 21 37.500 21.500C34 24.500 31 24.500 28.500 24.500C28 30 23 34.500 15 34C18.500 31.500 19 29 18.500 27C16 28.500 13.500 28.500 11 27Z',f)+(z?'':c(28.5,18.5,1.4,d)),
+   ()=>SG.flower(24,24,1.3,f)+(z?'':c(24,24,3,d))]};
+  const J=(i,k=1,gl=-1)=>{const Q0=q[i],d=dv(Q0,.6),A=Math.abs(k),X=v=>24+(v-24)*A,S=z=>at(24,24,A,1,0,z);if(A<.16)return r(20.5,3,7,42,dv(Q0,.2),`rx="2.500" ${st(d,1.9)}`)+l('M24 5V43',li(Q0,.6),2);
+   return S(c(24,25.6,21,dv(Q0,.42),st(d,2))+c(24,23.4,21,Q0,st(d,2))+rot(36,(j,a)=>g(`rotate(${a} 24 23.400)`,l('M24 3.700V6.200',dv(Q0,.36),1.3)))+c(24,23.4,16.8,li(Q0,.24),st(dv(Q0,.4),1.5))+cp('co','M7.200 23.400a16.800 16.800 0 1 0 33.600 0a16.800 16.800 0 1 0 -33.600 0Z',p('M4 30L30 4H42L8 38Z',li(Q0,.55))+(gl>=0?p(`M${f1(-20+72*gl)} 4h9L${f1(-37+72*gl)} 44h-9Z`,W,'opacity=".9"'):''))+g('translate(.9 .7)',rl(1,li(Q0,.85),0)[i]())+g('translate(0 -.6)',rl(0,dv(Q0,.46),li(Q0,.24))[i]())+p('M6.500 17C9 10.500 14 7 19.500 5.800','none',`stroke="${W}" stroke-width="2.600" stroke-linecap="round"`))};
+  D.yellow={A:10,L:14,d:30,Ti:480,Tl:1150,t:i=>J(i),k:(i,t,u)=>t<1?g(`translate(0 ${f1(-2*Math.sin(t*3.14))})`,J(i,1,t)):J(i,Math.cos(u*6.28319)),s:{...each('f',48,50,i=>J(i)),...tw}}}
+ /* green: jade tablets, each carved with a leaf; the light runs along its veins */
+ {const q=Q.green,T=bx(1.4,1.4,45.2,45.2,9);
+  /* leaf and its veins */
+  const L=[['M24 6C36 12 39 26 24 42C9 26 12 12 24 6Z','M24 8V41M24 17L31.500 13M24 17L16.500 13M24 25L34 20M24 25L14 20M24 33L31 28M24 33L17 28'],
+   ['M24 42L22.500 33L12 37L14 31.500L6.500 24.500L11 23L9.500 15.500L16 17.500L18 14L21 18.500L24 6L27 18.500L30 14L32 17.500L38.500 15.500L37 23L41.500 24.500L34 31.500L36 37L25.500 33Z','M24 41V12M24 33L12 24.500M24 33L36 24.500M24 27L17 19.500M24 27L31 19.500'],
+   ['M24 41.500C13 41.500 6.500 33.500 6.500 24S13 6.500 24 6.500S41.500 14.500 41.500 24S35 41.500 24 41.500L24 31Z','M24 24V8M24 24L36 12.500M24 24L40 25M24 24L35 36M24 24L13 36M24 24L8 25M24 24L12 12.500'],
+   ['M24 5C27 9 27 12 25.500 14C31 11 36 12 38 15C34 20 29 20 25.500 19C32 18.500 38 21 40 25.500C34 29 29 28 25.500 25.500C31 27 35 30 35.500 35C30 36 26.500 34 25 31L25 43H23L23 31C21.500 34 18 36 12.500 35C13 30 17 27 22.500 25.500C19 28 14 29 8 25.500C10 21 16 18.500 22.500 19C19 20 14 20 10 15C12 12 17 11 22.500 14C21 12 21 9 24 5Z','M24 8V42M24 19L35 15.500M24 19L13 15.500M24 25L37 25M24 25L11 25M24 30L33 33.500M24 30L15 33.500'],
+   ['M24 24C16 20 9 20 9 13.500C9 8 17 6 24 14C31 6 39 8 39 13.500C39 20 32 20 24 24C32 22 40 24 40 31C40 38 30 39 24 26C18 39 8 38 8 31C8 24 16 22 24 24Z','M24 24L13 12M24 24L35 12M24 24L36 32M24 24L12 32'],
+   ['M9 41C5 22 18 8 41 7C42 30 28 42 9 41Z','M8 42L39 9M17 32L14 19M17 32L30 34M24 25L22 13M24 25L36 27'],
+   ['M24 42C20 38 9 36 8 25C7.500 17 13 9 24 6C35 9 40.500 17 40 25C39 36 28 38 24 42ZM13 22L19 24L13.500 27ZM35 22L29 24L34.500 27ZM15 15L20.500 18.500L18 13.500ZM33 15L27.500 18.500L30 13.500Z','M24 41V8M24 33L14 31M24 33L34 31M24 20L20 15M24 20L28 15']];
+  const J=(i,v=0,lit='')=>{const Q0=q[i],[d,w]=L[i],E='fill-rule="evenodd"';return lg('j',li(Q0,.38),dv(Q0,.16),.5,1,Q0)+p(T,U('j'))+cp('jt',T,p('M-2 20Q12 8 26 15T50 6',"none",`stroke="${li(Q0,.55)}" stroke-width="4"`)+p('M-2 41Q14 31 28 38T50 30',"none",`stroke="${dv(Q0,.2)}" stroke-width="4"`))+p(bx(3.4,3.4,41.2,41.2,7),'none',`stroke="${li(Q0,.66)}" stroke-width="1.800"`)+g('translate(.9 1.500)',p(d,li(Q0,.72),E))+p(d,dv(Q0,.4),E+' '+st(dv(Q0,.6),1.5))+l(w,li(Q0,.3),1.8)+(v>0?dash(w,v,'#fdffd0',2.6):'')+p(T,'none',st(dv(Q0,.66),1.9))+shn(6.3,6.3,.8)};
+  const H=[[[6,1.4],[25,1.4],[22,11],[26,20],[22,29],[25,38],[23,46.6],[6,46.6],[1.4,42],[1.4,6]],[[42,1.4],[25,1.4],[22,11],[26,20],[22,29],[25,38],[23,46.6],[42,46.6],[46.6,42],[46.6,6]]],X=cuts('w',H,J,i=>dv(q[i],.66));
+  D.green={A:12,L:12,d:30,Ti:640,Tl:1300,t:i=>J(i),k:(i,t,u)=>J(i,t<1?t:1)+(t<1?'':gl2([[12,12,6],[36,35,7]],1,u)),o:X.o,s:{...X.s,...shs('green')}}}
+ /* blue: the sea: neighbours of one colour run together, and so do their waves */
+ {const q=Q.blue,WV=(i,Q0,o)=>{const d=dv(Q0,.38),h=li(Q0,.66),f=(n,F)=>Array.from({length:n},(_,j)=>F(j)).join(''),sh=x=>x-o*48,
+   sn=(y,A,n,x0=0)=>{let z='';for(let x=-60;x<=110;x+=3)z+=(z?'L':'M')+f1(x-0)+' '+f1(y+A*Math.sin((x+x0+o*48)/48*TAU*n));return z};
+   return[()=>f(9,j=>f(8,m=>{const x=sh(-24+m*16+(j%2)*8),y=j*8-4;return c(x,y+1,9.4,d)+c(x,y+1.2,8.4,h)+c(x,y+1.8,6,Q0)+c(x,y+2.4,3.4,h)})),
+    ()=>[6,18,30,42].map((y,j)=>l(sn(y+1.8,3,2,j*12),d,4)+l(sn(y,3,2,j*12),h,2.6)).join(''),
+    ()=>f(4,j=>f(8,m=>{const x=sh(-24+m*24+(j%2)*12),y=10+j*12;return l(`M${f1(x-12)} ${y+2}C${f1(x-6)} ${y+2} ${f1(x-5)} ${y-7} ${f1(x+1)} ${y-7}C${f1(x+6)} ${y-7} ${f1(x+6)} ${y} ${f1(x+2)} ${y-1}C${f1(x+4)} ${y+2} ${f1(x+8)} ${y+2} ${f1(x+12)} ${y+2}`,d,4.4)+l(`M${f1(x-12)} ${y+1}C${f1(x-6)} ${y+1} ${f1(x-5)} ${y-8} ${f1(x+1)} ${y-8}C${f1(x+6)} ${y-8} ${f1(x+6)} ${y-1} ${f1(x+2)} ${y-2}C${f1(x+4)} ${y+1} ${f1(x+8)} ${y+1} ${f1(x+12)} ${y+1}`,h,2.4)})),
+    ()=>f(5,j=>l('M'+Array.from({length:20},(_,m)=>f1(sh(-48+m*8))+' '+(4+j*10+(m%2?4:-2)+2)).join('L'),dv(Q0,.24),4)+l('M'+Array.from({length:20},(_,m)=>f1(sh(-48+m*8))+' '+(4+j*10+(m%2?4:-2))).join('L'),W,2.5)),
+    ()=>p(sn(6,3.5,1)+'V60H-60Z',li(Q0,.22))+l(sn(6,3.5,1),h,2.4)+p(sn(21,3.5,1,24)+'V60H-60Z',dv(Q0,.14))+l(sn(21,3.5,1,24),h,2.4)+p(sn(36,3.5,1)+'V60H-60Z',dv(Q0,.38))+l(sn(36,3.5,1),h,2.4),
+    ()=>[10,24,38].map((y,j)=>l(sn(y,5,1,j*16),d,7)+l(sn(y-1,5,1,j*16),li(Q0,.35),4)+l(sn(y-2,5,1,j*16),W,1.5)).join('')+f(6,m=>c(sh(-36+m*24),m%2?17:31,2.2,W,st(d,1))),
+    ()=>f(4,j=>f(8,m=>{const x=sh(-24+m*24+(j%2)*12),y=3+j*14;return l(`M${f1(x-9)} ${y+5}a9 9 0 0 1 18 0M${f1(x-4.5)} ${y+5}a4.500 4.500 0 0 1 9 0`,d,3.8)+l(`M${f1(x-9)} ${y+4}a9 9 0 0 1 18 0M${f1(x-4.5)} ${y+4}a4.500 4.500 0 0 1 9 0`,h,2.2)}))][i]()};
+  const J=(i,m,o=0,y=0)=>{const j=jo(m,1.5,8),Q0=q[i];return cp('sea',j.d,r(-6,-6,60,60,Q0)+g(`translate(0 ${f1(y)})`,WV(i,Q0,o))+p(j.o,'none',`stroke="${li(Q0,.6)}" stroke-width="5"`))+p(j.o,'none',st(dv(Q0,.66),1.9)+' stroke-linecap="round"')};
+  const crest=Q0=>p('M2 46C10 44 14 36 20 24C27 9 44 4 56 12C64 18 62 29 54 28C58 24 54 18 48 20C40 23 44 38 70 46Z',Q0,st(dv(Q0,.66),2.2))+p('M8 44C18 40 20 28 27 20C34 12 46 9 54 14C46 13 38 17 35 24C32 32 36 41 48 45Z',li(Q0,.5))+[[56,12,4.4],[61,18,4],[59,26,3.8],[49,8,3.8],[41,7,3]].map(([x,y,s])=>c(x,y,s,W,st(dv(Q0,.5),1.3))).join('');
+  D.blue={j:1,A:10,L:14,d:36,Ti:560,Tl:1100,t:(i,h,m=0)=>J(i,m),k:(i,t,u)=>J(i,0,t<1?t*t*.5:(.5+u)%1,t<1?0:0),
+   s:{dr:[22,28,g('translate(1 1)',dew(10,11.5,2.4,'#aee6ff','#123a9a')+l('M6 19q.6 2.600 2.600 3.200',W,1.8))],cr:[74,50,crest('#3f8cff')],...each('f',48,48,i=>J(i,0)),...each('g',28,36,i=>g('translate(1 0)',dew(13,16,3,li(q[i],.2),dv(q[i],.66))+l('M7 25q.8 3.200 3.400 4',W,2.2)))}}}
+ /* pink: seven hearts */
+ {const q=Q.pink,H=(Q0,x='',s=19.5,y=24)=>{const d=`M24 ${f1(y+s)}C${f1(24-s*1.7)} ${f1(y-.1*s)} ${f1(24-s*.95)} ${f1(y-1.15*s)} 24 ${f1(y-.35*s)}C${f1(24+s*.95)} ${f1(y-1.15*s)} ${f1(24+s*1.7)} ${f1(y-.1*s)} 24 ${f1(y+s)}Z`;return vol('h',d,Q0,{s:6,h:3.6,x})+l(`M${f1(24-s*.72)} ${f1(y-.16*s)}C${f1(24-s*.72)} ${f1(y-.42*s)} ${f1(24-s*.58)} ${f1(y-.54*s)} ${f1(24-s*.4)} ${f1(y-.57*s)}`,W,3)};
+  const G=[Q0=>c(24,6,4.6,'none',`stroke="#7a3a08" stroke-width="4.800"`)+c(24,6,4.6,'none',`stroke="#ffd24a" stroke-width="2.200"`)+H(Q0,'',19,26)+c(24,23.5,4.6,dv(Q0,.66))+p('M21.800 25H26.200L28 34H20Z',dv(Q0,.66)),
+   Q0=>H(Q0)+l('M13.500 19.500L22 30.500M22 19.500L13.500 30.500M30.500 19.500a5 5.700 0 1 0 .1 0',dv(Q0,.62),4.6)+l('M13.500 19L22 30M22 19L13.500 30M30.500 19a5 5.700 0 1 0 .1 0',W,2.7),
+   Q0=>mr(p('M13 23C5 24 0 17 1 9C4 12 6 12 8 11.500C6.500 8.500 7 6 8.500 4C11 9 17 11 18.500 18Z',W,st(dv(Q0,.6),1.8))+l('M4.500 13Q7.500 17.500 13 18',dv(Q0,.3),1.5))+H(Q0,'',15.5,27),
+   Q0=>H(Q0,p('M24 15.500L20 21L26.500 26L21 32L25 37L24 46H50V0H24Z',dv(Q0,.18)))+l('M24 16.500L20 21.500L26.500 26.500L21.500 32L24 38',dv(Q0,.66),2.2)+l('M17.500 24.500L29 20.500M18.500 31.500L29.500 28.500',W,2.4),
+   Q0=>l('M3 42L45 6','#4a1a08',5.4)+l('M3 42L45 6','#ffcf6a',2.8)+p('M47 3L35.500 6.500L43 15Z','#e8eef8',st('#3a2a4a',1.7))+l('M3.500 36L8 37.500L9.500 42.500M1.500 40L5 41.500',W,2.4)+H(Q0,'',16.5,25),
+   Q0=>l('M24 37V47','#7a5a4a',5)+l('M24 37V47',W,2.5)+H(Q0,p('M2 8L16 0L44 40L36 48ZM22 -4L30 -8L56 30L48 36Z',W,'opacity=".7"'),18.5,21.5),
+   Q0=>H(Q0)+g('rotate(-32 24 25)',r(9,20,30,10.5,'#ffe2c0',`rx="5.200" ${st(dv(Q0,.66),1.8)}`)+r(18.5,20.9,11,8.7,'#f7c48f')+[[21.5,23.2],[26.5,23.2],[21.5,27.3],[26.5,27.3]].map(([x,y])=>c(x,y,1,'#a85a2a')).join(''))];
+  const bt=u=>1+.085*Math.max(0,Math.sin(u*TAU))**3+.055*Math.max(0,Math.sin(u*TAU-1.15))**3;
+  D.pink={A:8,L:14,d:36,Ti:380,Tl:820,t:i=>G[i](q[i]),k:(i,t,u)=>{const z=t<1?1-.1*Math.sin(t*3.1416):bt(u)-.04;return at(24,26,z,z,0,G[i](q[i]))},s:{...each('f',48,48,i=>G[i](q[i])),...each('m',26,26,i=>heart(13,13,11,q[i],st(dv(q[i],.66),2))+l('M6 11.500Q6.300 7.800 9 7',W,2))}}}
+ /* black: steel and black stone, edged with bright metal; the saw strikes sparks */
+ {const q=Q.black,S0='#262c3c',bl=(x,y,Q0)=>c(x,y,2.5,Q0,st('#0c0f18',1.3))+c(x-.7,y-.8,.8,W),B4=(Q0,a=9.5)=>[[a,a],[48-a,a],[a,48-a],[48-a,48-a]].map(([x,y])=>bl(x,y,Q0)).join('');
+  const C=[Q0=>l('M13 24H35M24 13V35','#0c0f18',5)+c(24,24,9,Q0,st('#0c0f18',1.8))+p('M17 20.500A8 8 0 0 1 24 16',"none",`stroke="${W}" stroke-width="2" stroke-linecap="round"`)+r(17.5,22.3,13,3.4,'#0c0f18')+B4(Q0),
+   Q0=>[0,1,2,3].map(y=>[0,1,2,3].map(x=>g(`translate(${10.5+x*9} ${10.5+y*9}) rotate(${(x+y)%2?45:-45})`,e(0,1,4.6,2,'#0c0f18')+e(0,0,4.4,1.7,li(Q0,.1)))).join('')).join(''),
+   Q0=>p(pg(ell(6,13.5,13.5)),Q0,st('#0c0f18',2))+p(pg(ell(6,13.5,13.5)).split('L').slice(3).join('L').replace(/^/,'M'),dk(Q0,.28))+c(24,24,6.6,'#0c0f18')+c(24,24,6.6,'none',`stroke="${dk(Q0,.4)}" stroke-width="1.500"`),
+   Q0=>[13,20,27,34].map(y=>r(11,y-1.2,26,4.4,'#0c0f18','rx="2.200"')+r(11,y+1.9,26,1.3,Q0,'rx=".6"')).join(''),
+   Q0=>rot(8,(j,a)=>g(`rotate(${a} 24 24)`,r(21,9,6,7,Q0,st('#0c0f18',1.6))))+c(24,24,10.8,Q0,st('#0c0f18',1.8))+c(24,24,4.4,'#0c0f18')+p('M16 20.500A9 9 0 0 1 22.500 15.500',"none",`stroke="${W}" stroke-width="2" stroke-linecap="round"`),
+   Q0=>p('M24 8L38 18L33 38H15L10 18Z',li(Q0,.14),st('#0c0f18',1.8))+p('M24 8L24 21L10 18Z',li(Q0,.5))+p('M24 8L38 18L24 21Z',li(Q0,.2))+p('M10 18L24 21L15 38Z',dk(Q0,.1))+p('M38 18L24 21L33 38Z',dk(Q0,.45))+p('M24 8L38 18L33 38H15L10 18Z','none',st('#0c0f18',1.8)),
+   Q0=>[0,1,2].map(j=>l(`M${10+j*9} 38L${20+j*9} 24L${10+j*9} 10`,'#0c0f18',7)+l(`M${10+j*9} 38L${20+j*9} 24L${10+j*9} 10`,Q0,3.4)).join('')];
+  const J=(i,x='',z=0)=>{const Q0=q[i],T=bx(1.2,1.2,45.6,45.6,4.5);return p(T,'#0c0f18')+p(bx(1.9,1.9,44.2,44.2,4),Q0)+p('M2 44V6Q2 2 6 2H44L40 6H6V40Z',li(Q0,.66))+p(bx(5.2,5.2,37.6,37.6,2.5),M(S0,Q0,.12+z),st('#0c0f18',1.5))+p('M6 30L30 6H40L6 40Z',W,'opacity=".13"')+C[i](Q0)+x};
+  const H=[[[3,1.2],[45,1.2],[46.8,3],[46.8,21],[38,26],[30,21.5],[20,27],[10,22],[1.2,26],[1.2,3]],[[3,46.8],[45,46.8],[46.8,45],[46.8,21],[38,26],[30,21.5],[20,27],[10,22],[1.2,26],[1.2,45]]],X=cuts('w',H,i=>J(i),()=>'#0c0f18');
+  const sp=(x,y,a,z)=>g(`translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})`,l(`M0 0H${f1(z)}`,'#8a3a00',3.6)+l(`M0 0H${f1(z)}`,'#ffd62a',2));
+  D.black={A:12,L:10,d:26,Ti:560,Tl:420,t:i=>J(i),k:(i,t,u)=>{const v=t<1?t:1,x=lp(-2,50,v),y=24;return J(i,l(`M0 24H${f1(Math.min(48,x))}`,'#0c0f18',4.4)+l(`M0 24H${f1(Math.min(48,x))}`,'#ff8a1a',2.2)+[0,1,2,3,4,5].map(j=>{const w=((t<1?t*3:u)+j/6)%1,X0=t<1?Math.min(47,x):6+j*7.4,a=-150+j*24+(j%2)*14;return sp(X0+Math.cos(a/57.3)*(3+w*13),y+Math.sin(a/57.3)*(3+w*13)+w*w*7,a,5*(1-w)+1.5)}).join('')+(t<1?star(x,24,7,'#fff3a0',st('#c24a00',1.2),.35,8):''))},o:X.o,
+   s:{...X.s,sp:[26,8,l('M4 4H22','#8a3a00',6.4)+l('M4 4H22','#ffd62a',3.6)+l('M13 4H21',W,1.8)],fl:[44,44,star(22,22,20,'#ffb01f',st('#8a3a00',1.8),.36,10)+star(22,22,11,'#fffbe0','',.4,10)]}}}}
 return D})();
 /* ---------- the picture worlds, by kind: animals, food and drink, faces, things, wonders. fm:1 a frame round the board (its look is in the CSS,
    its answer to a broken line in PF); fm:0 the board lies bare on the background. bd: the board under the blocks, gl: an empty cell */
@@ -5798,6 +5873,24 @@ const SX={
 /* how long until what is thrown up at h (cells a second) has come down to y below, with the pull g */
 const dn=(h,y,g=26)=>(h+Math.sqrt(h*h+2*g*Math.max(0,y)))/g,PEN=[0,2,4,7,9,12,14,16],rv=(a,b)=>a+Math.random()*(b-a);
 const BS={
+ /* the seven colour worlds: stone that splinters, coins, jade, surf, hearts, steel */
+ red(c,k){SX.crack(0,.8);SX.clink(.02,1,1900+PEN[k%8]*70);SX.smash(.05,.6)},
+ purple(c,k){SX.chime(0,1,79+PEN[k%8]);SX.crack(.03,.6);SX.smash(.07,.7)},
+ yellow(c,k){SX.coin(0,.9);SX.clink(rv(.55,.75),.6,rv(2500,3200));SX.clink(rv(.9,1.05),.35,rv(2500,3200))},
+ green(c,k){SX.clink(0,.9,rv(1250,1500));SX.crack(.01,.8);SX.wood(.02,.5,rv(820,980))},
+ blue(c,k){SX.splash(0,.7);SX.bub(.12,.6,rv(500,800))},
+ pink(c,k){SX.thud(0,.5);SX.thud(.16,.6);SX.pop(.32,.7,700+PEN[k%8]*50);SX.chime(.36,.5,84+PEN[k%8])},
+ black(c,k){SX.clank(0,.9,rv(380,520));SX.sizz(.02,1,.35);if(k%2===0)SX.zap(0,.35)},
+ /* lacquer cracks dry, and a little gong */
+ lacquer(c,k){SX.crack(0,.7);SX.wood(.01,.6,rv(880,1050));if(k%2===0)SX.clank(.04,.5,rv(300,340))},
+ /* a stitch is pulled and a soft pad flutters */
+ lilac(c,k){SX.rip(0,.5,.12);SX.flap(.1,.5,3,.08);SX.chime(.12,.35,81+PEN[k%8])},
+ /* petals: a soft pluck each */
+ flower(c,k){SX.pop(0,.5,620+PEN[k%8]*40);SX.wsh(.04,.5,.35,1400,3400);if(k%2===0)SX.vox(.15,[[0,210],[.3,260],[.5,190]],.1,{type:'sawtooth',F:[[0,900],[.5,1300]],tr:40})},
+ /* wool: a thread runs out, a ball bounces */
+ yarn(c,k){SX.rip(0,.4,.22);SX.boing(.24,.5,rv(210,280));SX.thud(.5,.35)},
+ /* the crowd */
+ stick(c,k){SX.pop(0,.6,760+PEN[k%8]*50);if(k%2===0)SX.vox(.05,[[0,620],[.14,980],[.5,820]],.14,{type:'sawtooth',F:[[0,1100],[.2,2200],[.5,1500]],q:.9,tr:13})},
  wood(c,k){SX.crack(0);SX.wood(.01,.8,rv(520,700))},
  sand(){SX.n(0,.32,3000,.3,{f2:1000,q:.5});SX.gr(0,6,.2,1800,.24)},
  ceramic(){SX.smash(0)},
@@ -5891,6 +5984,8 @@ const BS={
  think(c,k){SX.smp(0,'popb',.6,rv(1.15,1.5));if(!k)THS.n={};if((THS.n[c.i]=(THS.n[c.i]||0)+1)<3)THS[c.i]()}
 };
 const BL={
+ blue(){SX.n(0,.85,450,.5,{f2:1700,q:.5,a:.3});SX.splash(.35,.6)},
+ stick(){SX.n(0,1.1,1900,.3,{f2:2600,q:.5,a:.15});for(let i=0;i<14;i++)SX.n(rv(.1,1.1),.02,rv(1500,2300),.3)},
  /* the blade swings, goes in, and the fruits open: all at .05, as the halves part */
  fruit(){const r=rv(.95,1.07);SX.smp(0,'swish',.75,1.15);SX.smp(.045,'chop',.6,1.05*r);SX.smp(.05,'sq3',.95,1.05*r);SX.smp(.2,'sq5',.32,1.35*r)},
  cake(){SX.smp(0,'swishs',.5,1.1)},
@@ -5909,7 +6004,7 @@ const BL={
  trash(){const B=BIN;if(!B)return;const h=[...new Set(B.hit.map(t=>Math.round(t*25)/25))].sort((a,b)=>a-b).filter((t,i,a)=>i<9);h.forEach(t=>SX.clank(t,.6,rv(300,460)));const Z=Math.max(...B.hit)+.23;SX.clank(Z,1.2,340);SX.boom(Z,.7);SX.pop(Z+.34,.7,500)}
 };
 /* how loud each world is played, so that all are about as loud */
-const BG={wood:.47,sand:3.89,ceramic:1.68,lantern:2,peach:.51,night:.4,coffee:2.83,lime:.77,sunset:5,zoo:.3,sea:1.84,dino:1.32,bug:5,fruit:1,donut:5,ice:1.98,sushi:1.93,boba:3.65,emoji:4,monster:3.68,robot:2.46,spooky:.61,gift:1.15,ball:4.46,pixel:.83,tet:1.56,farm:.93,bird:.97,arctic:1.06,fast:.73,viet:1.76,veg:.91,dwarf:.62,sins:.82,wonder:2.31,photo:2.44,music:.41,clock:.54,stamp:1.31,magic:.87,pirate:1.37,xmas:1.65,comic:2.7,glass:.66,neon:1.78,origami:1.88,mush:.43,key:.48,slime:.76,foil:.62,dubai:1.18,squish:.3,plush:.53,blind:.88,app:1.06,disc:2.7,tarot:1.09,capy:.71,meow:.38,drama:.54,retro:.54,paddle:.64,shoe:.99,cake:1,spring:2.15,summer:.75,autumn:2.31,winter:1.34,roach:3.51,micro:.56,battery:1.36,gym:.72,glitch:.72,ninja:.52,evo:.4,cinema:.89,hero:1.94,kaiju:3.65,oldfilm:2.03,bricks:2.38,cube:1.3,mine:.74,dice:2.55,gold:.78,dongho:1.13,chalk:4.18,slash:1,sky:2.82,car:.57,space:.48,toilet:1.28,sheep:.83,bbq:1.08,trash:1.29,fill:2.12,cham:.6,think:.5};
+const BG={red:1,purple:1,yellow:1,green:1,blue:1,pink:1,black:1,lacquer:1,lilac:1,flower:1,yarn:1,stick:1,wood:.47,sand:3.89,ceramic:1.68,lantern:2,peach:.51,night:.4,coffee:2.83,lime:.77,sunset:5,zoo:.3,sea:1.84,dino:1.32,bug:5,fruit:1,donut:5,ice:1.98,sushi:1.93,boba:3.65,emoji:4,monster:3.68,robot:2.46,spooky:.61,gift:1.15,ball:4.46,pixel:.83,tet:1.56,farm:.93,bird:.97,arctic:1.06,fast:.73,viet:1.76,veg:.91,dwarf:.62,sins:.82,wonder:2.31,photo:2.44,music:.41,clock:.54,stamp:1.31,magic:.87,pirate:1.37,xmas:1.65,comic:2.7,glass:.66,neon:1.78,origami:1.88,mush:.43,key:.48,slime:.76,foil:.62,dubai:1.18,squish:.3,plush:.53,blind:.88,app:1.06,disc:2.7,tarot:1.09,capy:.71,meow:.38,drama:.54,retro:.54,paddle:.64,shoe:.99,cake:1,spring:2.15,summer:.75,autumn:2.31,winter:1.34,roach:3.51,micro:.56,battery:1.36,gym:.72,glitch:.72,ninja:.52,evo:.4,cinema:.89,hero:1.94,kaiju:3.65,oldfilm:2.03,bricks:2.38,cube:1.3,mine:.74,dice:2.55,gold:.78,dongho:1.13,chalk:4.18,slash:1,sky:2.82,car:.57,space:.48,toilet:1.28,sheep:.83,bbq:1.08,trash:1.29,fill:2.12,cham:.6,think:.5};
 const brkSnd=(f,w,...a)=>{if(!f)return;SX.g=BG[w]??1;f(...a);SX.g=1};
 
 /* ---------- background music (generated, off by default) ---------- */
@@ -6658,7 +6753,30 @@ const THS=[
  ()=>{SX.vox(.06,[[0,620],[.12,900],[.42,520]],.2,{type:'triangle',tr:11});for(const t of[.62,.8,.98])SX.vox(t,[[0,1150],[.05,1350],[.13,700]],.15,{type:'triangle'});for(let i=0;i<5;i++)SX.thud(.72+i*.105,.35)},
  ()=>{SX.shut(.02,.8);SX.rip(.15,.8,.18);SX.clink(.28,.5,2700);SX.clink(.42,.4,3300);SX.wsh(.8,.8,.22,900,4200)}
 ];
+/* a cut stone: a flash, then splinters that turn and glitter as they fall */
+function gemB(c){c.S('t'+c.i,{t:150,f:k=>[0,0,0,1+.12*k,1+.12*k,1-k*.3]});c.S('tw',{z1:1,w:2.6,t:300,f:k=>{const q=Math.sin(k*3.14);return[0,0,k*.8,q,q,1]}});
+ for(let m=0;m<6;m++){const a=m*1.047+rnd(-.3,.3),v=rnd(3.5,7),w=rnd(5,10);c.S('q'+c.i+m%3,{e:m>3,w:rnd(1.15,1.7),d:90,t:1050,f:(k,s)=>{const[x,y,z]=thr(Math.cos(a)*v,Math.sin(a)*v-3,24,w*(m%2?1:-1),s);return[Math.cos(a)*.22+x,Math.sin(a)*.22+y,z,Math.abs(Math.cos(s*w))*.7+.3,1,fdo(k,.84)]}})}}
 const PB={
+ /* ---------- the seven colour worlds ---------- */
+ /* the ruby flashes and flies to sharp splinters */
+ red(c){gemB(c)},
+ purple(c){gemB(c)},
+ /* coins leap up turning on their edge, and bounce where the board ends */
+ yellow(c){const vx=c.o*rnd(.6,2.6),vy=-rnd(6,9),w=rnd(9,14),F=Math.max(.5,Math.min(c.fl-.3,3.2)),G=25,T=(-vy+Math.sqrt(vy*vy+2*G*F))/G;
+  c.S('f'+c.i,{t:1500,f:(k,s)=>{let y=vy*s+G*s*s/2;if(s>T){const u=s-T,P=.34;y=u<P?F-4*1.7*(u/P)*(1-u/P)*.6:F-Math.max(0,.35*Math.sin((u-P)*14)*(1-(u-P)*3))}return[vx*Math.min(s,T+.5),y,0,Math.cos(s*w*Math.max(.25,1-k*.7))||.02,1,fdo(k,.86)]}});
+  c.S('tw',{e:1,w:1.5,d:60,t:420,f:k=>{const q=Math.sin(k*3.14);return[-.25,-.3,k,q,q,1]}})},
+ /* jade splits along the middle vein */
+ green(c){[-1,1].forEach((q,m)=>c.S('w'+c.i+m,{t:1050,f:fly(PXA.green.o[m][0]+q*.07,PXA.green.o[m][1],q*rnd(1.4,2.8),-rnd(2.5,4.5),23,q*rnd(1.5,3.8))}));
+  for(const m of[0,1])c.S('q'+c.i+m,{e:m,w:.9,t:900,f:fly(0,0,rnd(-3,3),-rnd(5,8),24,rnd(-9,9))})},
+ /* the sea breaks into drops as the wave goes by */
+ blue(c){c.S('f'+c.i,{t:240,f:k=>[0,-.25*k,0,1+.1*k,1-.75*k,1-k*k]});for(let m=0;m<4;m++){const a=-1.57+(m-1.5)*.5+rnd(-.15,.15),v=rnd(6,9.5);c.S(m%2?'dr':'g'+c.i,{e:m>1,w:rnd(.85,1.25),d:30,t:1050,f:(k,s)=>{const[x,y]=thr(Math.cos(a)*v*.7,Math.sin(a)*v,24,0,s);return[x,y,Math.cos(a)*.5,1,1+.1*Math.sin(s*20),fdo(k,.8)]}})}},
+ /* two beats, and a heart is many hearts */
+ pink(c){c.S('f'+c.i,{t:360,f:(k,s)=>{const q=1+.2*Math.max(0,Math.sin(k*9.4))*(1+k);return[0,0,0,q,q,k>.9?1-(k-.9)*10:1]}});
+  for(let m=0;m<4;m++){const a=-1.57+(m-1.5)*.62+rnd(-.2,.2),v=rnd(1.3,2.4),p=rnd(0,6);c.S('m'+(m<2?c.i:(c.i+m*2)%7),{e:m>1,w:rnd(.7,1.35),d:320,t:1150,f:(k,s)=>{const q=1-(1-k)**2;return[Math.cos(a)*v*q+Math.sin(p+s*5)*.14,Math.sin(a)*v*q-1.1*k*k,Math.sin(p+s*5)*.22,swl(k*6),swl(k*6),fdo(k,.76)]}})}},
+ /* sawn through: the halves drop, yellow sparks shower */
+ black(c){[-1,1].forEach((q,m)=>c.S('w'+c.i+m,{t:1050,f:fly(PXA.black.o[m][0],PXA.black.o[m][1]+q*.06,c.o*rnd(.4,1.8)*(m?-.5:1),m?-rnd(0,1):-rnd(4,6),27,c.o*rnd(1,3))}));
+  c.S('fl',{t:240,f:k=>{const q=.5+.9*k;return[0,0,c.j,q,q,1-k*k]}});
+  for(let m=0;m<5;m++){const a=-1.57+(m-2)*.55+rnd(-.2,.2),v=rnd(7,12),vx=Math.cos(a)*v,vy=Math.sin(a)*v;c.S('sp',{z1:1,e:m>2,w:rnd(.7,1.1),t:620,f:(k,s)=>{const[x,y]=thr(vx,vy,26,0,s);return[x,y,Math.atan2(vy+26*s,vx),1-.5*k,1,fdo(k,.6)]}})}},
  /* ---------- the worlds there were before (the colour worlds break like Default's own look) ---------- */
  /* the wedge has done its work: two halves fall apart, a splinter flies */
  wood(c){[-1,1].forEach((q,m)=>c.S('w'+c.i+m,{t:1050,f:fly(PXA.wood.o[m][0]+q*.09,PXA.wood.o[m][1],q*rnd(1.6,3),-rnd(3,4.5),23,q*rnd(2,4.5))}));
@@ -7096,6 +7214,8 @@ const PB={
 /* what belongs to a whole line. L: S as above but from the middle of the line, v a column;
    m: which of the lines it is (0 the first), all: every line that goes at once ({rows, cols}), the board, a cell and the middle of the piece put down */
 const PL={
+ /* a breaker, the length of the line */
+ blue(L){const V=1000/PBD.blue;L.S('cr',{z1:1,w:1.25,t:1150,f:(k,s)=>{const d=-4.7+V*s;return[L.v?-.1:d,L.v?-d:-.2+Math.sin(s*9)*.06,L.v?-1.5708:0,1,1+.08*Math.sin(s*12),fdo(k,.9)]}})},
  fruit(L){L.S('cut',{w:1.22,t:260,f:k=>{const q=cl1(k*3);return[L.v?0:-5*(1-q),L.v?-5*(1-q):0,(L.v?1.57:0),q,1.5-k,fdo(k,.55)]}})},
  space(L){L.S('hole',{w:1.25,t:900,f:(k,s)=>{const q=k<.72?.84+.16*swl(k*4):Math.max(.02,1-(k-.72)/.28);return[0,0,s*7,q,q,1]}});
   L.S('nova',{w:1.7,d:840,t:420,f:k=>{const q=.3+.8*swl(k*2);return[0,0,k*.5,q,q,fdo(k,.45)]}})},
@@ -7378,13 +7498,13 @@ function picLines(rows,cols,br,cs,ox,oy){
  PF[w]({z:cs,at:q=>{let d=((q%1+1)%1)*P2;if(d<W)return[X+d,Y,0];d-=W;if(d<H)return[X+W,Y+d,1.5708];d-=H;if(d<W)return[X+W-d,Y+H,3.1416];return[X,Y+H-(d-W),4.7124]},S:(n,x,y,o)=>SP(o.n||n,x,y,cs,o.n?{...o,n:o.n}:o)});
 }
 /* ms from one block of the line to the next */
-const PBD={think:62,fill:62,cham:36,trash:38,
+const PBD={red:30,purple:30,yellow:34,green:30,blue:46,pink:38,black:30,think:62,fill:62,cham:36,trash:38,
  spring:36,summer:62,autumn:34,winter:34,roach:85,micro:44,battery:34,gym:42,toilet:44,glitch:40,ninja:44,slash:0,evo:40,cinema:40,hero:44,kaiju:95,oldfilm:30,bricks:28,cube:36,mine:40,dice:34,gold:38,sheep:0,bbq:0,dongho:44,chalk:75,
  key:26,slime:32,foil:40,dubai:30,squish:38,plush:50,blind:38,app:30,disc:34,tarot:36,yarn:34,stick:42,capy:44,meow:52,drama:46,retro:28,paddle:32,shoe:40,photo:46,cake:34,
  farm:45,bird:45,arctic:30,fast:28,viet:36,veg:34,dwarf:40,sins:34,wonder:46,music:60,clock:26,stamp:40,magic:34,pirate:48,xmas:80,comic:40,glass:26,neon:24,origami:42,mush:36,
  lantern:34,lacquer:30,wood:24,sunset:24,sky:34,night:26,lime:30,tet:42,sushi:38,car:12,space:0,pixel:26,zoo:26};
 /* the worlds where the line goes from one end to the other, after something that passes along it (PL), not outwards from the piece */
-const PBS={fill:1,summer:1,roach:1,kaiju:1,chalk:1,meow:1,music:1,pirate:1,xmas:1};
+const PBS={blue:1,fill:1,summer:1,roach:1,kaiju:1,chalk:1,meow:1,music:1,pirate:1,xmas:1};
 /* how blocks break when a line goes. 0: as before (each block pops, small squares fly out). 1: blocks pop, and the pieces suit the world
    (wood chips, sand, gold leaf, porcelain shards, embers; the simple worlds break like Default's own look). 2: each block cracks into four pieces that keep its look and fall,
    with a few of the world's pieces. The worlds' pieces show only on the Default theme's worlds; other themes keep the squares */
