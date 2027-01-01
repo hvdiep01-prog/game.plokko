@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Plokko">
 <script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has a Collect mode, 1540 boards with pre-placed blocks and changing goals (points, gems, ice, crates, bombs, lines, combos), where two mystery cards a day give twenty-six pictures to complete, and every win gives a random jigsaw piece that flies to its place in a picture hidden behind its dark shape (20 to 100 pieces make a picture; the larger the picture, the harder its boards), a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, eight single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, a video theme that plays your own video above the board, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
+<meta name="claude:search" content="Plokko is a colorful block puzzle game for the browser. Drag shapes onto an 8 by 8 grid to fill rows and columns, chain combos and hear an English voice cheer Good, Great or Perfect while big effects burst. It has a Collect mode, 1540 boards with pre-placed blocks and changing goals (points, gems, ice, crates, bombs, lines, combos), where two mystery cards a day give twenty-six pictures to complete, and every win gives a random jigsaw piece that flies to its place in a picture hidden behind its dark shape (20 to 100 pieces make a picture; the larger the picture, the harder its boards), a daily challenge with a new board every day and a streak, an endless Classic mode with easy blocks up to 3,000 points, five themes including a snowy night theme and an iPhone-style frosted glass theme that follows light and dark mode, eight single-colour themes in light and dark shades, an auto theme that fades to a new colour every 30 seconds, your own photo as a cropped background or spread across the placed blocks, five original background music tracks or your own songs picked from the device, and ten languages. Genre: block puzzle, grid puzzle, tile placement game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -35,83 +35,8 @@ svg{display:block}
 body[data-skin=candy]{--bg1:#34467a;--bg2:#3f5488;--bg3:#5a76a8;--ink:#fff;--ink2:#dde6f7;--acc:#ffd21f;--fr1:#4a5d8e;--fr2:#2c3a60;--fre:#141c33;--bd:#1c2540;--gl:#ffffff10;--pn1:#4a5f92;--pn2:#33446e;--pnb:#a9bde6;--chip:#ffffff1c;--m1:#ff7ab8;--lo:#fff}
 
 body[data-skin=photo],body[data-skin=duo]{--bg1:#140e2c;--bg2:transparent;--bg3:transparent;--ink:#fff;--ink2:#eee6ff;--acc:#ffd21f;--fr1:#ffffff38;--fr2:#ffffff14;--fre:#00000070;--bd:#0d0a24c4;--gl:#ffffff16;--pn1:#2a1f5ef0;--pn2:#18113ef0;--pnb:#ffffff70;--chip:#0000005c;--m1:#ff7ab8;--lo:#fff}
-/* video mode: the video sits on top, the game below, in whatever theme is chosen */
+/* measures the notch and the home bar (see safeBox) */
 #sap{position:fixed;left:0;top:0;bottom:0;width:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none}
-#vbox{display:none;position:absolute;left:0;top:var(--sat,0px);width:100%;height:var(--vh,0px);background:#000;overflow:hidden;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none}
-body.vmode #vbox{display:block}
-#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;pointer-events:none}
-.vct{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 6px;background:linear-gradient(#0000,#000000d0);display:grid;gap:2px;opacity:0;transition:opacity .25s;pointer-events:none;color:#fff}
-#vbox.show .vct{opacity:1;pointer-events:auto}
-.vx{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#000000a0;box-shadow:inset 0 0 0 1.5px #ffffff50;opacity:0;pointer-events:none;transition:opacity .25s}
-.vx svg{width:20px;height:20px}
-/* + under the X: a new video (from the device when the one playing is from the device, else a box for a new link) */
-.vx.vadd{top:54px}
-/* the video list button: in the control bar for a video from the device, under + for a link (the site's player has no bar of ours) */
-.vx.vls{top:100px;display:none}
-#vbox.yt .vx.vls{display:grid}
-.vx.vls svg{width:21px;height:21px}
-/* the video list (a sheet like Settings): add from the device / paste a link, then the videos kept, tap = play, bin = remove */
-.sheet.vlsh{text-align:left;gap:10px}
-.vla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.vla .chip{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;min-height:46px}
-.vla .chip svg{width:20px;height:20px;flex:none}
-.vll{display:grid;gap:6px}
-.vli{display:flex;gap:6px;align-items:center}
-.vlp{flex:1;display:flex;align-items:center;gap:10px;padding:6px;border-radius:14px;background:var(--chip);text-align:left;min-height:56px}
-.vlp:active{transform:scale(.98)}
-.vli.cur .vlp{box-shadow:inset 0 0 0 2.5px var(--acc)}
-.vth{flex:none;width:76px;height:43px;border-radius:9px;background:#000 center/cover no-repeat;display:grid;place-items:center;color:#fff}
-.vth svg{width:22px;height:22px}
-.vlt{display:grid;gap:3px;min-width:0}
-.vlt b{font:800 14px/1.2 var(--f);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.vlt small{font:700 11.5px/1.1 var(--f);color:var(--ink2);display:flex;align-items:center;gap:5px}
-.vli.cur .vlt small{color:var(--acc)}
-.vlt small svg{width:11px;height:11px;flex:none}
-.vld{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--ink2)}
-.vld svg{width:20px;height:20px}
-.vlsh .sm{text-align:center}
-.vx.vadd svg{width:22px;height:22px}
-/* the box for a new link, over the video between ‹ › and X / + */
-.vnew{position:absolute;left:54px;right:54px;top:8px;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;padding:6px;border-radius:16px;background:#000000d0;box-shadow:inset 0 0 0 1.5px #ffffff40;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.vnew input{width:100%;height:38px;margin:0;padding:0 10px;border:0;border-radius:12px;font:700 16px/1 var(--f);color:#fff;background:#ffffff22;user-select:text;-webkit-user-select:text;touch-action:auto}
-.vnew input::placeholder{color:#ffffffa0}
-.vnew input:focus{outline:2px solid var(--acc)}
-.vnew button{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:#ffffff24}
-.vnew button:active{transform:scale(.9)}
-.vnew button svg{width:20px;height:20px}
-.vnew .go{background:var(--acc);color:#1a1030}
-.vne{grid-column:1/-1;margin:0;font:700 12px/1.3 var(--f);color:#ff9a9a}
-#vbox.show .vx{opacity:1;pointer-events:auto}
-/* ▲▼ previous / next video, on the left edge (the sites' players keep their own buttons on the right and at the bottom) */
-.vnav{position:absolute;left:8px;top:50%;translate:0 -50%;z-index:2;display:grid;gap:10px;opacity:0;pointer-events:none;transition:opacity .25s}
-#vbox.show .vnav{opacity:1;pointer-events:auto}
-.vnav button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#000000a0;box-shadow:inset 0 0 0 1.5px #ffffff50}
-.vnav button:active{transform:scale(.9)}
-.vnav svg{width:22px;height:22px}
-.vsk{display:flex;align-items:center;gap:8px;font:800 12px/1 var(--f);font-variant-numeric:tabular-nums}
-.vsk input{flex:1;height:24px;margin:0;accent-color:var(--acc)}
-.vbt{display:flex;align-items:center;gap:5px}
-.vbt button{min-width:38px;height:38px;padding:0 6px;border-radius:12px;display:grid;place-items:center;color:#fff;background:#ffffff24;font:800 14px/1 var(--f)}
-.vbt button svg{width:22px;height:22px}
-.vbt .vsp{flex:1}
-.vbt [hidden]{display:none}
-/* the game under the video: one small row of buttons with the score in the middle; goal bar and best score hidden */
-body.vmode #play{padding:6px 10px 8px}
-body.vmode #play .top{height:42px}
-body.vmode #play .ib{width:40px;height:40px;border-radius:13px}
-body.vmode #play .ib svg{width:22px;height:22px}
-body.vmode #hpill,body.vmode #pmasw,body.vmode #sub,body.vmode #play .prog{display:none}
-body.vmode #play .srow{position:absolute;top:6px;left:50%;translate:-50% 0;width:auto;height:42px;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:2}
-body.vmode #score{font-size:32px}
-body.vmode #play .cbw{scale:.7}
-body.vmode #play .info{height:auto;margin-bottom:4px}
-body.vmode #play .mid{gap:10px}
-body.vmode #home .hero{flex:1;min-height:0}
-.tg:disabled{opacity:.4}
-.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:center}
-.skin.vcard{background:radial-gradient(circle at 50% 40%,#3a3a6a,#101020)}
-.skin.vcard .vpl{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff2a;margin:auto}
-.skin.vcard .vpl svg{width:22px;height:22px;margin-left:3px}
 /* the dark veil over the player's photo keeps the game readable; the home screen shows the photo clear */
 #app{--wpo:linear-gradient(#00000038,#00000085)}
 body[data-scr=home] #app{--wpo:linear-gradient(#0000,#0000)}
@@ -373,10 +298,6 @@ body[data-skin=candy]:not([data-world]) #app{background:linear-gradient(#34467a,
 #play.pts #score,#goals .gl.s{display:none}
 #play.pts1 .info{display:none}
 #stage #play.pts1:has(#goals:not([hidden])) .srow{height:125px}
-body.vmode #play.pts1 .info{display:flex}
-body.vmode #play #sbar:not([hidden]){display:block;width:132px;height:28px}
-body.vmode #stage #play:has(#goals:not([hidden])) .srow{height:42px}
-body.vmode #sbar span{font-size:16px}body.vmode #sbar span svg{width:20px;height:20px}
 .toast.lvt .how{margin-top:9px;font-size:14.500px}
 .gfly{position:absolute;left:0;top:0;width:32px;height:32px}
 .gfly svg{width:32px;height:32px;filter:drop-shadow(2px 3px 0 #0000004d)}
@@ -425,7 +346,6 @@ body.vmode #sbar span{font-size:16px}body.vmode #sbar span svg{width:20px;height
 #play .info{height:28px}
 #play.nogoal .info{display:none} /* Classic has no goal bar. Its room goes to the score row, so the board and the tray keep their places */
 #play.nogoal .srow{height:84px} /* 56 + the bar's 28: the score sits halfway between the record and the board */
-body.vmode #play.nogoal .info{display:flex} /* the video layout floats the score row, so there the empty row stays as it was */
 .frame{position:relative;padding:8px;border-radius:22px;background:linear-gradient(var(--fr1),var(--fr2));box-shadow:0 0 0 3px var(--fre),0 12px 30px #0007,inset 0 2px 0 #ffffff33}
 #board{position:relative;display:grid;grid-template-columns:repeat(8,48px);grid-template-rows:repeat(8,48px);background:var(--bd);border-radius:3px;touch-action:none}
 /* the gap between blocks is 3 screen pixels across and down alike (1 on the top/left of a cell, 2 on the bottom/right); --u is one screen pixel, set by fit() */
@@ -455,7 +375,6 @@ body.vmode #play.nogoal .info{display:flex} /* the video layout floats the score
 .swa{height:36px;padding:0 9px;border-radius:11px;display:flex;align-items:center;gap:4px;background:var(--acc);color:#1a1030;font:800 16px/1 var(--f);box-shadow:inset 0 -3px 0 #0000003a;cursor:pointer}
 .swa svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}
 .swk:active,.swa:active,.swb:active{transform:scale(.9)}
-body.vmode #swp{top:auto;bottom:calc(100% + 6px)}body.vmode #swp::before{display:none}
 @keyframes swpop{from{transform:scale(.7)}}
 #float{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:grid;transform-origin:0 0;filter:drop-shadow(0 12px 12px #0007);will-change:transform}
 #float .cell{width:var(--cs);height:var(--cs);padding:var(--pad)}
@@ -672,8 +591,7 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 .chip.pk{display:flex;align-items:center;justify-content:center;gap:8px}
 .chip.pk svg{width:22px;height:22px}
 .pkr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-/* Settings fills the screen: the parts spread out evenly over the panel's height (up to 780px);
-   under a video there is less room, so the pieces get smaller there */
+/* Settings fills the screen: the parts spread out evenly over the panel's height (up to 780px) */
 .sheet.set{height:min(100%,780px);align-content:space-evenly;gap:10px;padding:16px 14px 18px}
 .sg{display:grid;gap:8px}
 .sheet.set h3{font-size:16px;margin:0}
@@ -681,7 +599,6 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 .sheet.set .tg svg{width:26px;height:26px}
 .skins.own{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .skins.own .skin{height:76px}.skins.own .skin .nm{font-size:10.5px;padding:3px 4px;max-width:98%}
-.skins.own .vcard .vpl{width:40px;height:40px}.skins.own .vcard .vpl svg{width:20px;height:20px}
 .sheet.set .chip.pk{min-height:44px;font-size:15px;gap:6px;padding:4px 6px}
 .sheet.set .chip.pk svg{width:20px;height:20px;flex:none}
 .lrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -690,22 +607,6 @@ body[data-skin=candy] .b::before,body[data-skin=photo] .b::before,.pv .b.k-candy
 .lrows .lbtn{min-height:44px;font-size:16px}
 .lrows .lrow:first-child .lpop{right:auto;left:0;transform-origin:15% 100%}
 .lrows .lrow:first-child .lpop::after{right:auto;left:30px}
-body.vmode #modal{padding:10px 16px}
-body.vmode .sheet.set{gap:7px;padding:12px 12px 14px}
-body.vmode .sheet.set h2{font-size:26px}body.vmode .sheet.set h2 svg{width:24px;height:24px}
-body.vmode .sheet.set h3{font-size:14px}
-body.vmode .sheet.set .sg,body.vmode .lrows .lrow{gap:5px}
-body.vmode .sheet.set .tg{padding:6px 4px 7px;gap:4px;font-size:11.5px;border-radius:14px}
-body.vmode .sheet.set .tg svg{width:22px;height:22px}
-body.vmode .sheet.set .skin{gap:4px}
-body.vmode .skins.own .skin{height:66px}
-body.vmode .skins.own .skin .add{width:34px;height:34px}body.vmode .skins.own .skin .add svg{width:20px;height:20px}
-body.vmode .skins.own .skin .mq{grid-template-columns:repeat(2,17px);grid-auto-rows:17px}
-body.vmode .skins.own .skin .mq i{background-size:37px 37px}body.vmode .skins.own .skin .mq i:nth-child(2){background-position:-20px 0}body.vmode .skins.own .skin .mq i:nth-child(3){background-position:0 -20px}body.vmode .skins.own .skin .mq i:nth-child(4){background-position:-20px -20px}
-body.vmode .skins.own .vcard .vpl{width:34px;height:34px}body.vmode .skins.own .vcard .vpl svg{width:18px;height:18px}
-body.vmode .sheet.set .chip.pk,body.vmode .lrows .lbtn{min-height:38px;font-size:14px}
-body.vmode .sheet.set .chip.pk svg{width:18px;height:18px}
-body.vmode .sheet.set>.big.c{min-height:46px;font-size:20px}
 body.cropping #stage,body.cropping #dim{visibility:hidden}
 #cropui{position:absolute;inset:0;z-index:60;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;font-family:var(--f);color:#fff}
 #cropui:active{cursor:grabbing}
@@ -719,37 +620,14 @@ body.cropping #stage,body.cropping #dim{visibility:hidden}
 .cbt svg{width:18px;height:18px}
 .cbt.ok{background:linear-gradient(#ffe14d,#ffae1f);color:#3b2400;box-shadow:inset 0 2px 0 #ffffff66,0 3px 0 #b36a0b}
 .err{color:#ff8a8a!important}
-/* a video from a link: the box to paste it in Settings, and YouTube's own player in the video box */
-/* Settings, Video group: heading with an on/off switch, then one row: choose a file | link box (paste / clear inside) | play the link */
+/* a heading with an on/off switch beside it */
 .vhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .vhd{min-height:30px}
 .vsw{display:grid;place-items:center;padding:0 2px}
 .hch{display:flex;gap:6px;flex:none}
 .sheet.set .hch .chip.pk{min-height:30px;padding:0 10px;font-size:13.5px;gap:5px;border-radius:11px}
 .sheet.set .hch .chip.pk svg{width:17px;height:17px}
-body.vmode .vhd{min-height:24px}
-body.vmode .sheet.set .hch .chip.pk{min-height:26px;font-size:13px}
-body.vmode .sheet.set .skins.own .skin{height:60px}
-body.vmode .vlnk input,body.vmode .vlnk>button{height:38px}
 .vsw:active{transform:scale(.92)}
-.vin{flex:1;position:relative;display:flex}
-.vopen{color:var(--acc);font-weight:800;text-decoration:underline;white-space:nowrap}
-.vin .vpb{position:absolute;right:3px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--ink2)}
-.vin .vpb:active{transform:scale(.88)}
-.vin .vpb svg{width:20px;height:20px}
-.vlnk{display:flex;gap:6px}
-.vlnk input{flex:1;width:100%;height:42px;padding:0 40px 0 12px;border:0;border-radius:14px;font:700 16px/1 var(--f);color:var(--ink);background:var(--chip);box-shadow:inset 0 0 0 1.5px var(--pnb);user-select:text;-webkit-user-select:text;touch-action:auto}
-.vlnk input::placeholder{color:var(--ink2);opacity:1}
-.vlnk input:focus{outline:3px solid var(--acc)}
-.vlnk>button{flex:none;width:48px;height:42px;display:grid;place-items:center}
-.vlnk>button svg{width:22px;height:22px}
-#vyt{position:absolute;inset:0;width:100%;height:100%;border:0}
-#vbox.yt .vct,#vbox.yt #vid{display:none}
-/* a site's player (link): its buttons stay hidden; a clear cover over the player takes the first tap and shows < > and X for 3 s,
-   during which taps go through to the player itself */
-#vcov{position:absolute;inset:0;z-index:1;display:none}
-#vbox.yt #vcov{display:block}
-#vbox.yt.show #vcov{display:none}
 .skin .nm{font:800 11px/1 var(--f);padding:3px 6px;border-radius:99px;background:#0000006a;color:#fff;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .skin .ck{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#1a1030;display:grid;place-items:center}
 .skin .ck svg{width:14px;height:14px}
@@ -834,13 +712,13 @@ body[data-world] #app::before{display:none}
 /* BRK 2: the four pieces of a broken block */
 .frg{position:absolute;z-index:3;pointer-events:none}
 .frg>div{position:absolute;inset:0;will-change:transform}
-/* the row above the board for choosing the world yourself (the Default theme only; hidden while a video plays) */
+/* the row above the board for choosing the world yourself (the Default theme only) */
 /* below the tray, at the foot of the screen */
 #wpick{position:relative;display:flex;align-self:stretch;min-width:0;gap:7px;flex:none;height:42px;margin:auto -6px -5px;padding:5px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
  -webkit-mask:linear-gradient(90deg,#0000,#000 10px calc(100% - 10px),#0000);mask:linear-gradient(90deg,#0000,#000 10px calc(100% - 10px),#0000)}
 #wpick::-webkit-scrollbar{display:none}
 #wpick .wo:first-child{margin-left:auto}#wpick .wo:last-child{margin-right:auto}
-#wpick[hidden],body.vmode #wpick{display:none}
+#wpick[hidden]{display:none}
 #wpick .wo{position:relative;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:10px;display:grid;place-items:center;cursor:pointer;
  box-shadow:0 0 0 1.5px #ffffff45,0 3px 8px #0006;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
 #wpick .wo .b{width:17px;height:17px;pointer-events:none}
@@ -1048,12 +926,12 @@ body[data-el] .frame.fxr::after{animation:none!important}
 #wtabs button{position:relative}
 #wtabs button::before{content:'';position:absolute;inset:-11px 0 -3px}
 /* a low screen with the level's goals above the board: tabs and row share one line, or the row would hang out at the foot */
-body.short:not(.vmode) #play:has(#goals:not([hidden])) .mid{gap:8px}
-body.short:not(.vmode) #play:has(#goals:not([hidden])) #wbox{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0}
-body.short:not(.vmode) #play:has(#goals:not([hidden])) #wbox #wpick{margin:0 -6px 0 0}
-body.short:not(.vmode) #play:has(#goals:not([hidden])) #wtabs{grid-auto-columns:auto}
-body.short:not(.vmode) #play:has(#goals:not([hidden])) #wtabs button{min-width:0;max-width:92px;padding:0 7px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
-#wtabs[hidden],body.vmode #wtabs{display:none}
+body.short #play:has(#goals:not([hidden])) .mid{gap:8px}
+body.short #play:has(#goals:not([hidden])) #wbox{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0}
+body.short #play:has(#goals:not([hidden])) #wbox #wpick{margin:0 -6px 0 0}
+body.short #play:has(#goals:not([hidden])) #wtabs{grid-auto-columns:auto}
+body.short #play:has(#goals:not([hidden])) #wtabs button{min-width:0;max-width:92px;padding:0 7px;font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+#wtabs[hidden]{display:none}
 
 /* ---------- logo: PLOKKO chữ IN HOA 3D nhiều màu + dòng DROP & POP màu trắng ---------- */
 /* Plokko logo: CAPITAL letters drawn as SVG shapes with a 3D filter (smooth dark side, puffy face, glossy spots).
@@ -1110,8 +988,7 @@ body[data-pk="1"][data-pics~=p0] .b.c0::after,body[data-pk="1"][data-pics~=p0] #
 .pkx{position:absolute;right:-6px;top:-6px;width:21px;height:21px;border-radius:50%;background:#1a1030;color:#fff;font:800 15px/1 var(--f);display:grid;place-items:center;box-shadow:0 0 0 1.5px #ffffffa0}
 .pkx:active{transform:scale(.88)}
 .sheet.set .pks{padding-top:2px}
-/* ---------- compact Settings: everything down to Done fits on one screen, no scrolling ----------
-   (Video mode keeps its own, even smaller sizes: its rules start with body.vmode and win) */
+/* ---------- compact Settings: everything down to Done fits on one screen, no scrolling ---------- */
 .sheet.set{gap:7px;padding:12px 13px 14px}
 .sheet.set h2{font-size:28px}.sheet.set h2 svg{width:25px;height:25px}
 .sheet.set .sg,.sheet.set .lrows .lrow{gap:6px}
@@ -1122,7 +999,6 @@ body[data-pk="1"][data-pics~=p0] .b.c0::after,body[data-pk="1"][data-pics~=p0] #
 .sheet.set .skins.own .skin .add{width:34px;height:34px}.sheet.set .skins.own .skin .add svg{width:20px;height:20px}
 .sheet.set .skins.own .skin .mq{grid-template-columns:repeat(2,17px);grid-auto-rows:17px}
 .sheet.set .skins.own .skin .mq i{background-size:37px 37px}.sheet.set .skins.own .skin .mq i:nth-child(2){background-position:-20px 0}.sheet.set .skins.own .skin .mq i:nth-child(3){background-position:0 -20px}.sheet.set .skins.own .skin .mq i:nth-child(4){background-position:-20px -20px}
-.sheet.set .skins.own .vcard .vpl{width:34px;height:34px}.sheet.set .skins.own .vcard .vpl svg{width:18px;height:18px}
 .sheet.set .vhd{min-height:28px}
 .sheet.set .hch .chip.pk{min-height:28px}
 .sheet.set .vlnk input,.sheet.set .vlnk>button{height:40px}
@@ -1190,21 +1066,7 @@ body[data-skin=mosaic] .b::before,body[data-skin=duo] .b::before{border-radius:0
  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 3v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.500h15M14.500 4l4.500 4.500-4.500 4.500M20 16H5M9.500 11.500L5 16l4.500 4.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="v-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
- <symbol id="v-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/></symbol>
- <symbol id="v-back" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 3.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor">10</text></symbol>
- <symbol id="v-fwd" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.6" text-anchor="middle" font-size="8.5" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor">10</text></symbol>
- <symbol id="v-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="v-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="v-fit" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
- <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></symbol>
  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="v-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4.5" cy="6.5" r="1.7" fill="currentColor"/><circle cx="4.5" cy="12" r="1.7" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.7" fill="currentColor"/></symbol>
- <symbol id="v-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
- <symbol id="v-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
- <symbol id="v-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="v-dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="8.5" y="2.5" width="7" height="4" rx="1.4" fill="currentColor"/><path d="M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="9.5" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M2.5 9.5h19" stroke="currentColor" stroke-width="2.4"/><path d="M7.5 2v4M16.5 2v4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="6" y="12.5" width="4" height="3.5" rx="1" fill="currentColor"/></symbol>
  <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 16v-4a8 8 0 0 1 16 0v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="2.5" y="13" width="6" height="8.5" rx="2.4" fill="currentColor"/><rect x="15.5" y="13" width="6" height="8.5" rx="2.4" fill="currentColor"/></symbol>
@@ -1237,19 +1099,6 @@ body[data-skin=mosaic] .b::before,body[data-skin=duo] .b::before{border-radius:0
 <div id="app">
  <div id="dim" hidden></div>
  <i id="sap" aria-hidden="true"></i>
- <div id="vbox" role="region" aria-label="Video">
-  <video id="vid" playsinline webkit-playsinline loop preload="auto"></video>
-  <i id="vcov" aria-hidden="true"></i>
-  <button class="vx" data-v="exit" id="vexit"><svg aria-hidden="true"><use href="#v-x"/></svg></button>
-  <button class="vx vadd" data-v="add" id="vadd"><svg aria-hidden="true"><use href="#v-plus"/></svg></button>
-  <button class="vx vls" data-v="list" id="vlst2"><svg aria-hidden="true"><use href="#v-list"/></svg></button>
-  <div class="vnew" id="vnew" hidden><input type="url" id="vnl" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false"><button data-v="npaste" id="vnp"><svg aria-hidden="true"><use href="#i-paste"/></svg></button><button class="go" data-v="ngo" id="vng"><svg aria-hidden="true"><use href="#i-play"/></svg></button><button data-v="nclose" id="vnc"><svg aria-hidden="true"><use href="#v-x"/></svg></button><p class="vne" id="vne" hidden></p></div>
-  <div class="vnav"><button data-v="prev" id="vprev" hidden><svg aria-hidden="true"><use href="#v-up"/></svg></button><button data-v="next" id="vnext" hidden><svg aria-hidden="true"><use href="#v-dn"/></svg></button></div>
-  <div class="vct">
-   <div class="vsk"><span id="vtc">0:00</span><input type="range" id="vseek" min="0" max="1000" step="1" value="0" aria-label="Seek"><span id="vtd">0:00</span></div>
-   <div class="vbt"><button data-v="back" aria-label="-10 s"><svg aria-hidden="true"><use href="#v-back"/></svg></button><button data-v="play" id="vplay"></button><button data-v="fwd" aria-label="+10 s"><svg aria-hidden="true"><use href="#v-fwd"/></svg></button><button data-v="speed" id="vspd">1×</button><i class="vsp"></i><button data-v="fit" id="vfit" hidden><svg aria-hidden="true"><use href="#v-fit"/></svg></button><button data-v="mute" id="vmute"></button><button data-v="list" id="vlst"><svg aria-hidden="true"><use href="#v-list"/></svg></button></div>
-  </div>
- </div>
  <div id="stage">
   <section id="home" class="scr">
    <div class="top"><div class="pill" title="Classic"><svg><use href="#crown"/></svg><span id="hbest">0</span></div></div>
@@ -1284,7 +1133,6 @@ body[data-skin=mosaic] .b::before,body[data-skin=duo] .b::before{border-radius:0
 <div id="aflt" hidden></div>
 <input type="file" id="phf" accept="image/*" hidden>
 <input type="file" id="pkf" accept="image/*" multiple hidden>
-<input type="file" id="vpf" accept="video/*,.mp4,.m4v,.webm,.mov" hidden>
 <input type="file" id="mpf" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
 
 <script>
@@ -1322,69 +1170,10 @@ const OWN=['photo','mosaic','duo'];
 Object.entries({en:'Light effects',vi:'Hiệu ứng nhẹ',es:'Efectos ligeros',pt:'Efeitos leves',fr:'Effets légers',de:'Leichte Effekte',id:'Efek ringan',ja:'軽いエフェクト',ko:'가벼운 효과',zh:'简化特效'}).forEach(([l,v])=>{T[l].lite=v});
 /* the first theme is now just called "Default" */
 Object.entries({en:'Default',vi:'Mặc định',es:'Predeterminado',pt:'Padrão',fr:'Par défaut',de:'Standard',id:'Bawaan',ja:'デフォルト',ko:'기본',zh:'默认'}).forEach(([l,v])=>{T[l].sk_candy=v});
-/* heading of the photo group in Settings (the video group below it uses sk_video) */
+/* heading of the photo group in Settings */
 Object.entries({en:'Photo',vi:'Ảnh',es:'Foto',pt:'Foto',fr:'Photo',de:'Foto',id:'Foto',ja:'写真',ko:'사진',zh:'照片'}).forEach(([l,v])=>{T[l].myphv=v});
 /* Settings: photos for the 7 blocks (title, button, hint, remove, slot name, error) */
 Object.entries({en:["Block photos", "Choose photos", "Tap a block to give it a photo from your device", "Remove photo", "Block {n}", "That photo couldn’t be used. Try another one."],vi:["Ảnh cho 7 khối", "Chọn ảnh", "Bấm vào từng ô để chọn ảnh trên máy cho khối đó", "Xoá ảnh", "Khối {n}", "Không dùng được ảnh này, bạn thử ảnh khác nhé."],es:["Fotos para los 7 bloques", "Elegir fotos", "Toca un bloque para ponerle una foto de tu dispositivo", "Quitar foto", "Bloque {n}", "No se pudo usar esa foto. Prueba con otra."],pt:["Fotos para os 7 blocos", "Escolher fotos", "Toque num bloco para lhe dar uma foto do seu aparelho", "Remover foto", "Bloco {n}", "Não foi possível usar essa foto. Tente outra."],fr:["Photos des 7 blocs", "Choisir des photos", "Touche un bloc pour lui donner une photo de ton appareil", "Retirer la photo", "Bloc {n}", "Impossible d’utiliser cette photo. Essaie une autre."],de:["Fotos für die 7 Blöcke", "Fotos wählen", "Tippe auf einen Block, um ihm ein Foto von deinem Gerät zu geben", "Foto entfernen", "Block {n}", "Dieses Foto ging nicht. Versuch ein anderes."],id:["Foto untuk 7 blok", "Pilih foto", "Ketuk blok untuk memberinya foto dari perangkatmu", "Hapus foto", "Blok {n}", "Foto itu tidak bisa dipakai. Coba foto lain."],ja:["7つのブロックに写真", "写真を選ぶ", "ブロックをタップして、端末の写真を選んでね", "写真を外す", "ブロック{n}", "この写真は使えませんでした。別の写真を試してね。"],ko:["블록 7개에 사진", "사진 선택", "블록을 눌러 기기에 있는 사진을 골라 주세요", "사진 삭제", "블록 {n}", "이 사진은 쓸 수 없어요. 다른 사진을 골라 주세요."],zh:["7种方块换照片", "选择照片", "点一个方块，从设备里为它选一张照片", "移除照片", "方块 {n}", "这张照片无法使用，请换一张。"]}).forEach(([l,a])=>{const o=T[l];[o.pkT,o.pkAll,o.pkHint,o.pkDel,o.pkN,o.pkErr]=a});
-/* a short share link (vt.tiktok.com, b23.tv) that can't be opened in the game */
-Object.entries({
- en:['This short link can’t be opened in the game. Tap “Open link”, copy the full link from the address bar and paste it here.','Open link'],
- vi:['Link rút gọn này chưa mở được trong game. Bấm “Mở link”, chép link đầy đủ trên thanh địa chỉ rồi dán lại vào đây.','Mở link'],
- es:['Este enlace corto no se puede abrir en el juego. Toca «Abrir enlace», copia el enlace completo de la barra de direcciones y pégalo aquí.','Abrir enlace'],
- pt:['Este link curto não abre no jogo. Toque em “Abrir link”, copie o link completo da barra de endereço e cole aqui.','Abrir link'],
- fr:['Ce lien court ne s’ouvre pas dans le jeu. Touche « Ouvrir le lien », copie le lien complet dans la barre d’adresse et colle-le ici.','Ouvrir le lien'],
- de:['Dieser Kurzlink lässt sich im Spiel nicht öffnen. Tippe auf „Link öffnen“, kopiere den vollständigen Link aus der Adressleiste und füge ihn hier ein.','Link öffnen'],
- id:['Link pendek ini tidak bisa dibuka di game. Ketuk “Buka link”, salin link lengkap dari bilah alamat lalu tempel di sini.','Buka link'],
- ja:['この短縮リンクはゲーム内で開けません。「リンクを開く」をタップし、アドレスバーの完全なリンクをコピーしてここに貼り付けてください。','リンクを開く'],
- ko:['이 단축 링크는 게임에서 열 수 없어요. “링크 열기”를 누르고 주소창의 전체 링크를 복사해 여기에 붙여넣으세요.','링크 열기'],
- zh:['这个短链接无法在游戏中打开。请点“打开链接”，从地址栏复制完整链接后粘贴到这里。','打开链接']
-}).forEach(([l,[a,b]])=>{Object.assign(T[l],{lnkShort:a,lnkOpen:b})});
-/* ▲▼ on the video: previous / next video */
-Object.entries({en:['Previous video','Next video'],vi:['Video trước','Video tiếp'],es:['Vídeo anterior','Vídeo siguiente'],pt:['Vídeo anterior','Próximo vídeo'],fr:['Vidéo précédente','Vidéo suivante'],de:['Vorheriges Video','Nächstes Video'],id:['Video sebelumnya','Video berikutnya'],ja:['前の動画','次の動画'],ko:['이전 동영상','다음 동영상'],zh:['上一个视频','下一个视频']}).forEach(([l,[a,b]])=>{Object.assign(T[l],{vPrev:a,vNext:b})});
-/* + on the video */
-Object.entries({en:'Add video',vi:'Thêm video',es:'Añadir vídeo',pt:'Adicionar vídeo',fr:'Ajouter une vidéo',de:'Video hinzufügen',id:'Tambah video',ja:'動画を追加',ko:'동영상 추가',zh:'添加视频'}).forEach(([l,v])=>{T[l].vAdd=v});
-/* the video list */
-Object.entries({
- en:['Video list','On this device','Links','From device','Paste link','Remove','No videos yet: add one from your device or paste a link','Playing'],
- vi:['Danh sách video','Trên máy','Link','Video trên máy','Dán link','Xóa','Chưa có video nào: thêm video trên máy hoặc dán link','Đang phát'],
- es:['Lista de vídeos','En este dispositivo','Enlaces','Del dispositivo','Pegar enlace','Quitar','Aún no hay vídeos: añade uno del dispositivo o pega un enlace','Reproduciendo'],
- pt:['Lista de vídeos','Neste aparelho','Links','Do aparelho','Colar link','Remover','Ainda não há vídeos: adicione um do aparelho ou cole um link','Tocando'],
- fr:['Liste des vidéos','Sur cet appareil','Liens','De l’appareil','Coller un lien','Retirer','Aucune vidéo pour l’instant : ajoute-en une de l’appareil ou colle un lien','En lecture'],
- de:['Videoliste','Auf diesem Gerät','Links','Vom Gerät','Link einfügen','Entfernen','Noch keine Videos: füge eins vom Gerät hinzu oder füge einen Link ein','Läuft'],
- id:['Daftar video','Di perangkat ini','Link','Dari perangkat','Tempel link','Hapus','Belum ada video: tambah dari perangkat atau tempel link','Diputar'],
- ja:['動画リスト','この端末','リンク','端末から','リンクを貼る','削除','まだ動画がありません。端末から追加するかリンクを貼ってください','再生中'],
- ko:['동영상 목록','이 기기','링크','기기에서','링크 붙여넣기','삭제','아직 동영상이 없어요. 기기에서 추가하거나 링크를 붙여넣으세요','재생 중'],
- zh:['视频列表','本机','链接','本机视频','粘贴链接','删除','还没有视频：从本机添加或粘贴链接','正在播放']
-}).forEach(([l,[a,b,c,d,e,f,g,h]])=>{Object.assign(T[l],{vLst:a,vOnDev:b,vLinks:c,vAddF:d,vAddL:e,vDel:f,vEmpty:g,vNow:h})});
-Object.entries({en:"Couldn't keep this video: too big, or no room left",vi:'Không lưu được video này: quá lớn hoặc hết chỗ',es:'No se pudo guardar este vídeo: demasiado grande o sin espacio',pt:'Não foi possível guardar este vídeo: grande demais ou sem espaço',fr:'Impossible de garder cette vidéo : trop lourde ou plus de place',de:'Video konnte nicht gespeichert werden: zu groß oder kein Platz mehr',id:'Video ini tidak bisa disimpan: terlalu besar atau penyimpanan penuh',ja:'この動画は保存できません（大きすぎるか空きがありません）',ko:'이 동영상을 저장할 수 없어요: 너무 크거나 공간이 없어요',zh:'无法保存这个视频：太大或空间不足'}).forEach(([l,v])=>{T[l].vSaveErr=v});
-/* the button inside the link box: paste a link / clear the box */
-Object.entries({en:['Paste','Clear'],vi:['Dán','Xóa'],es:['Pegar','Borrar'],pt:['Colar','Limpar'],fr:['Coller','Effacer'],de:['Einfügen','Löschen'],id:['Tempel','Hapus'],ja:['貼り付け','消去'],ko:['붙여넣기','지우기'],zh:['粘贴','清除']}).forEach(([l,[a,b]])=>{Object.assign(T[l],{lnkV:a,lnkX:b})});
-/* video theme */
-Object.entries({
- en:['Video','Your video','Choose video',"This video can't be played",'Too big to keep: choose it again next time','Play / pause','Speed','Video sound','Reset zoom','Exit video mode'],
- vi:['Video','Video của bạn','Chọn video','Không phát được video này','Video quá lớn để lưu: lần sau cần chọn lại','Phát / dừng','Tốc độ','Tiếng video','Bỏ phóng to','Thoát chế độ video'],
- es:['Vídeo','Tu vídeo','Elegir vídeo','No se puede reproducir este vídeo','Demasiado grande para guardarlo: elígelo otra vez la próxima vez','Reproducir / pausar','Velocidad','Sonido del vídeo','Restablecer zoom','Salir del modo vídeo'],
- pt:['Vídeo','Seu vídeo','Escolher vídeo','Não é possível reproduzir este vídeo','Grande demais para guardar: escolha de novo na próxima vez','Reproduzir / pausar','Velocidade','Som do vídeo','Redefinir zoom','Sair do modo vídeo'],
- fr:['Vidéo','Ta vidéo','Choisir une vidéo','Impossible de lire cette vidéo','Trop lourde pour être gardée : choisis-la à nouveau la prochaine fois','Lecture / pause','Vitesse','Son de la vidéo','Réinitialiser le zoom','Quitter le mode vidéo'],
- de:['Video','Dein Video','Video wählen','Dieses Video lässt sich nicht abspielen','Zu groß zum Speichern: beim nächsten Mal neu wählen','Abspielen / Pause','Tempo','Videoton','Zoom zurücksetzen','Videomodus beenden'],
- id:['Video','Videomu','Pilih video','Video ini tidak bisa diputar','Terlalu besar untuk disimpan: pilih lagi lain kali','Putar / jeda','Kecepatan','Suara video','Atur ulang zoom','Keluar dari mode video'],
- ja:['動画','あなたの動画','動画を選ぶ','この動画は再生できません','大きすぎて保存できません。次回もう一度選んでください','再生 / 一時停止','速度','動画の音','ズームを戻す','動画モードを終了'],
- ko:['동영상','내 동영상','동영상 선택','이 동영상은 재생할 수 없어요','너무 커서 저장할 수 없어요. 다음에 다시 선택하세요','재생 / 일시정지','속도','동영상 소리','확대 초기화','동영상 모드 종료'],
- zh:['视频','我的视频','选择视频','无法播放这个视频','视频太大无法保存，下次需要重新选择','播放 / 暂停','速度','视频声音','重置缩放','退出视频模式']
-}).forEach(([l,[a,b,c,d,e,f,g,h,i,j]])=>{Object.assign(T[l],{sk_video:a,myvid:b,pickV:c,vidErr:d,vidTmp:e,vPlay:f,vSpeed:g,vMute:h,vFit:i,vExit:j})});
-/* a video from a link */
-Object.entries({
- en:['YouTube, TikTok, Bilibili…','Play this link','Use the full link of a public video on YouTube, TikTok, Facebook or Bilibili, or a direct link to an .mp4 file'],
- vi:['YouTube, TikTok, Bilibili…','Phát link này','Hãy dùng link đầy đủ của video công khai trên YouTube, TikTok, Facebook, Bilibili hoặc link thẳng tới file .mp4'],
- es:['YouTube, TikTok, Bilibili…','Reproducir este enlace','Usa el enlace completo de un vídeo público de YouTube, TikTok, Facebook o Bilibili, o directo a un archivo .mp4'],
- pt:['YouTube, TikTok, Bilibili…','Reproduzir este link','Use o link completo de um vídeo público do YouTube, TikTok, Facebook ou Bilibili, ou direto para um arquivo .mp4'],
- fr:['YouTube, TikTok, Bilibili…','Lire ce lien','Utilise le lien complet d’une vidéo publique YouTube, TikTok, Facebook ou Bilibili, ou un lien direct vers un fichier .mp4'],
- de:['YouTube, TikTok, Bilibili…','Diesen Link abspielen','Nutze den vollständigen Link eines öffentlichen Videos auf YouTube, TikTok, Facebook oder Bilibili oder einen direkten Link zu einer .mp4-Datei'],
- id:['YouTube, TikTok, Bilibili…','Putar link ini','Pakai link lengkap video publik di YouTube, TikTok, Facebook atau Bilibili, atau link langsung ke file .mp4'],
- ja:['YouTube, TikTok, Bilibili…','このリンクを再生','YouTube・TikTok・Facebook・Bilibiliの公開動画の完全なリンク、または.mp4ファイルへの直接リンクを使ってください'],
- ko:['YouTube, TikTok, Bilibili…','이 링크 재생','YouTube·TikTok·Facebook·Bilibili 공개 동영상의 전체 링크나 .mp4 파일 직접 링크를 사용하세요'],
- zh:['YouTube, TikTok, Bilibili…','播放这个链接','请使用 YouTube、TikTok、Facebook 或哔哩哔哩公开视频的完整链接，或 .mp4 文件的直接链接']
-}).forEach(([l,[a,b,c]])=>{Object.assign(T[l],{lnkH:a,lnkP:b,lnkErr:c})});
 /* auto colours theme + daily challenge */
 Object.entries({
  en:['Auto colors · every 30s','Daily Challenge','Done today','{n}-day streak','New challenge tomorrow!'],
@@ -1452,7 +1241,10 @@ PRG.dd=Object.assign({last:'',streak:0,st:0},PRG.dd);
 if(!T[SET.lang])SET.lang='en';
 /* the Ocean theme was removed: anyone who had it gets the default theme */
 if(SET.skin==='ocean')SET.skin='candy';
-if(SET.skin==='video'){SET.vid=1;SET.skin=SET.vprev&&SET.vprev!=='video'?SET.vprev:'candy'}delete SET.vprev;
+/* the video part was removed: its settings go, and the copies of videos kept in this browser free their room */
+if(SET.skin==='video')SET.skin=SET.vprev&&SET.vprev!=='video'?SET.vprev:'candy';
+{let had=0;for(const k of['vprev','vid','vlink','vlist','vfl','vfc','vfn','vtt'])if(k in SET){had=1;delete SET[k]}
+ if(had){sv(KS,SET);try{indexedDB.deleteDatabase('puzzly-video')}catch(e){}}}
 const t=(k,v={})=>String((T[SET.lang]||T.en)[k]??T.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const fmt=n=>Math.floor(n).toLocaleString(LOC[SET.lang]||'en-US');
 const ic=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -5830,7 +5622,7 @@ function snapBoard(){
  if(Math.abs(dy)>.002)st.style.top=(parseFloat(st.style.top)||0)+dy+'px';
 }
 /* "photo blocks": each block shows the part of the photo that lies behind it, so the board reads as a window onto the background.
-   The board's place on screen counts the stage's offset both ways: across, and down past the notch / clock (and the video, if any) */
+   The board's place on screen counts the stage's offset both ways: across, and down past the notch / clock */
 function duoFit(){
  snapBoard();
  const b=$('board'),st=$('stage');if(!b)return;
@@ -5864,10 +5656,10 @@ function fit(){
  /* the size of the page itself: on iPhone innerHeight shrinks while the keyboard is open and may stay small after it closes */
  const[sat,sab]=safeBox();
  const w=$('app').clientWidth||innerWidth,H=$('app').clientHeight||innerHeight;
- const h=H-sat-sab,vm=vmode(),vh=vm?Math.round(Math.min(w*9/16,h*.42)):0;
- const dpr=devicePixelRatio||1;SC=Math.min(w/BW,(h-vh)/(vm?VBH:BH));SC=Math.max(1,Math.floor(48*SC*dpr))/(48*dpr);$('board').style.setProperty('--u',1/(SC*dpr)+'px');$('app').style.setProperty('--vh',vh+'px');$('app').style.setProperty('--sat',sat+'px');
- const st=$('stage');st.style.transform=`scale(${SC})`;st.style.left=(w-BW*SC)/2+'px';st.style.top=sat+vh+'px';st.style.height=(h-vh)/SC+'px';document.body.classList.toggle('short',(h-vh)/SC<850);
- cvFit();wpApply();duoFit();if(PSET&&PSK)picSet(PSET);if(VID.yt)vFb();
+ const h=H-sat-sab;
+ const dpr=devicePixelRatio||1;SC=Math.min(w/BW,h/BH);SC=Math.max(1,Math.floor(48*SC*dpr))/(48*dpr);$('board').style.setProperty('--u',1/(SC*dpr)+'px');$('app').style.setProperty('--sat',sat+'px');
+ const st=$('stage');st.style.transform=`scale(${SC})`;st.style.left=(w-BW*SC)/2+'px';st.style.top=sat+'px';st.style.height=h/SC+'px';document.body.classList.toggle('short',h/SC<850);
+ cvFit();wpApply();duoFit();if(PSET&&PSK)picSet(PSET);
 }
 function cvFit(){const w=$('app').clientWidth||innerWidth,H=$('app').clientHeight||innerHeight,d=cvD();cv.width=w*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 
@@ -5882,7 +5674,7 @@ function ac(){
   pre.gain.value=.5;top.curve=cu;comp.connect(pre);pre.connect(top);top.connect(AC.destination);
   /* the game's sounds go their own way, so that a loud one does not push the music down */
   const sc=AC.createDynamicsCompressor();sc.threshold.value=-8;sc.knee.value=6;sc.ratio.value=8;sc.attack.value=.002;sc.release.value=.1;sc.connect(pre);
-  OUT=AC.createGain();OUT.gain.value=vmode()?SFXV:SFXG;OUT.connect(sc);MUS=AC.createGain();MUS.gain.value=0;
+  OUT=AC.createGain();OUT.gain.value=SFXG;OUT.connect(sc);MUS=AC.createGain();MUS.gain.value=0;
   const ml=MLP=AC.createBiquadFilter();ml.type='lowpass';ml.frequency.value=2600;MUS.connect(ml);ml.connect(comp);
   smpOpen();NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}
  /* 'interrupted' (a call, another app) is an iPhone's own word for it */
@@ -5901,7 +5693,7 @@ function silUrl(n){
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let SIL=null;
 function loudSet(){
- const on=SET.music&&!vmode()&&!document.hidden,S=navigator.audioSession;let ok=false;
+ const on=SET.music&&!document.hidden,S=navigator.audioSession;let ok=false;
  if(S)try{const y=on?'playback':'auto';if(S.type!==y)S.type=y;ok=S.type===y}catch(e){}
  if(!IOS)return;
  if(on&&!ok){if(!SIL){SIL=new Audio(silUrl(16000));SIL.loop=true;SIL.disableRemotePlayback=true;SIL.setAttribute('x-webkit-airplay','deny')}if(SIL.paused)SIL.play().catch(()=>{})}
@@ -6486,7 +6278,6 @@ function myPlay(){
  const p=e.play();if(p)p.catch(x=>{if(x&&x.name==='NotAllowedError')MY.on=0});
 }
 function myOn(){
- if(vmode())return;
  if(!MY.ready){myInit().then(()=>{if(SET.music&&useMine()&&!MY.on)myOn()});return}
  MY.on=1;const e=myEl();
  if(MY.cur!==MY.i||!e.src)mySet(MY.i).then(ok=>{if(ok)myPlay()});else myPlay();
@@ -6530,13 +6321,13 @@ async function myDel(){
 function refreshSet(){if(!$('modal').querySelector('.set'))return;const open=!!$('tpop')&&!$('tpop').hidden;openSettings(true);if(open){popm('tpop');$('tpop').style.animation='none'}}
 
 function musOn(){
- if(vmode()||!ac())return;loudSet();
+ if(!ac())return;loudSet();
  if(SET.track==='mine'&&(useMine()||!MY.ready)){if(!MY.on)myOn();return}
  if(MSQ.iv)return;MUS.gain.cancelScheduledValues(AC.currentTime);MUS.gain.setTargetAtTime(MUSV,AC.currentTime,.6);MSQ.nx=AC.currentTime+.2;MSQ.st=0;MSQ.iv=setInterval(msched,100)}
 function musOff(){loudSet();clearInterval(MSQ.iv);MSQ.iv=0;if(AC)MUS.gain.setTargetAtTime(0,AC.currentTime,.2);if(MY.on)myOff()}
 /* switch track: quick fade so the old one does not clash with the new one */
 function musSwitch(){
- if(vmode()||!ac())return;loudSet();
+ if(!ac())return;loudSet();
  if(useMine()){if(MSQ.iv){clearInterval(MSQ.iv);MSQ.iv=0;MUS.gain.setTargetAtTime(0,AC.currentTime,.1)}if(!MY.on)myOn();return}
  if(MY.on)myOff();
  if(!MSQ.iv)return musOn();const t0=AC.currentTime;MUS.gain.cancelScheduledValues(t0);MUS.gain.setTargetAtTime(0,t0,.06);MSQ.st=0;MSQ.nx=t0+.45;MUS.gain.setTargetAtTime(MUSV,t0+.42,.25)}
@@ -6559,7 +6350,7 @@ const VPREF=['Google UK English Male','Microsoft Guy','Microsoft Andrew','Micros
 function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));for(const p of VPREF){const v=vs.find(x=>x.name.includes(p));if(v){VO=v;VOK=true;return}}VO=vs.find(v=>/\bmale\b/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null;VOK=!!VO&&/\bmale\b/i.test(VO.name)}catch(e){}}
 if(HASV){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 function say(txt,k){
- if(!SET.voice||!HASV||vmode())return;
+ if(!SET.voice||!HASV)return;
  try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';if(VO)u.voice=VO;u.pitch=VOK?.9:.65;u.rate=1.02+k*.03;u.volume=1;
   if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),60)}else speechSynthesis.speak(u)}catch(e){}
 }
@@ -9125,7 +8916,7 @@ function applyTheme(){
  else{a.backgroundImage='';a.backgroundSize='';a.backgroundPosition=''}
  {const pk=pkOn(),B=document.body;B.dataset.pk=pk?'1':'0';B.dataset.pics=pk?PICS.map((p,i)=>p?'p'+i:'').filter(Boolean).join(' '):'';
   for(let i=0;i<7;i++){if(pk&&PICS[i])bs.setProperty('--pic'+i,`url("${PICS[i]}")`);else bs.removeProperty('--pic'+i)}}
- rootBg();vApply();
+ rootBg();fit();
 }
 rootBg();
 /* player's own photo as a theme: shrunk to fit, kept only in this browser */
@@ -9241,14 +9032,12 @@ function openSettings(re){
  if(!re&&S&&SCR==='play'&&S.phase==='play'){S.phase='paused';stopTimer();pausedBySet=true;if(D)cancelDrag()}
  const old=$('modal').querySelector('.set'),top=old?old.scrollTop:0;
  modal(`<div class="sheet set${re?' na':''}" role="dialog" aria-label="${t('settings')}"><h2>${ic('i-gear')}${t('settings')}</h2>
- <div class="tgs">${[['sfx','i-sfx'],['music','i-music'],['voice','i-voice'],['vib','i-vib']].map(([k,i])=>`<button class="tg" role="switch" aria-checked="${!!SET[k]&&!(vmode()&&(k==='music'||k==='voice'))}" data-act="tog" data-k="${k}"${vmode()&&(k==='music'||k==='voice')?' disabled':''}>${ic(i)}<span>${t(k)}</span><i class="sw"></i></button>`).join('')}</div>
+ <div class="tgs">${[['sfx','i-sfx'],['music','i-music'],['voice','i-voice'],['vib','i-vib']].map(([k,i])=>`<button class="tg" role="switch" aria-checked="${!!SET[k]}" data-act="tog" data-k="${k}">${ic(i)}<span>${t(k)}</span><i class="sw"></i></button>`).join('')}</div>
  <div class="sg"><div class="vhd"><h3>${t('myphv')}</h3><span class="hch">${PHOTO?`<button class="chip pk" data-act="crop">${ic('i-crop')}${t('crop')}</button>`:''}<button class="chip pk" data-act="pick">${ic('i-img')}${t('pick')}</button><button class="vsw" role="switch" aria-checked="${OWN.includes(SET.skin)}" aria-label="${t('myphv')}" data-act="phon"><i class="sw"></i></button></span></div>
  <div class="skins own">${OWN.map(k=>skinCard(SKINS.find(s=>s.id===k))).join('')}</div>${phErr?`<p class="sm err">${t('photoErr')}</p>`:''}</div>
  <div class="sg"><div class="vhd"><h3>${t('pkT')}</h3><span class="hch"><button class="chip pk" data-act="pkall">${ic('i-img')}${t('pkAll')}</button><button class="vsw" role="switch" aria-checked="${pkOn()}" aria-label="${t('pkT')}" data-act="pkon"><i class="sw"></i></button></span></div>
  <div class="pks">${PICS.map((p,i)=>`<span class="pkw"><button class="pk1${p?' on':''}" data-act="pkone" data-k="${i}" style="--c:${pal0()[i]}${p?`;background-image:url(${p})`:''}" aria-label="${t('pkN',{n:i+1})}" title="${t('pkHint')}">${p?'':ic('i-plus')}</button>${p?`<button class="pkx" data-act="pkdel" data-k="${i}" aria-label="${t('pkDel')}" title="${t('pkDel')}">×</button>`:''}</span>`).join('')}</div>
  ${pkErr?`<p class="mynote err">${t('pkErr')}</p>`:''}</div>
- <div class="sg"><div class="vhd"><h3>${t('sk_video')}</h3><button class="vsw" role="switch" aria-checked="${vmode()}" aria-label="${t('sk_video')}" data-act="${VID.url?'vidon':'pickv'}"><i class="sw"></i></button></div>
- <div class="vlnk"><button class="chip" data-act="pickv" aria-label="${t('pickV')}" title="${t('pickV')}">${ic('i-film')}</button><span class="vin"><input type="url" id="vlnk" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="${t('lnkH')}" aria-label="${t('lnkH')}" value="${escH(VID.txt??SET.vlink??'').replace(/"/g,'&quot;')}"><button class="vpb" id="vpb" data-act="vpaste" aria-label="${t((VID.txt??SET.vlink)?'lnkX':'lnkV')}" title="${t((VID.txt??SET.vlink)?'lnkX':'lnkV')}">${ic((VID.txt??SET.vlink)?'v-x':'i-paste')}</button></span><button class="chip" data-act="vlnk" aria-label="${t('lnkP')}" title="${t('lnkP')}">${ic('i-play')}</button></div>${VID.err===3?`<p class="sm err">${t('lnkShort')} <a class="vopen" href="${escH(VID.short).replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer">${t('lnkOpen')}</a></p>`:VID.err?`<p class="sm err">${t(VID.err===2?'lnkErr':'vidErr')}</p>`:VID.tmp&&vmode()?`<p class="sm">${t('vidTmp')}</p>`:''}</div>
  <div class="lrows"><div class="lrow"><h3>${t('track')}</h3><div class="lwrap"><button class="chip lbtn" data-act="pop" data-k="tpop" aria-haspopup="true" aria-expanded="false"><span>${curTrk()==='mine'?ic('i-hp')+t('myMusic'):ic('i-music')+t('tr_'+curTrk())}</span>${ic('i-next')}</button>
  <div class="lpop tpop" id="tpop" role="menu" aria-label="${t('track')}" hidden>${TRK_IDS.map(k=>{const on=curTrk()===k;return`<button class="chip${on?' sel':''}" role="menuitemradio" aria-checked="${on}" data-act="trk" data-k="${k}">${ic('i-music')}<span>${t('tr_'+k)}</span>${on&&SET.music?EQ:''}</button>`}).join('')}${myRows()}</div></div></div>
  <div class="lrow"><h3>${t('lang')}</h3><div class="lwrap"><button class="chip lbtn" data-act="pop" data-k="lpop" aria-haspopup="true" aria-expanded="false"><span>${(LANGS.find(([k])=>k===SET.lang)||LANGS[0])[1]}</span>${ic('i-next')}</button>
@@ -9328,16 +9117,6 @@ document.addEventListener('click',e=>{
  else if(a==='pkdel'){PICS[+k]=null;PKC[+k]=null;pkErr=false;pkStore();applySkin();openSettings(true)}
  else if(a==='lite'){SET.fx=LT?'full':'lite';sv(KS,SET);liteSet();if(LT)SND.on();else SND.off();openSettings(true)}
  else if(a==='pkon'){if(!PICS.some(Boolean)){pkAt=0;$('pkf').click()}else{SET.pk=!SET.pk;if(SET.pk)pkTake();sv(KS,SET);applySkin();openSettings(true)}}
- else if(a==='pickv')vPick(0);
- else if(a==='vlplay')vLsPlay(b.dataset.t,b.dataset.k);
- else if(a==='vldel')vLsDel(b.dataset.t,b.dataset.k);
- else if(a==='vladdf')vPick(1);
- else if(a==='vladdl'){VID.lsLink=1;const r=$('vlrow');if(r){r.hidden=false;try{$('vll').focus({preventScroll:true})}catch(x){}}}
- else if(a==='vlok')vLsAddLink($('vll')?.value||'');
- else if(a==='vlpaste')vLsPaste();
- else if(a==='vlnk')vLink($('vlnk').value);
- else if(a==='vpaste')vPaste();
- else if(a==='vidon'){if(!SET.vid){SET.vid=1;sv(KS,SET);vApply();openSettings(true)}else if(vmode())vExit()}
  else if(a==='cropr'){CE.c={x:.5,y:.5,z:1};cropDraw()}
  else if(a==='cropx')cropBack();
  else if(a==='cropok')cropDone();
@@ -9347,41 +9126,11 @@ document.addEventListener('click',e=>{
  else if(a==='tolevels'){closeModal();goArt(artOf(S.lv))}
  else if(a==='tohome'){closeModal();go('home')}
 });
-document.addEventListener('input',e=>{if(e.target.id==='vlnk'){VID.txt=e.target.value;vPb()}});
-/* the button inside the link box: "paste" while the box is empty, "clear" (X) once it holds something */
-function vPb(){const i=$('vlnk'),b=$('vpb');if(!i||!b)return;const x=!!i.value;b.innerHTML=ic(x?'v-x':'i-paste');b.setAttribute('aria-label',t(x?'lnkX':'lnkV'));b.title=t(x?'lnkX':'lnkV')}
-async function vPaste(){
- const i=$('vlnk');if(!i)return;
- if(i.value){i.value='';VID.txt='';VID.lk=(VID.lk||0)+1;if(VID.err===2||VID.err===3){VID.err=0;refreshSet()}else vPb();return}
- let s='';try{s=(await navigator.clipboard.readText()).trim()}catch(e){}
- if(s){i.value=s;vLink(s)}else i.focus(); /* clipboard empty or not allowed: the box is ready for a long-press paste */
-}
-document.addEventListener('keydown',e=>{if(e.target.id==='vlnk'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();vLink(e.target.value)}});
-document.addEventListener('keydown',e=>{if(e.target.id==='vnl'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();vNGo()}});
-document.addEventListener('keydown',e=>{if(e.target.id==='vll'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();vLsAddLink(e.target.value)}});
-document.addEventListener('input',e=>{if(e.target.id==='vll')VID.lsTxt=e.target.value});
-/* "Open link" for a short link (b23.tv, vt.tiktok.com…): on iPhone a normal tap opens the site's app, where the full link can't be copied.
-   x-safari-https:// (iOS 17+) opens it in Safari itself, as if typed in the address bar, so the full link shows there to copy.
-   If Safari did not take over (older iOS), the link opens the usual way.
-   Android: an intent:// link names the browser itself (Chrome, or Samsung Internet when that is the one in use), so the site's app
-   does not take the link; if that browser is missing, it falls back to the plain link. */
-document.addEventListener('click',e=>{
- const a=e.target.closest&&e.target.closest('a.vopen');if(!a)return;
- const u=a.getAttribute('href')||'',ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const and=/Android/i.test(navigator.userAgent);
- if(!(ios||and)||!/^https?:\/\//i.test(u))return;
- e.preventDefault();
- if(and){const pk=/SamsungBrowser/i.test(navigator.userAgent)?'com.sec.android.app.sbrowser':'com.android.chrome',m=u.match(/^(https?):\/\/(.*)$/i);
-  location.href=`intent://${m[2]}#Intent;scheme=${m[1].toLowerCase()};package=${pk};S.browser_fallback_url=${encodeURIComponent(u)};end`;return}let gone=false;const h=()=>{if(document.hidden)gone=true};document.addEventListener('visibilitychange',h);
- location.href='x-safari-'+u;
- setTimeout(()=>{document.removeEventListener('visibilitychange',h);if(!gone&&!document.hidden)window.open(u,'_blank','noopener')},1500);
-},true);
-$('vpf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';const o=VID.addOnly;VID.addOnly=0;if(f)o?vLsAddFile(f):vUse(f)});
 $('phf').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)usePhoto(f)});
 $('pkf').addEventListener('change',e=>{const fs=[...(e.target.files||[])];e.target.value='';if(fs.length)pkFiles(fs)});
 $('mpf').addEventListener('change',e=>{const f=[...(e.target.files||[])];e.target.value='';if(f.length)myUse(f)});
 myInit();
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(CE){cropBack();return}const p=openPop();if(p){popm(null);p.parentNode.querySelector('.lbtn')?.focus({preventScroll:true})}else if($('modal').querySelector('.set,.vlsh'))closeModal();});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(CE){cropBack();return}const p=openPop();if(p){popm(null);p.parentNode.querySelector('.lbtn')?.focus({preventScroll:true})}else if($('modal').querySelector('.set'))closeModal();});
 addEventListener('resize',fit);
 $('play').addEventListener('animationend',e=>{if(e.target===$('play'))duoFit()});
 new ResizeObserver(()=>fit()).observe($('app'));
@@ -9390,368 +9139,11 @@ new ResizeObserver(()=>fit()).observe($('sap'),{box:'border-box'});
 ['pageshow','orientationchange','focus'].forEach(n=>addEventListener(n,()=>{fit();setTimeout(fit,400)}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();setTimeout(fit,400)}});
 [300,1000,2500].forEach(ms=>setTimeout(fit,ms));
-/* the keyboard has closed: undo any scroll it caused and lay the game out again */
-addEventListener('focusout',e=>{if(e.target.id==='vll'&&VID.lsPend){VID.lsPend=0;setTimeout(vLsRe,400)}});
-addEventListener('focusout',e=>{if(e.target.id==='vlnk'||e.target.id==='vnl'||e.target.id==='vll')setTimeout(()=>{scrollTo(0,0);fit()},350)});
 addEventListener('pagehide',()=>{save();sv(KS,SET);sv(KP,PRG)});
-document.addEventListener('visibilitychange',()=>{vVis();if(document.hidden){save();if(AC)AC.suspend().catch(()=>{});if(MY.on&&MY.el)MY.el.pause()}else{if(AC)AC.resume().catch(()=>{});if(MY.on&&SET.music)myPlay()}if(SIL||SET.music)loudSet()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(AC)AC.suspend().catch(()=>{});if(MY.on&&MY.el)MY.el.pause()}else{if(AC)AC.resume().catch(()=>{});if(MY.on&&SET.music)myPlay()}if(SIL||SET.music)loudSet()});
 
-/* ---------- video theme: the player's own video at the top, the game below ----------
-   The video is kept in this browser (IndexedDB) when there is room; a YouTube, Bilibili, TikTok, Vimeo, Dailymotion or .mp4 link also works, as long as the page is on a website (http/https) that allows it: not claude.ai, and not opened as a file. */
-const VBH=612,SFXV=.68,VSP=[.5,.75,1,1.25,1.5,2];
-const VID={url:'',err:0,tmp:0,rate:1,z:1,px:0,py:0,pt:new Map(),pin:null,mv:0,lt:0,ht:0,up:0,bg:0,was:0,seek:0,mu:0,wt:0,yt:null,txt:null}; /* mu: muted by the player; wt: silent only until the next tap */
-const vmode=()=>!!SET.vid&&!!VID.url;
-function vdo(mode,fn){return new Promise((res,rej)=>{try{const r=indexedDB.open('puzzly-video',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onerror=()=>rej(r.error);
- r.onsuccess=()=>{const db=r.result,tx=db.transaction('v',mode),q=fn(tx.objectStore('v'));let out;if(q&&'onsuccess'in q)q.onsuccess=()=>out=q.result;tx.oncomplete=()=>{db.close();res(out)};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error)}}}catch(e){rej(e)}})}
-/* what a pasted link is: a video with its site's own player {emb: the player's address} (YouTube, Bilibili, TikTok, Vimeo, Dailymotion), a file {src}, or null */
-function vParse(x){
- x=String(x).trim();if(!x)return null;if(!/^[a-z][a-z\d+.-]*:/i.test(x))x='https://'+x;
- let u;try{u=new URL(x)}catch(e){return null}
- if(!/^https?:$/.test(u.protocol)||!u.hostname.includes('.'))return null;
- const h=u.hostname.replace(/^(www|m|music)\./,'');
- if(h==='youtu.be'||h==='youtube.com'||h==='youtube-nocookie.com'){
-  const id=h==='youtu.be'?u.pathname.split('/')[1]:u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/]+)/)||[])[1];
-  /* a playlist link (list=…) plays the whole list; enablejsapi lets the ▲▼ buttons tell the player to go to the next / previous video */
-  const vok=/^[\w-]{11}$/.test(id||''),list=u.searchParams.get('list'),lok=/^[\w-]{12,}$/.test(list||'');
-  if(!vok&&!lok)return null;
-  const m=(u.searchParams.get('t')||u.searchParams.get('start')||'').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/)||[];
-  const at=(m[1]|0)*3600+(m[2]|0)*60+(m[3]|0),org=/^https?:/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):'';
-  return{emb:`https://www.youtube.com/embed/${vok?id:'videoseries'}?autoplay=1&mute=0&playsinline=1&rel=0&loop=1&enablejsapi=1${lok?'&list='+list:'&playlist='+id}${at?'&start='+at:''}${org}`,src:u.href,ytl:lok};
- }
- /* the other sites with their own player; short links (b23.tv, vt.tiktok.com) can't be followed from the page, so only full links work */
- const p=u.pathname;let m;
- if(h==='bilibili.com'||h==='player.bilibili.com'){
-  const bv=(p.match(/\/video\/(BV[\w]{10})/i)||[])[1]||(/^BV\w{10}$/i.test(u.searchParams.get('bvid')||'')&&u.searchParams.get('bvid'));
-  const av=!bv&&((p.match(/\/video\/av(\d+)/i)||[])[1]||(/^\d+$/.test(u.searchParams.get('aid')||'')&&u.searchParams.get('aid')));
-  if(!bv&&!av)return null;const pg=Math.max(1,(u.searchParams.get('p')|0)||(u.searchParams.get('page')|0)||1);
-  return{emb:`https://player.bilibili.com/player.html?${bv?'bvid='+bv:'aid='+av}&page=${pg}&autoplay=1&muted=0&high_quality=1&danmaku=0`,src:`https://www.bilibili.com/video/${bv||'av'+av}${pg>1?'?p='+pg:''}`};
- }
- if(h==='tiktok.com'){
-  const id=(p.match(/\/(?:video|v|embed(?:\/v2)?|player\/v1)\/(\d{8,})/)||[])[1];if(!id)return null;
-  return{emb:`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&music_info=0&description=0&rel=0`,src:'https://www.tiktok.com'+p};
- }
- if(h==='vimeo.com'||h==='player.vimeo.com'){
-  if(!(m=p.match(/(?:^|\/)(\d{6,})(?:\/([\da-f]{6,}))?/)))return null;const k=m[2]||u.searchParams.get('h')||'';
-  return{emb:`https://player.vimeo.com/video/${m[1]}?autoplay=1&muted=0&loop=1${k?'&h='+k:''}`,src:`https://vimeo.com/${m[1]}${k?'/'+k:''}`};
- }
- if(h==='dailymotion.com'||h==='dai.ly'){
-  const id=h==='dai.ly'?p.split('/')[1]:(p.match(/\/(?:embed\/)?video\/([a-z\d]+)/i)||[])[1];if(!/^[a-z\d]{5,}$/i.test(id||''))return null;
-  return{emb:`https://www.dailymotion.com/embed/video/${id}?autoplay=1&mute=false&loop=1`,src:`https://www.dailymotion.com/video/${id}`};
- }
- /* Facebook: a full video link (…/videos/123, /reel/123, /watch?v=123, video.php?v=123) plays in Facebook's own player,
-    drawn at a fixed size and scaled to the video box (vFb). Share links (/share/v/…, /share/r/…, fb.watch) are short links. */
- if(h==='fb.watch'||(/(^|\.)facebook\.com$/.test(h)&&/^\/share\/[vr]\//.test(p)))return{short:'fb',src:u.href};
- if(/(^|\.)facebook\.com$/.test(h)){
-  const v=u.searchParams.get('v'),id=(p.match(/\/(?:videos|reels?)\/(?:[^/]+\/)?(\d{6,})/)||[])[1]||(/^\/(watch|video\.php)/.test(p)&&/^\d{6,}$/.test(v||'')?v:'');
-  if(!id)return null;const tall=/\/reels?\//.test(p),f=tall?`https://www.facebook.com/reel/${id}`:/\/videos\//.test(p)?'https://www.facebook.com'+p.replace(/\/?$/,'/'):`https://www.facebook.com/watch/?v=${id}`,[w,hh]=[560,315]; /* reels too get the wide player: many are landscape, and a tall player crops them; a tall reel is shown whole with dark sides */
-  return{emb:`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(f)}&show_text=false&autoplay=true&width=${w}&height=${hh}`,fb:[w,hh],src:f};
- }
- /* short links from the apps' Share button: the page can't follow them itself, vLink tries to look them up */
- if(h==='vt.tiktok.com'||h==='vm.tiktok.com'||(h==='tiktok.com'&&/^\/t\/\w+/.test(p)))return{short:'tiktok',src:u.href};
- if(h==='b23.tv'||h==='bili2233.cn')return{short:'bili',src:u.href};
- /* a page of one of these sites that is not a video, or a site whose player can't be shown here (Facebook, Instagram) */
- if(/(^|\.)(youtube\.com|bilibili\.com|b23\.tv|tiktok\.com|vimeo\.com|dailymotion\.com|facebook\.com|fb\.watch|instagram\.com)$/.test(h))return null;
- return{src:u.href};
-}
-function vOpen(l){
- if(VID.url)URL.revokeObjectURL(VID.url);$('vyt')?.remove();VID.yt=l.emb?l:null;VID.url=l.src;
- const v=$('vid');if(VID.yt){v.removeAttribute('src');v.load()}else{v.src=l.src;v.playbackRate=VID.rate}vZoom(1);
-}
-/* the links played so far, newest first (up to 50): ▲▼ and a swipe on the video go through them */
-const vList=()=>Array.isArray(SET.vlist)?SET.vlist:(SET.vlist=[]);
-/* the apps' Share button often copies a title with the link ("【title】 https://b23.tv/…"): keep only the link */
-const vUrl=x=>{x=String(x).trim();const m=x.match(/https?:\/\/[^\s<>"'，。、】）)]+/i);return m?m[0]:x};
-/* a TikTok short link: TikTok's oEmbed service may give the video's number; null when it can't */
-async function vTikTok(s){
- try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);
-  const r=await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent(s),{signal:c.signal});clearTimeout(tm);
-  const j=await r.json(),id=String(j.embed_product_id||'');return /^\d{8,}$/.test(id)?`https://www.tiktok.com/@${encodeURIComponent(j.author_unique_id||'tiktok')}/video/${id}`:null}
- catch(e){return null}
-}
-async function vLink(x,keep){
- const tok=VID.lk=(VID.lk||0)+1; /* a newer link wins over a lookup still on its way */
- x=vUrl(x);let l=vParse(x);VID.err=0;VID.tmp=0;VID.txt=x;VID.short='';if(!l){VID.err=2;refreshSet();return}
- if(l.short){
-  const full=l.short==='tiktok'?await vTikTok(l.src):null;if(tok!==VID.lk)return;
-  l=full&&vParse(full);if(!l||l.short){VID.err=3;VID.short=x;refreshSet();return}
- }
- if(!keep)SET.vlist=[l.src,...vList().filter(s=>s!==l.src)].slice(0,50);
- VID.txt=null;VID.up=VID.mu=VID.wt=0;$('vid').muted=false;SET.vlink=l.src;SET.vid=1;sv(KS,SET);vOpen(l);vApply();refreshSet();vShow();
-}
-/* next (d=1) / previous (d=-1) video: inside a YouTube playlist, or else the next link in the list */
-function vGo(d){
- if(!vmode())return;const l=VID.yt;
- if(l&&l.ytl){$('vyt')?.contentWindow?.postMessage(JSON.stringify({event:'command',func:d>0?'nextVideo':'previousVideo',args:[]}),'*');return}
- if(!SET.vlink){
-  const L=vFl(),j=(SET.vfc?L.indexOf(SET.vfc):-1)+d;if(j<0||j>=L.length)return;
-  vDev(L[j]);return;
- }
- const L=vList(),j=(SET.vlink?L.indexOf(SET.vlink):-1)+d;if(j<0||j>=L.length)return;
- vLink(L[j],true);
-}
-/* videos from the device: up to 20 kept in this browser (IndexedDB), newest first; ‹ › and a swipe go through them like the links */
-const VFMAX=20,vFl=()=>Array.isArray(SET.vfl)?SET.vfl:(SET.vfl=[]);
-/* play a video kept on the device (also from a link back to a device video) */
-function vDev(id){
- return vdo('readonly',st=>st.get(id)).then(r=>{
-  if(!r||!r.blob)throw 0;vNew(false);vSet(r.blob);SET.vlink='';SET.vfc=id;SET.vid=1;sv(KS,SET);VID.up=VID.wt=0;VID.err=VID.tmp=0;
-  vApply();vPlay();vUI();vShow();vLsRe();
- }).catch(()=>{SET.vfl=vFl().filter(k=>k!==id);sv(KS,SET);vNav();vLsRe()});
-}
-/* the video list: every video added (device and links), tap to play, bin to remove, and the two ways to add one */
-async function vLs(re){
- if(!re&&S&&SCR==='play'&&S.phase==='play'){S.phase='paused';stopTimer();pausedBySet=true;if(D)cancelDrag()}
- if(!re){VID.lsLink=0;VID.lsTxt='';VID.lsErr='';VID.lsShort=''}
- let recs=[];try{recs=await vdo('readonly',st=>st.getAll())||[]}catch(e){}
- if(re&&!$('modal').querySelector('.vlsh'))return;
- const nm={};recs.forEach(r=>{if(r&&r.id!=null)nm[r.id]=r.name||''});
- const F=vFl().filter(k=>k in nm),L=vList(),TT=SET.vtt&&typeof SET.vtt==='object'?SET.vtt:{};
- if(!re)L.forEach(s=>{if(!(VID.prb&&VID.prb.has(s)))vProbe(s)});
- const row=(cur,kind,key,th,title,sub)=>`<div class="vli${cur?' cur':''}"><button class="vlp" data-act="vlplay" data-t="${kind}" data-k="${escH(key)}">${th}<span class="vlt"><b>${escH(title)}</b><small>${cur?ic('i-play')+escH(t('vNow'))+' · ':''}${escH(sub)}</small></span></button><button class="vld" data-act="vldel" data-t="${kind}" data-k="${escH(key)}" aria-label="${escH(t('vDel'))}" title="${escH(t('vDel'))}">${ic('i-trash')}</button></div>`;
- const dev=F.map(k=>row(vmode()&&!SET.vlink&&SET.vfc===k,'f',k,`<i class="vth">${ic('i-film')}</i>`,nm[k]||t('myvid'),t('vOnDev'))).join('');
- const lnk=L.map(src=>{
-  let h='';try{h=new URL(src).hostname.replace(/^(www|m)\./,'')}catch(e){}
-  const l=vParse(src),y=l&&l.emb&&(l.emb.match(/youtube\.com\/embed\/([\w-]{11})\?/)||[])[1];
-  const th=y?`<i class="vth" style="background-image:url('https://i.ytimg.com/vi/${y}/mqdefault.jpg')"></i>`:`<i class="vth">${ic('v-link')}</i>`;
-  return row(vmode()&&SET.vlink===src,'l',src,th,TT[src]||src.replace(/^https?:\/\/(www\.)?/,''),h);
- }).join('');
- const m=$('modal'),old=m.querySelector('.vlsh'),top=old?old.scrollTop:0;
- modal(`<div class="sheet vlsh${re?' na':''}" role="dialog" aria-label="${escH(t('vLst'))}"><h2>${ic('v-list')}${t('vLst')}</h2>
- <div class="vla"><button class="chip" data-act="vladdf">${ic('i-film')}${t('vAddF')}</button><button class="chip" data-act="vladdl">${ic('v-link')}${t('vAddL')}</button></div>
- <div class="vlnk" id="vlrow"${VID.lsLink?'':' hidden'}><span class="vin"><input type="url" id="vll" inputmode="url" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="${escH(t('lnkH'))}" aria-label="${escH(t('lnkH'))}" value="${escH(VID.lsTxt||'')}"><button class="vpb" data-act="vlpaste" aria-label="${escH(t('lnkV'))}" title="${escH(t('lnkV'))}">${ic('i-paste')}</button></span><button class="chip" data-act="vlok" aria-label="${escH(t('vAdd'))}" title="${escH(t('vAdd'))}">${ic('v-plus')}</button></div>
- ${VID.lsShort?`<p class="sm err">${escH(t('lnkShort'))} <a class="vopen" href="${escH(VID.lsShort)}" target="_blank" rel="noopener noreferrer">${escH(t('lnkOpen'))}</a></p>`:VID.lsErr?`<p class="sm err">${escH(VID.lsErr)}</p>`:''}
- ${dev?`<h3>${t('vOnDev')}</h3><div class="vll">${dev}</div>`:''}
- ${lnk?`<h3>${t('vLinks')}</h3><div class="vll">${lnk}</div>`:''}
- ${!dev&&!lnk?`<p class="sm">${t('vEmpty')}</p>`:''}
- <button class="big c" data-act="close">${ic('i-check')}${t('done')}</button></div>`);
- if(re){const x=m.querySelector('.vlsh');if(x)x.scrollTop=top}
- if(!re)vTitles();
-}
-function vLsRe(){if(!$('modal').querySelector('.vlsh'))return;if(document.activeElement&&document.activeElement.id==='vll'){VID.lsPend=1;return}vLs(true)}
-function vLsPlay(kind,key){VID.lsErr='';if(kind==='f')vDev(key);else vLink(key,true).then(vLsRe)}
-/* a link to a video file that doesn't play (gone, not a video) leaves the list by itself; one that only lost the network (no connection,
-   or the download broke off) stays. The link it was stays in the box in Settings, under the "can't be played" note */
-function vDrop(k){SET.vlist=vList().filter(s=>s!==k);if(SET.vtt)delete SET.vtt[k];if(SET.vlink===k){SET.vlink='';VID.txt=k}sv(KS,SET);vNav()}
-/* try a file link without playing it (one added to the list, the ones listed from before): only its first bytes are read */
-const vFile=s=>{const l=vParse(s);return!!l&&!l.emb&&!l.short};
-function vProbe(src){
- if(navigator.onLine===false||!vFile(src))return;(VID.prb=VID.prb||new Set).add(src);
- const v=document.createElement('video'),end=()=>{v.onloadedmetadata=v.onerror=null;v.removeAttribute('src');v.load()};
- v.muted=true;v.preload='metadata';v.onloadedmetadata=end;
- v.onerror=()=>{const c=v.error&&v.error.code;end();if(c===2||navigator.onLine===false||!vList().includes(src)||(SET.vlink===src&&vmode()))return;VID.lsErr=t('vidErr');vDrop(src);vLsRe()};
- v.src=src;v.load();
-}
-function vLsDel(kind,key){
- if(kind==='f'){SET.vfl=vFl().filter(k=>k!==key);if(SET.vfc===key)SET.vfc='';vdo('readwrite',st=>st.delete(key)).catch(()=>{})}
- else{SET.vlist=vList().filter(s=>s!==key);if(SET.vtt)delete SET.vtt[key]}
- sv(KS,SET);vNav();vLsRe();
-}
-/* the titles of the links (YouTube, Vimeo, TikTok say them), fetched once and kept */
-function vTitles(){
- const L=vList(),TT=SET.vtt&&typeof SET.vtt==='object'?SET.vtt:(SET.vtt={});
- Object.keys(TT).forEach(k=>{if(!L.includes(k))delete TT[k]});
- const tf=VID.tf||(VID.tf=new Set());
- L.filter(s=>!(s in TT)&&!tf.has(s)).forEach(async s=>{
-  tf.add(s);let h='';try{h=new URL(s).hostname}catch(e){return}
-  const api=/youtu/.test(h)?'https://www.youtube.com/oembed?format=json&url=':/vimeo/.test(h)?'https://vimeo.com/api/oembed.json?url=':/tiktok/.test(h)?'https://www.tiktok.com/oembed?url=':'';if(!api)return;
-  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);const r=await fetch(api+encodeURIComponent(s),{signal:c.signal});clearTimeout(tm);
-   const j=await r.json();if(j&&j.title){TT[s]=String(j.title).slice(0,140);sv(KS,SET);vLsRe()}}catch(e){}
- });
-}
-/* + on the video: the video playing is from the device → choose another one from the device; it is a link → a box for a new link */
-function vAdd(){if(SET.vlink)vNew(true);else vPick(0)}
-/* the file picker: only=1 (from the video list) keeps the video in the list without playing it */
-function vPick(only){VID.addOnly=only?1:0;$('vpf').click()}
-function vNew(on){
- const n=$('vnew');if(!n)return;n.hidden=!on;$('vne').hidden=true;const i=$('vnl');
- if(!on){i.blur();return}
- i.value='';i.placeholder=t('lnkH');i.setAttribute('aria-label',t('lnkH'));
- [['vnp','lnkV'],['vng','lnkP'],['vnc','cancel']].forEach(([id,k])=>{$(id).setAttribute('aria-label',t(k));$(id).title=t(k)});
- try{i.focus({preventScroll:true})}catch(e){}
-}
-async function vNGo(){
- const i=$('vnl'),x=i.value.trim();if(!x){i.focus();return}
- await vLink(x);
- const e=$('vne');
- if(VID.err===3){e.innerHTML=`${escH(t('lnkShort'))} <a class="vopen" href="${escH(VID.short)}" target="_blank" rel="noopener noreferrer">${escH(t('lnkOpen'))}</a>`;e.hidden=false}
- else if(VID.err===2){e.textContent=t('lnkErr');e.hidden=false}
- else if(SET.vlink)vNew(false);
-}
-async function vNPaste(){let s='';try{s=(await navigator.clipboard.readText()).trim()}catch(e){}const i=$('vnl');if(s){i.value=s;vNGo()}else i.focus()}
-function vNav(){
- const p=$('vprev'),n=$('vnext');if(!p)return;const dv=!SET.vlink,L=dv?vFl():vList(),cur=dv?SET.vfc:SET.vlink,i=cur?L.indexOf(cur):-1,pl=!!(VID.yt&&VID.yt.ytl);
- p.hidden=!(pl||i>0);n.hidden=!(pl||i<L.length-1);p.setAttribute('aria-label',t('vPrev'));n.setAttribute('aria-label',t('vNext'));
-}
-/* the video site's own player (YouTube, Bilibili, TikTok…), there only while the video mode is on */
-/* Facebook draws its player at the size asked for, so it is scaled to fit the video box */
-function vFb(){
- const f=$('vyt'),l=VID.yt;if(!f||!l||!l.fb)return;const b=$('vbox'),[w,h]=l.fb,W=b.clientWidth,H=b.clientHeight;if(!W||!H)return;const k=Math.min(W/w,H/h);
- f.style.cssText=`inset:auto;left:${(W-w*k)/2}px;top:${(H-h*k)/2}px;width:${w}px;height:${h}px;transform-origin:0 0;transform:scale(${k})`;
-}
-function vYt(on){
- const b=$('vbox'),l=VID.yt;b.classList.toggle('yt',!!l);if(!on||!l){$('vyt')?.remove();return}if($('vyt'))return;
- const f=document.createElement('iframe');f.id='vyt';f.title='Video';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- if(l.fb)f.setAttribute('scrolling','no');
- f.addEventListener('load',()=>{vSnd();[600,1500,3000,6000].forEach(ms=>setTimeout(vSnd,ms))});
- f.src=l.emb;$('vid').after(f);vFb();
-}
-/* TikTok is left alone (its player keeps its own sound button).
-   a link's sound is always on: the site's player is told to turn its sound on when it has loaded, again a few times after,
-   and on every tap (browsers only allow sound after a tap, so on iPhone the first tap anywhere in the game turns it on) */
-function vSnd(){
- const f=$('vyt'),l=VID.yt;if(!f||!l||!f.contentWindow||!vmode())return;const w=f.contentWindow,h=(l.emb.match(/^https:\/\/([^/]+)/)||[])[1]||'';
- const ps=m=>{try{w.postMessage(typeof m==='string'?m:JSON.stringify(m),'*')}catch(e){}};
- if(/youtube/.test(h)){ps({event:'listening',id:'vyt'});ps({event:'command',func:'unMute',args:[]});ps({event:'command',func:'setVolume',args:[100]})}
- else if(/vimeo/.test(h)){ps({method:'setMuted',value:false});ps({method:'setVolume',value:1})}
- else if(/dailymotion/.test(h)){ps('unmute');ps({command:'muted',parameters:[false]})}
-}
-/* YouTube says when it is muted (e.g. it started silently because there was no tap yet): ask it to turn the sound back on */
-addEventListener('message',e=>{
- if(!VID.yt||!/youtube/.test(e.origin))return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
- const i=d&&d.info;if(i&&typeof i==='object'&&(i.muted===true||i.volume===0)&&Date.now()-(VID.us||0)>1500){VID.us=Date.now();vSnd()}
-});
-['pointerup','touchend','click'].forEach(n=>addEventListener(n,()=>{if(VID.yt)vSnd()},true));
-function vSet(b){if(VID.url)URL.revokeObjectURL(VID.url);$('vyt')?.remove();VID.yt=null;VID.url=URL.createObjectURL(b);const v=$('vid');v.src=VID.url;v.playbackRate=VID.rate;vZoom(1)}
-/* sound is on by default. Browsers refuse sound before the first tap: then it plays silently and the next tap turns the sound on */
-function vPlay(){const v=$('vid');if(!v.src)return;const p=v.play();if(p)p.catch(x=>{if(!x||x.name!=='NotAllowedError')return;VID.wt=1;if(!v.muted){v.muted=true;v.play().catch(()=>{})}vUI()})}
-function vTap(e){
- if(!VID.wt||!vmode()||(e.type==='pointerup'&&e.pointerType!=='mouse')||(e.target.closest&&e.target.closest('[data-v=mute],[data-v=play]')))return;
- VID.wt=0;$('vid').muted=!!VID.mu;if(!VID.up)vPlay();
-}
-['pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,vTap,true));
-/* turn the split layout on or off to match the theme */
-function vApply(){
- const vm=vmode(),v=$('vid');if(!v)return;
- document.body.classList.toggle('vmode',vm);vYt(vm);
- if(vm){musOff();if(HASV)try{speechSynthesis.cancel()}catch(e){}if(v.paused&&!VID.up)vPlay()}
- else{if(!v.paused)v.pause();if(VID.was&&SET.music)setTimeout(musOn,50)}
- VID.was=vm;
- if(AC&&OUT)OUT.gain.setTargetAtTime(vm?SFXV:SFXG,AC.currentTime,.1);
- fit();vUI();
- if(vm&&VID.yt)vShow(); /* a link: < > and X show for 3 s, then only on a tap */
-}
-async function vUse(f){
- VID.err=0;VID.tmp=0;
- if(!(/^video\//.test(f.type)||/\.(mp4|m4v|webm|mov|ogv)$/i.test(f.name))){VID.err=1;refreshSet();return}
- vNew(false);vSet(f);const v=$('vid');v.muted=false;VID.up=VID.mu=VID.wt=0;VID.txt=null;SET.vlink='';SET.vfc='';SET.vid=1;sv(KS,SET);vApply();vPlay();refreshSet();vShow();
- try{const id=await vStore(f);if(!SET.vlink){SET.vfc=id;sv(KS,SET)}vNav()}catch(e){VID.tmp=1;refreshSet()}
- vLsRe();
-}
-/* keep a video from the device in this browser, first in the list (the oldest goes past 20) */
-async function vStore(f){
- const id='v'+Date.now();
- await vdo('readwrite',st=>st.put({id,blob:f,name:f.name}));
- const old=vFl().filter(k=>k!==id),drop=old.slice(VFMAX-1);SET.vfl=[id,...old.slice(0,VFMAX-1)];sv(KS,SET);
- if(drop.length)vdo('readwrite',st=>{drop.forEach(k=>st.delete(k))}).catch(()=>{});
- return id;
-}
-/* from the video list: add without playing */
-async function vLsAddFile(f){
- VID.lsErr='';
- if(!(/^video\//.test(f.type)||/\.(mp4|m4v|webm|mov|ogv)$/i.test(f.name))){VID.lsErr=t('vidErr');vLsRe();return}
- try{await vStore(f);vNav()}catch(e){VID.lsErr=t('vSaveErr')}
- vLsRe();
-}
-async function vLsAddLink(x){
- x=vUrl(x);VID.lsErr='';VID.lsShort='';if(!x){$('vll')?.focus();return}
- const tok=VID.lsTok=(VID.lsTok||0)+1;let l=vParse(x);
- if(l&&l.short){const full=l.short==='tiktok'?await vTikTok(l.src):null;if(tok!==VID.lsTok)return;l=full&&vParse(full);if(!l||l.short){VID.lsShort=x;l=null}}
- if(!l){if(!VID.lsShort)VID.lsErr=t('lnkErr');VID.lsTxt=x}
- else{SET.vlist=[l.src,...vList().filter(s=>s!==l.src)].slice(0,50);sv(KS,SET);VID.lsTxt='';VID.lsLink=0;vNav();vProbe(l.src)}
- $('vll')?.blur();await vLs(true);if(l)vTitles();
-}
-async function vLsPaste(){let s='';try{s=(await navigator.clipboard.readText()).trim()}catch(e){}const i=$('vll');if(!i)return;if(s){i.value=s;VID.lsTxt=s;vLsAddLink(s)}else i.focus()}
-/* X on the video: video mode off (the theme stays as it is; the video stays saved and the Video card brings it back) */
-function vExit(){vNew(false);SET.vid=0;sv(KS,SET);$('vbox').classList.remove('show');vApply();refreshSet()}
-const vT=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
-function vTime(){const v=$('vid'),d=v.duration||0;$('vtc').textContent=vT(v.currentTime);$('vtd').textContent=vT(d);if(!VID.seek)$('vseek').value=d?Math.round(v.currentTime/d*1000):0}
-function vUI(){
- const v=$('vid'),pb=$('vplay');if(!pb)return;
- pb.innerHTML=ic(v.paused?'i-play':'v-pause');pb.setAttribute('aria-label',t('vPlay'));
- $('vmute').innerHTML=ic(v.muted?'v-mute':'v-vol');$('vmute').setAttribute('aria-label',t('vMute'));
- $('vspd').textContent=String(VID.rate).replace(/^0/,'')+'×';$('vspd').setAttribute('aria-label',t('vSpeed'));
- $('vfit').hidden=VID.z<=1.01;$('vfit').setAttribute('aria-label',t('vFit'));$('vexit').setAttribute('aria-label',t('vExit'));$('vadd').setAttribute('aria-label',t('vAdd'));$('vadd').title=t('vAdd');['vlst','vlst2'].forEach(k=>{$(k).setAttribute('aria-label',t('vLst'));$(k).title=t('vLst')});
- if(v.paused&&!VID.yt)$('vbox').classList.add('show');
- vNav();
-}
-/* the controls show on a tap and hide again after 3 s while the video plays */
-function vShow(){const b=$('vbox');b.classList.add('show');clearTimeout(VID.ht);if(VID.yt||!$('vid').paused)VID.ht=setTimeout(()=>b.classList.remove('show'),3000)}
-function vZoom(z){
- const b=$('vbox'),W=b.clientWidth,H=b.clientHeight;VID.z=Math.min(4,Math.max(1,z));
- const mx=(VID.z-1)*W/2,my=(VID.z-1)*H/2;VID.px=Math.min(mx,Math.max(-mx,VID.px));VID.py=Math.min(my,Math.max(-my,VID.py));
- $('vid').style.transform=VID.z>1.001?`translate(${VID.px}px,${VID.py}px) scale(${VID.z})`:'';if(VID.z<=1.001){VID.px=VID.py=0}
- const f=$('vfit');if(f)f.hidden=VID.z<=1.01;
-}
-function vVis(){const v=$('vid');if(!v)return;if(document.hidden){if(vmode()&&!v.paused){VID.bg=1;v.pause()}}else if(VID.bg){VID.bg=0;if(vmode())vPlay()}}
-function vInit(){
- const b=$('vbox'),v=$('vid'),sk=$('vseek');
- ['timeupdate','loadedmetadata','durationchange'].forEach(n=>v.addEventListener(n,vTime));
- ['play','pause','volumechange','ratechange'].forEach(n=>v.addEventListener(n,()=>{vUI();if(n==='play')vShow()}));
- v.addEventListener('error',()=>{
-  if(!VID.url||!v.getAttribute('src'))return;const c=v.error&&v.error.code;
-  URL.revokeObjectURL(VID.url);VID.url='';VID.err=1;v.removeAttribute('src');if(!SET.vlink&&SET.vfc){const k=SET.vfc;SET.vfl=vFl().filter(x=>x!==k);SET.vfc='';vdo('readwrite',st=>st.delete(k)).catch(()=>{})}
-  else if(SET.vlink&&c!==2&&navigator.onLine!==false){VID.lsErr=t('vidErr');vDrop(SET.vlink);vLsRe()}
-  if(SET.vid){SET.vid=0;sv(KS,SET)}vApply();refreshSet();
- });
- sk.addEventListener('input',()=>{VID.seek=1;if(v.duration)v.currentTime=sk.value/1000*v.duration;vTime();vShow()});
- sk.addEventListener('change',()=>{VID.seek=0});
- b.addEventListener('click',e=>{
-  const x=e.target.closest('[data-v]');if(!x)return;e.stopPropagation();const k=x.dataset.v;
-  if(k==='play'){if(v.paused){VID.up=0;if(VID.wt){VID.wt=0;v.muted=!!VID.mu}vPlay()}else{VID.up=1;v.pause()}}
-  else if(k==='back')v.currentTime=Math.max(0,v.currentTime-10);
-  else if(k==='fwd')v.currentTime=Math.min(v.duration||0,v.currentTime+10);
-  else if(k==='speed'){VID.rate=VSP[(VSP.indexOf(VID.rate)+1)%VSP.length];v.playbackRate=VID.rate}
-  else if(k==='mute'){VID.wt=0;v.muted=!v.muted;VID.mu=v.muted;if(!VID.up&&v.paused)vPlay()}
-  else if(k==='fit')vZoom(1);
-  else if(k==='pick')vPick(0);
-  else if(k==='exit')return vExit();
-  else if(k==='add')return vAdd();
-  else if(k==='list')return vLs();
-  else if(k==='npaste')return vNPaste();
-  else if(k==='ngo')return vNGo();
-  else if(k==='nclose')return vNew(false);
-  else if(k==='prev'||k==='next')return vGo(k==='next'?1:-1);
-  vUI();vShow();
- });
- /* on the picture: tap = show or hide the controls, double tap = zoom in or out, pinch / scroll = zoom, drag = move a zoomed picture */
- /* swipe up = next video, swipe down = previous one (when the picture is not zoomed in) */
- const onBar=e=>e.target.closest('.vnav,.vnew')||b.classList.contains('show')&&e.target.closest('.vct,.vx');
- b.addEventListener('pointerdown',e=>{if(onBar(e))return;b.setPointerCapture(e.pointerId);VID.pt.set(e.pointerId,[e.clientX,e.clientY]);VID.pin=null;if(VID.pt.size===1){VID.mv=0;VID.sw=[e.clientX,e.clientY,VID.z]}else{VID.mv=1;VID.sw=null}});
- b.addEventListener('pointermove',e=>{
-  const o=VID.pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];VID.pt.set(e.pointerId,n);
-  if(VID.pt.size===1){const dx=n[0]-o[0],dy=n[1]-o[1];if(Math.abs(dx)+Math.abs(dy)>2)VID.mv=1;if(VID.z>1){VID.px+=dx;VID.py+=dy;vZoom(VID.z)}}
-  else{const[p,q]=[...VID.pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(!VID.pin)VID.pin=[d,VID.z];else vZoom(VID.pin[1]*d/Math.max(1,VID.pin[0]))}
- });
- const up=e=>{
-  if(!VID.pt.has(e.pointerId))return;VID.pt.delete(e.pointerId);VID.pin=null;
-  const s=VID.sw;VID.sw=null;
-  if(!VID.pt.size&&s&&s[2]<=1.01){const dx=e.clientX-s[0],dy=e.clientY-s[1];if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)*1.5)return vGo(dy<0?1:-1)}
-  if(VID.pt.size||VID.mv)return;const now=Date.now();
-  if(!VID.yt&&now-VID.lt<320){VID.lt=0;vZoom(VID.z>1.01?1:2)}else VID.lt=now;
-  if(b.classList.contains('show')&&(VID.yt||!v.paused)){b.classList.remove('show');clearTimeout(VID.ht)}else vShow();
- };
- b.addEventListener('pointerup',up);b.addEventListener('pointercancel',e=>{VID.pt.delete(e.pointerId);VID.pin=null});
- /* a tap inside the site's player moves the focus into it: keep < > and X up a little longer, then give the focus back so the next tap is seen too */
- addEventListener('blur',()=>setTimeout(()=>{const f=$('vyt');if(f&&document.activeElement===f&&vmode()){vShow();vSnd();try{f.blur()}catch(e){}}},0));
- b.addEventListener('wheel',e=>{e.preventDefault();vZoom(VID.z*Math.exp(-e.deltaY*.0015));vShow()},{passive:false});
- vUI();
- /* the saved video, if the video theme was on last time */
- /* saved links that no longer work here (e.g. Facebook) */
- if(SET.vlink&&!vParse(SET.vlink))SET.vlink='';SET.vlist=vList().filter(s=>typeof s==='string'&&vParse(s));
- if(SET.vlink&&!SET.vlist.includes(SET.vlink))SET.vlist.unshift(SET.vlink);sv(KS,SET);
- const l=SET.vid&&SET.vlink&&vParse(SET.vlink);
- if(l){vOpen(l);vApply()}
- /* the device videos kept here (a video saved by an older version is kept as 'cur') */
- vdo('readonly',st=>st.getAllKeys()).then(ks=>{
-  ks=(ks||[]).map(String);const L=vFl().filter(k=>ks.includes(k));ks.forEach(k=>{if(!L.includes(k))L.push(k)});SET.vfl=L.slice(0,VFMAX);
-  if(SET.vlink){sv(KS,SET);vNav();return}
-  SET.vfc=L.includes(SET.vfc)?SET.vfc:L.includes('cur')?'cur':L[0]||'';sv(KS,SET);
-  if(!SET.vid)return;if(!SET.vfc)throw 0;
-  return vdo('readonly',st=>st.get(SET.vfc)).then(r=>{if(r&&r.blob){vSet(r.blob);vApply()}else throw 0});
- }).catch(()=>{if(!SET.vlink&&SET.vid){SET.vid=0;sv(KS,SET)}});
-}
 function boot(d){
- applyTheme();applyLang();fit();makeSquare();vInit();
+ applyTheme();applyLang();fit();makeSquare();
  $('lights').innerHTML=[0,1,2,3].map(sd=>Array.from({length:16},(_,i)=>{const p=((i+.5)/16*100).toFixed(2)+'%',e=sd%2?'100%':'0';return`<i style="${sd<2?`left:${p};top:${e}`:`top:${p};left:${e}`}"></i>`}).join('')).join('');
  const g=d&&d.S&&Array.isArray(d.S.grid)?d.S:null;
  window.claude?.hot?.snapshot?.(()=>({S,SCR}));
