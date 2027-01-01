@@ -5696,6 +5696,7 @@ function fit(){
 function cvFit(){const w=$('app').clientWidth||innerWidth,H=$('app').clientHeight||innerHeight,d=cvD();cv.width=w*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 
 /* ---------- sound ---------- */
+let SXO=0; /* s from now at which a whole sound begins: the sounds of a break are laid out on the audio's own clock, so that they stay even when the picture stutters */
 let AC=null,OUT,MUS,NB,CMP,MLP;
 const SFXG=1.7; /* loudness of the game's sounds */
 function ac(){
@@ -5736,7 +5737,7 @@ function loudSet(){
 const gn0=()=>{const g=AC.createGain();g.gain.value=0;return g};
 function tone(f,d,o={}){
  if(!AC||(!o.m&&!SET.sfx))return;
- try{const tt=AC.currentTime+(o.at||0),os=AC.createOscillator(),g=gn0(),v=o.v??.12;
+ try{const tt=AC.currentTime+SXO+(o.at||0),os=AC.createOscillator(),g=gn0(),v=o.v??.12;
   os.type=o.type||'sine';os.frequency.setValueAtTime(f,tt);if(o.sl)os.frequency.exponentialRampToValueAtTime(f*o.sl,tt+d);
   g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(v,tt+(o.a||.006));g.gain.exponentialRampToValueAtTime(.0001,tt+d);
   os.connect(g);let nd=g;if(o.lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;g.connect(fl);nd=fl}
@@ -5744,7 +5745,7 @@ function tone(f,d,o={}){
 }
 function noise(d,o={}){
  if(!AC||(!o.m&&!SET.sfx))return;
- try{const tt=AC.currentTime+(o.at||0),s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=gn0(),v=o.v??.08;
+ try{const tt=AC.currentTime+SXO+(o.at||0),s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=gn0(),v=o.v??.08;
   s.buffer=NB;s.loop=true;fl.type=o.ft||'bandpass';fl.frequency.setValueAtTime(o.f||1500,tt);if(o.f2)fl.frequency.exponentialRampToValueAtTime(o.f2,tt+d);fl.Q.value=o.q??1;
   g.gain.setValueAtTime(.0001,tt);g.gain.exponentialRampToValueAtTime(v,tt+(o.a||.01));g.gain.exponentialRampToValueAtTime(.0001,tt+d);
   s.connect(fl);fl.connect(g);g.connect(o.m?MUS:OUT);s.start(tt,Math.random()*.2);s.stop(tt+d+.05)}catch(e){}
@@ -5810,7 +5811,7 @@ const SX={
  /* a voice: its pitch P and, if it has a mouth, how that opens (F): [s, Hz] one after another; tr: it trembles, so many times a second */
  vox(at,P,v,{type='triangle',F,q=2,tr=0,a=.015}={}){
   if(!AC||!SET.sfx)return;
-  v*=SX.g;try{const t=AC.currentTime+at,d=P[P.length-1][0],os=AC.createOscillator(),g=gn0(),go=(p,L)=>L.forEach(([s,f],i)=>i?p.linearRampToValueAtTime(f,t+s):p.setValueAtTime(f,t));let z=os;
+  v*=SX.g;try{const t=AC.currentTime+SXO+at,d=P[P.length-1][0],os=AC.createOscillator(),g=gn0(),go=(p,L)=>L.forEach(([s,f],i)=>i?p.linearRampToValueAtTime(f,t+s):p.setValueAtTime(f,t));let z=os;
    os.type=type;go(os.frequency,P);if(F){const b=AC.createBiquadFilter();b.type='bandpass';b.Q.value=q;go(b.frequency,F);z.connect(b);z=b}
    if(tr){const m=AC.createGain(),l=AC.createOscillator(),h=AC.createGain();m.gain.value=.55;h.gain.value=.45;l.frequency.value=tr;l.connect(h);h.connect(m.gain);l.start(t);l.stop(t+d+.05);z.connect(m);z=m}
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,d*.55));g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -5818,7 +5819,7 @@ const SX={
  /* a recorded one: r, how fast it runs (and so how high it is) */
  smp(at,k,v=1,r=1){
   const z=SMO[k];if(!AC||!SET.sfx||!z)return;
-  try{const o=AC.createBufferSource(),g=AC.createGain();o.buffer=z.b;o.playbackRate.value=r;g.gain.value=.55*v*SX.g;o.connect(g);g.connect(OUT);o.start(AC.currentTime+at,z.o)}catch(e){}},
+  try{const o=AC.createBufferSource(),g=AC.createGain();o.buffer=z.b;o.playbackRate.value=r;g.gain.value=.55*v*SX.g;o.connect(g);g.connect(OUT);o.start(AC.currentTime+SXO+at,z.o)}catch(e){}},
  /* a blade rings on after the cut */
  ring(at,v=1){[[2140,.05,.6],[3390,.06,.55],[4870,.05,.42],[6420,.035,.3],[8230,.02,.2]].forEach(([f,a,d],i)=>{for(const q of[0,7+i*3])SX.t(at,d,f+q,a*v*.6,{a:.02,sl:.998})})},
  /* wet */
@@ -5859,7 +5860,7 @@ const BS={
  /* the seven colour worlds: stone that splinters, coins, jade, surf, hearts, steel */
  red(c,k){SX.crack(0,.8);SX.clink(.02,1,1900+PEN[k%8]*70);SX.smash(.05,.6)},
  purple(c,k){SX.chime(0,1,79+PEN[k%8]);SX.crack(.03,.6);SX.smash(.07,.7)},
- yellow(c,k){SX.coin(0,.9);SX.clink(rv(.55,.75),.6,rv(2500,3200));SX.clink(rv(.9,1.05),.35,rv(2500,3200))},
+ yellow(c,k){SX.coin(0,.9)},
  green(c,k){SX.clink(0,.9,rv(1250,1500));SX.crack(.01,.8);SX.wood(.02,.5,rv(820,980))},
  blue(c,k){SX.splash(0,.7);SX.bub(.12,.6,rv(500,800))},
  pink(c,k){SX.thud(0,.5);SX.thud(.16,.6);SX.pop(.32,.7,700+PEN[k%8]*50);SX.chime(.36,.5,84+PEN[k%8])},
@@ -5884,11 +5885,11 @@ const BS={
  lime(c,k){SX.pop(0,.9,1200);SX.sizz(.03,.9,.4)},
  sunset(){SX.flap(0,.6,2,.055)},
  zoo(c,k){SX.boing(0,.7,300+PEN[k%8]*22)},
- sea(c,k){SX.bub(0,.8,rv(450,700));SX.bub(.09,.7,rv(600,900));SX.pop(rv(.92,1.08),.5,rv(1300,1900))},
+ sea(c,k){SX.bub(0,.8,rv(450,900))},
  dino(){SX.crack(0,.9);SX.crunch(.03,.6);SX.squeak(.16,.7,rv(1500,2100))},
  bug(){SX.flap(0,.6,6,.05)},
- donut(c,k){if(k%2)return;for(const t of[0,.17,.34])SX.crunch(t,.7)},
- ice(c,k){SX.squish(0,.45);SX.bub(.12,.8,rv(700,1100));SX.bub(.26,.7,rv(700,1100))},
+ donut(){SX.crunch(0,.7)},
+ ice(c,k){SX.squish(0,.45);SX.bub(.05,.8,rv(700,1100))},
  sushi(){SX.clack(.27,.7,2100);SX.clack(.3,.45,2500);SX.wsh(.42,.6,.4)},
  boba(c,k){SX.n(0,.2,700,.4,{f2:2300,q:4});SX.gr(.03,5,.16,1500,.3,{q:5});SX.clink(.2,.7,rv(1700,2300))},
  emoji(c,k){SX.pop(.23,.95,700+PEN[k%8]*45)},
@@ -5898,12 +5899,12 @@ const BS={
  gift(c,k){SX.pop(0,.8,700);SX.squeak(.1,.7,rv(1200,1700))},
  ball(c,k){SX.thud(0,.55);SX.wood(dn(7.75,c.fl-.42),.55,rv(420,560));SX.thud(dn(7.75,c.fl-.42),.55)},
  pixel(c,k){SX.t(0,.07,440*2**(PEN[k%8]/12)*1.5,.2,{type:'square',lp:6000});SX.t(.07,.09,440*2**(PEN[k%8]/12)*2,.18,{type:'square',lp:6000})},
- tet(){for(const t of[0,rv(.05,.09)]){SX.n(t,.03,3000,.75);SX.n(t,.1,1200,.62,{q:.6})}SX.gr(.06,4,.2,4200,.3)},
- farm(c,k){if(k%2)return;for(const n of[0,1,2,3])SX.wood(n*.37,.7*.8**n,rv(560,680))},
+ tet(){SX.n(0,.03,3000,.75);SX.n(0,.1,1200,.62,{q:.6})},
+ farm(c,k){SX.wood(0,.7*.9**k,rv(560,680))},
  bird(c,k){SX.flap(.05,.7,6,.085);if(k%2===0)SX.vox(.12,[[0,2600],[.05,3700],[.1,2900]],.14,{type:'sine'})},
  arctic(){SX.crack(0,.8);SX.clink(.01,.6,rv(2400,3300));SX.wsh(.1,.5,.4,1200,2600)},
  fast(){SX.splat(.07,.9)},
- viet(c,k){SX.clack(.18,.7,1100);SX.clack(.25,.5,1250);SX.clack(.3,.35,1350)},
+ viet(c,k){SX.clack(.1,.7,1100+80*k)},
  veg(){SX.pop(0,1,430);SX.gr(.02,6,.14,1600,.32)},
  dwarf(c,k){SX.pop(.28,.6,600);SX.chime(.36,.8,84+PEN[k%8])},
  sins(c,k){SX.poof(.03,.8);SX.chime(.24,.7,76+PEN[k%8])},
@@ -5914,7 +5915,7 @@ const BS={
  stamp(){SX.thud(0,.8);SX.flap(.38,.5,5,.08)},
  magic(c,k){SX.poof(.14,.9);SX.chime(.16,.6,88+PEN[k%8])},
  pirate(c,k){SX.crack(0,.9);SX.boom(0,.45);if(k%2===0)SX.coin(.08,.7)},
- xmas(){SX.jing(0);SX.jing(.13,.7);SX.jing(.26,.9)},
+ xmas(){SX.jing(0)},
  comic(c,k){if(k%2)return;SX.boom(0,.75);SX.clack(0,.6,900)},
  glass(){SX.clink(0,.8,rv(1800,2600));SX.smash(.02,.7)},
  neon(){SX.zap(0,.75)},
@@ -5922,8 +5923,7 @@ const BS={
  mush(c,k){SX.poof(.05,.8);SX.boing(.06,.4,rv(230,300))},
  key(){SX.clack(0,1,rv(1700,2200));SX.vox(.03,[[0,900],[.05,1500],[.1,1050],[.15,1400],[.24,1200]],.14)},
  slime(){SX.squish(0,.8);SX.splat(.2,.8)},
- /* four bursts however many blocks go, one clear of the next */
- paint(c,k){if(k)return;[1,.86,1.12,.78].forEach((q,j)=>{const t=.02+j*.085;SX.n(t,.11,1500*q,.62,{f2:380*q,q:.8});SX.t(t,.1,430*q,.42,{sl:.4,type:'triangle'})})},
+ paint(c,k){const q=[1,.86,1.12,.78][k%4];SX.n(.02,.11,1500*q,.62,{f2:380*q,q:.8});SX.t(.02,.1,430*q,.42,{sl:.4,type:'triangle'})},
  foil(c,k){if(k%2===0)SX.brr(.02,.8,rv(.8,1.1),rv(230,330))},
  dubai(){SX.crack(0,1);SX.crunch(.03,1)},
  squish(c,k){SX.squeak(0,.6,rv(700,900));SX.boing(.17,.75,rv(260,360))},
@@ -5937,7 +5937,7 @@ const BS={
  drama(c,k){SX.crack(.07,.7);if(k%2===0)SX.vox(.18,[[0,700],[.42,330]],.2,{tr:8});SX.thud(.52,.5)},
  retro(){SX.t(0,.24,2000,.24,{type:'square',sl:.05,lp:6000});SX.n(.2,.05,5000,.22)},
  paddle(){SX.wsh(.1,.5,.14);SX.wood(.24,1.1,1050);SX.clack(.24,.6,1500)},
- shoe(c,k){SX.pop(0,.5,500);if(k%2===0)for(const n of[0,1,2,3])SX.squeak(.12+n*.27,.55*.85**n,rv(1500,2100))},
+ shoe(c,k){SX.squeak(0,.55,rv(1500,2100))},
  cake(c,k){if(k%2===0)SX.smp(.05,'sq5',.45,rv(.8,.95))},
  spring(){SX.wsh(0,.7,.5,600,2000)},
  summer(c,k){SX.bub(0,.7,rv(500,800));SX.splash(rv(0,.04),.4)},
@@ -5948,17 +5948,17 @@ const BS={
  battery(){SX.zap(.04,1)},
  gym(c,k){SX.wsh(.2,.5,.25);SX.clank(.12+dn(4.5,Math.min(Math.max(.6,c.fl),2.5)),.9,rv(430,620))},
  glitch(c,k){const f=[784,622,698,523][k%4];SX.t(0,.13,f,.2,{type:'square',lp:5000});SX.t(0,.13,f*1.5,.1,{type:'square',lp:5000})},
- ninja(c,k){SX.poof(0,1);SX.wood(.15+Math.sqrt(2*Math.min(Math.max(.5,c.fl),1.6)/26),.9,rv(560,720));if(k%2===0)for(const n of[0,1,2,3])SX.n(.19+n*.06,.04,5200,.3*.8**n,{q:2})},
+ ninja(c,k){SX.poof(0,1);SX.wood(.15+Math.sqrt(2*Math.min(Math.max(.5,c.fl),1.6)/26),.9,rv(560,720))},
  evo(c,k){SX.vox(.1,[[0,500],[.45,1500+k*60]],.17,{type:'sine',tr:18});SX.chime(.52,.7,84+PEN[k%8])},
- cinema(){for(let i=0;i<3;i++)SX.pop(rv(.02,.34),rv(.5,.8),rv(800,1500))},
+ cinema(){SX.pop(.02,.8,rv(800,1500))},
  hero(c,k){SX.clack(0,.7,800);SX.boom(0,.5);SX.wsh(.14,.6,.4,700,2600)},
  kaiju(c,k){if(k%2)return;SX.boom(.08,1.1);SX.gr(.13,10,.35,1500,.4)},
  oldfilm(c,k){if(k%2===0)for(let n=0;n<6;n++)SX.n(n*.042,.012,2600,.42);SX.rip(.25,.7,.2)},
- bricks(c,k){const T=dn(6.75,Math.max(.5,c.fl),28);SX.clack(0,.6,rv(1700,2100));SX.clack(T,.9,rv(1300,1900));SX.clack(T+.2,.6,rv(1500,2100));SX.clack(T+.33,.35,rv(1700,2300))},
- cube(){SX.clack(0,.7,1300);SX.clack(.09,.6,1600);SX.crack(.19,.6);SX.gr(.2,5,.3,2000,.4)},
+ bricks(c,k){SX.clack(0,.9,rv(1300,2000))},
+ cube(){SX.clack(0,.7,1300);SX.crack(.03,.6)},
  mine(){SX.clank(.12,.75,rv(1300,1600));SX.crack(.14,.8);SX.gr(.17,7,.3,1300,.42)},
- dice(c,k){for(const n of[0,1,2,3])SX.clack(n*.36,.95*.72**n,rv(1500,2000))},
- gold(){SX.coin(0);SX.coin(rv(.1,.16),.8);SX.coin(rv(.22,.3),.6)},
+ dice(c,k){SX.clack(0,.95*.9**k,rv(1500,2000))},
+ gold(){SX.coin(0)},
  dongho(){SX.thud(.02,.9);SX.flap(.2,.6,4,.09)},
  chalk(c,k){SX.n(0,.085,k%2?1500:2100,.55,{q:.7,a:.02})},
  /* rubbed out: the colour on the way there, the lines on the way back */
@@ -5970,7 +5970,7 @@ const BS={
 };
 const BL={
  blue(){SX.n(0,.85,450,.5,{f2:1700,q:.5,a:.3});SX.splash(.35,.6)},
- stick(){SX.n(0,1.1,1900,.3,{f2:2600,q:.5,a:.15});for(let i=0;i<14;i++)SX.n(rv(.1,1.1),.02,rv(1500,2300),.3)},
+ stick(){SX.n(0,1.1,1900,.3,{f2:2600,q:.5,a:.15});for(let i=0;i<4;i++)SX.n(.1+i*.25,.02,rv(1500,2300),.3)},
  /* the blade swings, goes in, and the fruits open: all at .05, as the halves part */
  fruit(){const r=rv(.95,1.07);SX.smp(0,'swish',.75,1.15);SX.smp(.045,'chop',.6,1.05*r);SX.smp(.05,'sq3',.95,1.05*r);SX.smp(.2,'sq5',.32,1.35*r)},
  cake(){SX.smp(0,'swishs',.5,1.1)},
@@ -5982,14 +5982,22 @@ const BL={
  pirate(){SX.boom(0,1.1)},
  summer(){SX.n(0,.95,500,.5,{f2:1900,q:.5,a:.4});SX.splash(.5,.7)},
  micro(){SX.t(0,1.1,hz(91),.3);SX.t(0,.5,hz(103),.1);SX.n(0,.01,6000,.3)},
- toilet(){SX.n(0,.8,450,.6,{f2:1700,q:.7,a:.18});SX.n(.45,.75,1700,.55,{f2:330,q:1,a:.1});for(let i=0;i<5;i++)SX.bub(.35+i*.13,.6,rv(350,700))},
+ toilet(){SX.n(0,.8,450,.6,{f2:1700,q:.7,a:.18});SX.n(.45,.75,1700,.55,{f2:330,q:1,a:.1});for(let i=0;i<4;i++)SX.bub(.35+i*.13,.6,rv(350,700))},
  /* each of the flock says something as it goes over */
  sheep(){for(let i=0;i<4;i++){const f=rv(390,520);SX.vox(.12+i*.32,[[0,f],[.08,f*1.12],[.42,f*.92]],.42,{type:'sawtooth',F:[[0,900],[.1,1500],[.42,1000]],q:1.1,tr:9.5,a:.03});SX.boing(.05+i*.32,.3,300)}},
- bbq(){for(let w=-3.5;w<4;w++){const t=bqT(w);SX.n(t,.03,2600,.5);SX.squish(t,.5)}SX.sizz(0,1.1,1.2);SX.wsh(1,.6,.35)},
- trash(){const B=BIN;if(!B)return;const h=[...new Set(B.hit.map(t=>Math.round(t*25)/25))].sort((a,b)=>a-b).filter((t,i,a)=>i<9);h.forEach(t=>SX.clank(t,.6,rv(300,460)));const Z=Math.max(...B.hit)+.23;SX.clank(Z,1.2,340);SX.boom(Z,.7);SX.pop(Z+.34,.7,500)}
+ bbq(){for(let w=-3.5;w<4;w+=2.3){const t=bqT(w);SX.n(t,.03,2600,.5);SX.squish(t,.5)}SX.sizz(0,1.1,1.2);SX.wsh(1,.6,.35)},
+ trash(){const B=BIN;if(!B)return;const h=[...new Set(B.hit.map(t=>Math.round(t*25)/25))].sort((a,b)=>a-b),n=Math.min(4,h.length);for(let j=0,p=-1;j<n;j++){p=Math.max(h[n<2?0:Math.round(j*(h.length-1)/(n-1))],p+.085);SX.clank(p,.6,rv(300,460))};const Z=Math.max(...B.hit)+.23;SX.clank(Z,1.2,340);SX.boom(Z,.7);SX.pop(Z+.34,.7,500)}
 };
 /* how loud each world is played, so that all are about as loud */
-const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.95,black:1.1,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:.47,sand:3.89,ceramic:1.68,lantern:2,peach:.51,night:.4,coffee:2.83,lime:.77,sunset:5,zoo:.3,sea:1.84,dino:1.32,bug:5,fruit:1,donut:5,ice:1.98,sushi:1.93,boba:3.65,emoji:4,monster:3.68,robot:2.46,spooky:.61,gift:1.15,ball:2.2,pixel:.83,tet:1.56,farm:.93,bird:.97,arctic:1.06,fast:.73,viet:1.76,veg:.91,dwarf:.62,sins:.82,wonder:2.31,photo:2.44,music:0.9,clock:.54,stamp:1.31,magic:.87,pirate:1.37,xmas:1.65,comic:2.7,glass:.66,neon:1.78,origami:1.88,mush:.43,key:.48,slime:.76,foil:.62,dubai:1.18,squish:.3,plush:.53,blind:.88,app:1.06,disc:2.7,tarot:1.09,capy:.71,meow:.38,drama:.54,retro:.54,paddle:.64,shoe:.99,cake:1.7,spring:2.15,summer:.75,autumn:2.31,winter:1.34,roach:3.51,micro:.56,battery:1.36,gym:.72,glitch:.72,ninja:.52,evo:.4,cinema:.89,hero:1.94,kaiju:3.65,oldfilm:2.03,bricks:2.38,cube:1.3,mine:.74,dice:2.55,gold:.78,dongho:1.13,chalk:4.18,slash:1,sky:2.82,car:.57,space:.48,toilet:1.28,sheep:.83,bbq:1.08,trash:1.29,fill:2.12,cham:.6,think:.5,paint:1.5};
+const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.95,black:1.1,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:2.44,ceramic:1.3,lantern:2,peach:0.51,night:0.4,coffee:1.76,lime:0.77,sunset:5,zoo:0.3,sea:1.84,dino:1.15,bug:5,fruit:1,donut:5,ice:1.54,sushi:1.93,boba:2.46,emoji:1.51,monster:1.99,robot:1.89,spooky:0.61,gift:1.15,ball:2.2,pixel:0.83,tet:1.56,farm:0.93,bird:0.97,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.62,sins:0.82,wonder:2.31,photo:2.44,music:0.9,clock:0.54,stamp:1.31,magic:0.87,pirate:1.37,xmas:2.33,comic:2.7,glass:0.66,neon:1.78,origami:1.88,mush:0.82,key:0.48,slime:1.09,foil:0.62,dubai:1.18,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.09,capy:0.71,meow:0.38,drama:0.73,retro:0.54,paddle:0.64,shoe:0.99,cake:1.7,spring:2.15,summer:0.75,autumn:2.31,winter:1.34,roach:2.35,micro:0.56,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.4,cinema:0.89,hero:1.94,kaiju:2.31,oldfilm:2.03,bricks:2.38,cube:1.3,mine:0.74,dice:2.55,gold:1.18,dongho:1.13,chalk:3.79,slash:1,sky:2.82,car:0.57,space:0.48,toilet:1.28,sheep:0.83,bbq:1.08,trash:1.29,fill:2.12,cham:0.84,think:0.65,paint:1.5};
+/* a break is heard as four sounds, however many blocks and lines go: one after another, evenly, from the first block to the last, and never closer than BRG ms, or they run into one noise.
+   h: a block for each moment of the breaking. The music world plays its tune, a note for every block */
+const BRN=4,BRG=85;
+function brkFour(f,w,h){
+ h=[...h].sort((a,b)=>a.d-b.d);const P=PBD[w]??20,n=w==='music'?h.length:Math.min(BRN,h.length),t0=h[0].d*P,T=n<2||!P?0:w==='music'?(h[n-1].d*P-t0)/(n-1):Math.max(BRG,(h[h.length-1].d*P-t0)/(n-1));
+ for(let k=0;k<(P?n:1);k++){const c=h[n<2?0:Math.round(k*(h.length-1)/(n-1))];SXO=(t0+k*T)/1000;brkSnd(f,w,c,k)}
+ SXO=0;
+}
 const brkSnd=(f,w,...a)=>{if(!f)return;SX.g=BG[w]??1;f(...a);SX.g=1};
 
 /* ---------- background music (generated, off by default) ---------- */
@@ -7408,7 +7416,7 @@ also('glass',c=>{for(const q of[-1,1])c.S('lg'+c.i,{w:.56,d:60+c.j%3*40,t:760,f:
 /* each block is a note of a tune: three that everybody knows, one after another */
 const TUN=[[60,60,67,67,69,69,67,67,65,65,64,64,62,62,60,60],[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,62],[60,62,64,60,60,62,64,60,64,65,67,67,64,65,67,67]];let TUK=0;
 BS.music=c=>{const m=TUN[(TUK>>4)%3][TUK++%16],f=hz(m),i=c.i;if(i===0)SX.wood(0,.5,240);if(i===4)SX.vox(0,[[0,f*.94],[.06,f],[.5,f*1.02]],.34,{type:'triangle',tr:6});SX.t(0,.5,f,.3,{type:i===1?'sawtooth':i===3?'square':'triangle',lp:i===1||i===3?2600:9000});SX.t(0,.35,f*2,.14)};
-{const o=BS.clock;BS.clock=(c,k)=>{if(k===0){for(const f of[392,784,1176])SX.t(0,1.1,f,.2/(f/392),{type:'sine'});SX.clank(0,.3,392)}setTimeout(()=>{SX.g=BG.clock;o(c,k);SX.g=1},430)}}
+{const o=BS.clock;BS.clock=(c,k)=>{if(k===0){for(const f of[392,784,1176])SX.t(0,1.1,f,.2/(f/392),{type:'sine'});SX.clank(0,.3,392)}SXO+=.43;o(c,k);SXO-=.43}}
 voi('farm',(c,k)=>{if(k!==1)return;[()=>SX.vox(0,[[0,900],[.2,1250],[.6,560]],.3,{type:'sawtooth',F:[[0,1400],[.6,900]],tr:17}),()=>{for(const t of[0,.13,.26])bark(t,700,.09,.3)},()=>{for(const t of[0,.2])bark(t,390,.13,.4)},()=>SX.vox(0,[[0,170],[.2,210],[.7,150]],.5,{type:'sawtooth',F:[[0,400],[.3,1000],[.7,500]]}),
  ()=>SX.vox(0,[[0,430],[.45,390]],.4,{type:'sawtooth',F:[[0,900],[.1,1500],[.45,1000]],tr:9.5}),()=>{for(const t of[0,.18])SX.vox(t,[[0,240],[.05,330],[.14,210]],.42,{type:'sawtooth',F:[[0,600],[.14,1100]],tr:33})},()=>SX.vox(0,[[0,560],[.4,500]],.36,{type:'sawtooth',F:[[0,1100],[.4,1300]],tr:12})][c.i]()});
 /* TG4 */
@@ -8391,7 +8399,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
  const pk=!!(PBK&&!LT&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ);
  /* the picture worlds: every block breaks as its picture would (PB), the line and the frame join in (PL, PF) */
  const pw=picOn(ci);
- const wd=document.body.dataset.world,bs=pw&&BS[wd],bt=new Set,TH=thOn(ci)?thPc(thAll(),LASTD&&LASTD.size?LASTD:cells):-1;
+ const wd=document.body.dataset.world,bs=pw&&BS[wd],bt=new Map,TH=thOn(ci)?thPc(thAll(),LASTD&&LASTD.size?LASTD:cells):-1;
  if(pw){picLines.i=TH<0?ci:TH;picLines(rows,cols,br,cs,ox,oy);brkSnd(BL[wd],wd,{rows,cols})}else if(dk&&DBK===6)lineGlow(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy,rbw);else if(dk&&DBK>=7)lineOut(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy);else if(pk){if(PBK===3)lineFlash(rows,cols);else lineGlow(rows,cols,picGlow(),ox,oy)}else beams(rows,cols,()=>pal()[Math.random()*7|0]);
  /* any board wiped clean brings another world (the opening puzzle of a Classic game too), but not the first-time lesson,
     and not when a world was chosen in the row above the board */
@@ -8406,14 +8414,16 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc){
   const X=br.left+(x+.5)*cs,Y=br.top+(y+.5)*cs;
   if(pw){const w=wd,d=PBS[w]?v?N-1-y:x:v?Math.abs(y-oy):Math.abs(x-ox),m=(v?y:x)-3.5,o=(v?y-oy:x-ox)>0||(v?y-oy:x-ox)===0&&Math.random()<.5?1:-1;
    setTimeout(()=>{if(el)el.remove();const b={i:TH<0?ci:TH,dl:Math.round(d*(PBD[w]??20)),n,cb:S?S.combo:1,x,y,j,v,o,off:m,fl:N-y-.5,X,Y,S:(n,q)=>{if(!(q.e&&j%2&&(cells.size>16||LT)))SP(n,X,Y,cs,q)}};PB[w](b);
-    /* blocks that go at the same moment sound as one */
-    const q=Math.round(d*2);if(bs&&!bt.has(q)){bt.add(q);brkSnd(bs,w,b,bt.size-1)}},Math.round(d*(PBD[w]??20)));return}
+    },Math.round(d*(PBD[w]??20)));
+   /* who sounds: one block for each moment of the breaking (see brkFour) */
+   const q=Math.round(d*2);if(bs&&!bt.has(q))bt.set(q,{d,i:TH<0?ci:TH,n,cb:S?S.combo:1,x,y,j,v,o,off:m,fl:N-y-.5,X,Y});return}
   if(pk){const d=v?Math.abs(y-oy):Math.abs(x-ox),o2={cx:br.left+br.width/2,cy:br.top+br.height/2};setTimeout(()=>{if(el)(PBK===1?picGlass:PBK===2?picPix:picSnap)(el,ln,o2)},Math.round(d*(PBK===3?28:18)));return}
   if(dk){const d=v?Math.abs(y-oy):Math.abs(x-ox),cf=i=>Array.isArray(sc)?sc[i%sc.length]:sc;
    setTimeout(()=>{if(el)breakD(el,X,Y,cf,ln,{s:(v?y-oy:x-ox)>=0?1:-1,cx:br.left+br.width/2,cy:br.top+br.height/2,pc:cp[ci],rb:rbw})},DBK===2?Math.round(d*45):DBK===6||DBK===7?Math.round(d*18):DBK===8?Math.round(d*40):DBK===9?Math.round(d*14):DBK===4?0:Math.min(j,24)*11);return}
   setTimeout(()=>{if(el){if(sp)splitB(el);else el.classList.add('pop')}shards(X,Y,sc,sp?(k>=3?3:2):k>=3?6:4,ln)},Math.min(j,24)*11)});
  if(dk&&DBK===4){const cf=i=>{const s=cp[(ci+i)%7];return s};setTimeout(()=>{rows.forEach(y=>pullBurst(br.left+br.width/2,br.top+(y+.5)*cs,cf,{v:false,z:cs,r:[br.left,br.top+y*cs,br.width,cs]}));
   cols.forEach(x=>pullBurst(br.left+(x+.5)*cs,br.top+br.height/2,cf,{v:true,z:cs,r:[br.left+x*cs,br.top,cs,br.height]}))},380)}
+ if(bs&&bt.size)brkFour(bs,wd,bt.values());
  SND.clear(n,S.combo);if(S.combo>1)SND.combo(S.combo);
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
  /* the points and "Combo xN" wait until the blocks are gone: before that the pieces flying about would hide them. The sound and the lights come at once */
