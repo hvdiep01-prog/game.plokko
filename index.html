@@ -5898,7 +5898,6 @@ const BS={
  wood(c,k){SX.crack(0);SX.wood(.01,.8,rv(520,700))},
  ceramic(){SX.smash(0)},
  lantern(){SX.wsh(.05,.8,.5,500,1700)},
- peach(c,k){SX.squish(0,.7);SX.boing(.2,.7,rv(260,380))},
  night(c,k){SX.vox(rv(0,.1),[[0,2500-k*90],[.38,1000-k*40]],.13,{type:'sine'})},
  coffee(){SX.crack(0,.9);SX.squish(.05,.5)},
  lime(c,k){SX.pop(0,.9,1200);SX.sizz(.03,.9,.4)},
@@ -5997,7 +5996,10 @@ const BL={
  cake(){SX.smp(0,'swishs',.5,1.1)},
  /* the cut, a moment of nothing, then all comes apart */
  slash(){SX.smp(0,'swish',.6,1.05);SX.smp(0,'kn',.95,1.2);SX.ring(.09,.8);SX.smp(.37,'ks2',.55,1.1);SX.crack(.4,1.1);SX.thud(.72,1)},
- sky(){SX.zap(0,1);SX.boom(.05,1);SX.n(.2,.7,500,.4,{q:.5,a:.06});SX.wsh(.3,.5,.5)},
+ /* one breath of wind that swells and goes, far thunder under it, and a little rain */
+ sky(){SX.n(0,1.05,520,.34,{f2:1300,q:.6,a:.3,lin:1});SX.n(.05,.8,260,.3,{f2:170,q:.7,a:.2,lin:1});for(let i=0;i<7;i++)SX.bub(.22+i*.09+Math.random()*.05,.1,1100+Math.random()*900)},
+ /* jelly: one long wobble that dies down, and bubbles going up in it. No noise in it, which is what sounds like a slap */
+ peach(){const P=[];for(let i=0;i<=14;i++){const t=i*.055;P.push([t,300*(1+.34*Math.sin(i*1.571)*Math.exp(-t*2.6))*(1+t*.25)])}SX.vox(0,P,.3,{type:'triangle',a:.04});for(let i=0;i<4;i++)SX.bub(.06+i*.13,.32,420+i*130)},
  car(){SX.vox(0,[[0,210],[.12,330],[.3,280],[.8,560]],.5,{type:'sawtooth',F:[[0,900],[.8,1900]],q:.8,a:.04});for(const t of[0,.16])for(const f of[784,988])SX.t(t,.1,f,.13,{type:'square',lp:5000})},
  space(){SX.vox(0,[[0,1500],[.7,140]],.3,{type:'sine',tr:14});SX.n(0,.75,3200,.36,{f2:300,q:1.4,a:.1})},
  pirate(){SX.boom(0,1.1)},
@@ -6011,7 +6013,7 @@ const BL={
  trash(){const B=BIN;if(!B)return;const h=[...new Set(B.hit.map(t=>Math.round(t*25)/25))].sort((a,b)=>a-b),n=Math.min(4,h.length);for(let j=0,p=-1;j<n;j++){p=Math.max(h[n<2?0:Math.round(j*(h.length-1)/(n-1))],p+.085);SX.clank(p,.6,rv(300,460))};const Z=Math.max(...B.hit)+.23;SX.clank(Z,1.2,340);SX.boom(Z,.7);SX.pop(Z+.34,.7,500)}
 };
 /* how loud each world is played, so that all are about as loud */
-const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.9,black:1.1,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:0.62,ceramic:0.83,lantern:3,peach:0.51,night:0.46,coffee:1.22,lime:0.77,sunset:5,zoo:0.3,sea:1.2,dino:0.98,bug:4.17,fruit:0.83,donut:3.26,ice:1.07,sushi:1.93,boba:2.46,emoji:1.01,monster:1.15,robot:1.23,spooky:0.61,gift:1.01,ball:1.47,pixel:0.83,tet:1.28,farm:0.93,bird:1.46,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.86,sins:0.86,wonder:1.9,photo:1.82,music:0.61,clock:0.54,stamp:1.31,magic:0.87,pirate:0.91,xmas:2.33,comic:1.05,glass:0.66,neon:1.78,origami:2.36,mush:0.82,key:0.52,slime:0.94,foil:0.62,dubai:1.13,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.45,capy:0.71,meow:0.38,drama:0.89,retro:0.54,paddle:0.53,shoe:0.99,cake:1.7,spring:3.22,summer:0.75,autumn:2.31,winter:1.48,roach:1.1,micro:0.64,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.45,cinema:0.89,hero:1.29,kaiju:0.98,oldfilm:2.03,bricks:1.91,cube:1.3,mine:0.74,dice:1.92,gold:1.18,dongho:1.13,chalk:1.83,slash:0.93,sky:1.19,car:0.49,space:0.4,toilet:0.96,sheep:0.54,bbq:1.08,trash:0.93,fill:1.74,cham:0.84,think:0.65,paint:1.24};
+const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.9,black:1.1,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:0.62,ceramic:0.83,lantern:3,peach:0.26,night:0.46,coffee:1.22,lime:0.77,sunset:5,zoo:0.3,sea:1.2,dino:0.98,bug:4.17,fruit:0.83,donut:3.26,ice:1.07,sushi:1.93,boba:2.46,emoji:1.01,monster:1.15,robot:1.23,spooky:0.61,gift:1.01,ball:1.47,pixel:0.83,tet:1.28,farm:0.93,bird:1.46,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.86,sins:0.86,wonder:1.9,photo:1.82,music:0.61,clock:0.54,stamp:1.31,magic:0.87,pirate:0.91,xmas:2.33,comic:1.05,glass:0.66,neon:1.78,origami:2.36,mush:0.82,key:0.52,slime:0.94,foil:0.62,dubai:1.13,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.45,capy:0.71,meow:0.38,drama:0.89,retro:0.54,paddle:0.53,shoe:0.99,cake:1.7,spring:3.22,summer:0.75,autumn:2.31,winter:1.48,roach:1.1,micro:0.64,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.45,cinema:0.89,hero:1.29,kaiju:0.98,oldfilm:2.03,bricks:1.91,cube:1.3,mine:0.74,dice:1.92,gold:1.18,dongho:1.13,chalk:1.83,slash:0.93,sky:0.74,car:0.49,space:0.4,toilet:0.96,sheep:0.54,bbq:1.08,trash:0.93,fill:1.74,cham:0.84,think:0.65,paint:1.24};
 /* a break is heard as four sounds, however many blocks and lines go: one after another, evenly, from the first block to the last, and never closer than BRG ms, or they run into one noise.
    One makes way for the next: when that is heard, what is left of it goes down (duck).
    h: a block for each moment of the breaking. The music world plays its tune, a note for every block */
@@ -6929,12 +6931,13 @@ const PB={
  /* the lanterns are let go, and rise */
  lantern(c){const p=rnd(0,6),h=rnd(5,7),x=rnd(-.5,.5);c.S('b'+c.i,{t:380,f:k=>[0,0,0,1-k*k,1-k*k,1]});
   c.S('l'+c.i,{t:1500,f:(k,s)=>[x*k+Math.sin(p+s*3)*.2*cl1(k*3),-h*k**1.7,Math.sin(p+s*3+1)*.16*cl1(k*4),1.04-.14*k,1.04-.14*k,fdo(k,.84)]})},
- /* pressed flat, it splits into three jellies that hop off, still wobbling */
+ /* pressed flat, one jelly hops off, still wobbling: one to a block, or the line drowns in them */
  peach(c){c.S('b'+c.i,{t:330,f:k=>[0,0,0,1,1,1-k]});c.S('j'+c.i,{t:230,f:k=>{const q=Math.sin(k*2.6);return[0,.2*q,0,1+.24*q,1-.46*q,1]}});
-  for(const[x,y]of[[-1,1],[1,1],[.2*c.o,-1]]){const vx=x*rnd(1.5,3),vy=y<0?-rnd(7.5,9):-rnd(4.5,6),p=rnd(0,6);c.S('m'+c.i,{w:1.15,d:200,t:1100,f:(k,s)=>{const[X,Y]=thr(vx,vy,20,0,s),q=.2*Math.sin(p+s*24)*(1-k*.5);return[x*.2+X,y*.14+Y,vx*.12*k,1+q,1-q,fdo(k,.86)]}})}},
+  {const x=c.j%2?1:-1,y=c.j%3?1:-1,vx=x*rnd(1.2,2.6),vy=y<0?-rnd(7.5,9):-rnd(4.5,6),p=rnd(0,6);c.S('m'+c.i,{w:1.25,d:200,t:1100,f:(k,s)=>{const[X,Y]=thr(vx,vy,20,0,s),q=.2*Math.sin(p+s*24)*(1-k*.5);return[x*.2+X,y*.14+Y,vx*.12*k,1+q,1-q,fdo(k,.86)]}})}},
  /* lightning strikes, and the clouds part */
  sky(c){c.S('h'+c.i,{t:230,f:k=>[0,0,0,1,1,Math.floor(k*7)%2?.55:1]});c.S('bolt',{w:.82,t:300,f:k=>[0,-.55,0,c.j%2?1:-1,1,Math.floor(k*8)%3===1?.2:1]});
-  for(const q of[-1,1]){const x=q*rnd(1.1,2.2),h=rnd(.2,.8);c.S('cla',{e:q>0,w:.95,d:200,t:980,f:k=>{const e=1-(1-k)**2,z=.4+.7*swl(k*4);return[q*.14+x*e,-.05-h*e,0,z*q,z,fdo(k,.5)]}})}
+  /* four clouds to a line, two of them at the feet of the rainbow */
+  const u=c.v?c.y:c.x;if([0,2,5,7].includes(u)){const q=u<4?1:-1,e=u%7===0,x=q*(e?.55:rnd(.1,.4)),h=e?.06:rnd(.25,.5);c.S('cla',{w:1.05,d:200,t:980,f:k=>{const e=1-(1-k)**2,z=.4+.7*swl(k*4);return[q*.14+x*e,-.05-h*e,0,z*q,z,fdo(k,.5)]}})}
   if(c.j%2===0)c.S('i'+c.i,{e:1,d:200,t:950,f:(k,s)=>{const[x,y]=thr(c.o*.7,-5.5,15,0,s);return[x,y,Math.sin(s*9)*.2,.92,.92,fdo(k,.8)]}});
   for(const x of[-.25,.25])c.S('rn',{e:1,d:160+rnd(0,120),t:700,f:(k,s)=>[x-.5*k,3*s+8*s*s,.15,1,1,fdo(k,.7)]})},
  /* with the thread gone the pad flutters down like a handkerchief, its button and a tuft of wool come out */
