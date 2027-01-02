@@ -401,6 +401,8 @@ i.rec{position:absolute;right:-8px;top:15px;height:40px;pointer-events:none}
 .swb[aria-expanded=true]{background:var(--acc);color:#1a1030}
 .slot.dragging .swb{visibility:hidden}
 #swp{position:absolute;z-index:6;left:0;right:0;top:calc(100% - 1px);height:52px;padding:0 9px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(var(--pn1),var(--pn2));background-color:var(--fre);box-shadow:0 0 0 2.500px var(--pnb),3px 6px 0 1px #0000004d;touch-action:manipulation}
+/* two rows of seven, where each colour has two pictures */
+#swp.two{top:calc(100% - 9px);height:auto;padding:6px 9px;display:grid;grid-template-columns:repeat(7,36px) auto;gap:7px 0;justify-content:space-between}#swp.two .swa{grid-area:1/8/3/9;align-self:stretch;height:auto;flex-direction:column;justify-content:center}
 #swp::before{content:'';position:absolute;left:calc(var(--x) - 9px);top:-11px;border:9px solid #0000;border-top:0;border-bottom:9px solid var(--pnb)}
 .swk{width:36px;height:36px;flex:none;padding:0;border-radius:4px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .swk .b{pointer-events:none}
@@ -1471,9 +1473,17 @@ D.sea={A:16,L:12,Ti:1200,Tl:1100,k(i,t,u){const y=lp(51,6.5,1-(1-t)**1.6),v=(t<1
   ()=>tb('#8a5a2c',3)+rr(4,'#8a5a2c')+rr(6,'#b6f06a',5)+rr(8,'#7fd13a',5)+sun(16,9.5,15,'#aeea62',1.9)+rot(12,(j,a)=>g(`rotate(${a+15} 24 24)`,e(24,13.8,1.25,2,'#2a1a10')))+c(24,24,7,'#f8ffdf',st('#c8f08a',1.6)),
   ()=>tb('#4a78ee',3)+[[15.5,16.5],[33,15.5],[24.5,32]].map(([x,y])=>c(x,y,10.8,'#3357c8',st('#142a72',1.9))+p(`M${x-7} ${y+1}a7.5 7.5 0 0 1 5-7`,'none','stroke="#a8c4ff" stroke-width="2.4" stroke-linecap="round"')+star(x+1,y+.8,4.6,'#142a72','',.5,6)+c(x+1,y+.8,1.5,'#5f86f0')).join('')+p('M38 27C44 27 44 35 40 39C35 38 34 30 38 27Z','#5fce4a',st('#1f5a14',1.5)),
   ()=>tb('#ff3f92',3)+rr(4,'#ff3f92')+mr(p('M4 11L10 14L4 18ZM4 30L10 33L4 37Z','#a4ec5a')+p('M11 4L14 10L18 4Z','#a4ec5a'))+rr(8,W,7,st('#ffa8cf',2))+[[15,16],[22,14],[30,15.5],[34,21],[27,21],[19.5,21.5],[14,25],[23.5,27],[31,27.5],[17.5,31.5],[26,33.5],[33,34],[20,35.5]].map(([x,y],j)=>e(x,y,1.5,1.9,'#241626',`transform="rotate(${j*37} ${x} ${y})"`)).join(''),
-  ()=>tb('#7a2d86',3)+rr(4,'#7a2d86')+rr(7.5,'#c93f77',8)+rot(6,(j,a)=>g(`rotate(${a} 24 24)`,p('M24 22.5C18.5 19 18.5 11 24 10.5S29.5 19 24 22.5Z',W,st('#e2b8d4',1.5))+l('M22 17q0-3 1.5-4','#f6dcec',1.4)))+c(24,24,1.8,'#e2b8d4')];
- const juice=['#ff4a58','#ffa62e','#ffd63a','#9be04a','#5a7cf0','#ff7ab8','#d95a9a'];
- D.fruit={A:14,L:9,Ti:630,Tl:900,d:135,v:'l',k(i,t,u,v){const X=v?dia:z=>z,T=t*14,x=-24+16*T,xs=Math.min(50,x+13),o=t<1?lp(0,2,eo(sg(T,8,13))):2,j=juice[i],half=(id,d,y,z)=>`<defs><clipPath id="${id}"><rect x="0" y="${y}" width="48" height="24"/></clipPath></defs>`+g(`translate(0 ${f1(d)})`,`<g clip-path="url(#${id})">${z}</g>`),S=X(slice[i]());
+  ()=>tb('#7a2d86',3)+rr(4,'#7a2d86')+rr(7.5,'#c93f77',8)+rot(6,(j,a)=>g(`rotate(${a} 24 24)`,p('M24 22.5C18.5 19 18.5 11 24 10.5S29.5 19 24 22.5Z',W,st('#e2b8d4',1.5))+l('M22 17q0-3 1.5-4','#f6dcec',1.4)))+c(24,24,1.8,'#e2b8d4'),
+  /* the second fruit of each colour (PXA vr): strawberry, papaya, star fruit, avocado, grapes, cherries, bananas */
+  ()=>tb('#ffb3cb',3)+p('M24 43C14 39 6.500 28 8 19C9.500 12 17 10.500 24 14C31 10.500 38.500 12 40 19C41.500 28 34 39 24 43Z','#f5243f',st('#6e0618',2))+p('M11 25C10.500 20 12 17 15.500 16','none','stroke="#ff9aa8" stroke-width="2.6" stroke-linecap="round"')+[[18,21,8],[30,21,-8],[24,24.5,0],[15.5,28,12],[32.5,28,-12],[20,31.5,6],[28,31.5,-6],[24,37.5,0]].map(([x,y,a])=>e(x,y,1.3,2,'#ffe26a',`transform="rotate(${a} ${x} ${y})"`)).join('')+p('M24 16C20 20.500 15.500 20 12 17C15 15.500 15.500 13 14.500 10C18 10 20.500 10.500 22 12L23 6H26.500L26 12C28 10.500 30.500 10 33.500 10C32.500 13 33 15.500 36 17C32.500 20 28 20.500 24 16Z','#3fb83f',st('#0f4a1c',1.8)),
+  ()=>tb('#7fb52c',3)+rr(4,'#7fb52c')+rr(6,'#ffe07a',7)+rr(8,'#ff8430',6)+p('M11.500 30V17Q11.500 11.500 17 11.500H27','none','stroke="#ffc08a" stroke-width="2.4" stroke-linecap="round"')+p('M24 11.500C30 11.500 33 19 33 26C33 33 29 37.500 24 37.500S15 33 15 26C15 19 18 11.500 24 11.500Z','#ffc46a',st('#c24a0a',1.8))+[[24,16.5],[20.5,21],[27.5,21],[24,25],[19.3,27],[28.700,27],[21.5,32],[26.700,32]].map(([x,y])=>c(x,y,2.35,'#2a1a22')+c(x-.8,y-.8,.75,W)).join(''),
+  ()=>tb('#129c9c',3)+star(24,25,19.5,'#ffe23a',st('#7a5200',2.2),.5)+star(24,25,14.2,'#fff39a','',.48)+rot(5,(j,a)=>g(`rotate(${a} 24 25)`,l('M24 23.500V12','#d9a410',1.7)+e(24,18.500,1.5,2.5,'#6a3a10')+e(23.600,17.800,.5,.9,W)))+c(24,25,2.1,'#d9a410'),
+  ()=>tb('#2c6e2e',3)+rr(4,'#2c6e2e')+rr(6,'#9ed23e',8)+rr(8.600,'#f6f7a8',7)+p('M12 29V18Q12 12 18 12H24','none',`stroke="${W}" stroke-width="2.4" stroke-linecap="round"`)+c(24.500,26,10.2,'#9a5424',st('#4a220a',2))+p('M18 25C18.500 21 21 19 24 18.700','none','stroke="#e6a86a" stroke-width="2.6" stroke-linecap="round"')+c(19,29,1.2,'#e6a86a'),
+  ()=>tb('#d3ef6e',3)+l('M24 13V5','#7a4a1a',5)+l('M24 13V5.500','#b87a3a',2.2)+p('M25 11C27 5 34 4 40 6.500C39 13 32 16 25 11Z','#43b83e',st('#12501c',1.7))+l('M28 10.500Q32 8.500 36 8',"#b6f08a",1.6)+[[13,17.5],[24,16.5],[35,18.5],[18.5,26],[29.5,26],[24,35.5]].map(([x,y])=>c(x,y,6.700,'#8f3fe0',st('#37106e',1.9))+p(`M${x-3.800} ${y}a4 4 0 0 1 3-3.500`,'none','stroke="#e6c8ff" stroke-width="2" stroke-linecap="round"')).join(''),
+  ()=>tb('#fff0c4',3)+l('M14.500 27C15 18 21 10 30 7M33.500 29C34 20 33 13 30 7','#2f7a24',2.8)+p('M30 7.500C23 3.500 14 4.500 8.500 10C14 16 24 15 30 7.500Z','#4cc244',st('#12501c',1.8))+l('M13.500 10Q20 10.500 25.500 8.500','#c2f59a',1.6)+[[14.8,32.5],[33.5,34]].map(([x,y])=>c(x,y,9.300,'#e3142f',st('#5c0514',2))+p(`M${x-5.500} ${y}a5.700 5.700 0 0 1 4-5`,'none','stroke="#ffb0b8" stroke-width="2.6" stroke-linecap="round"')+l(`M${x-1.500} ${y-7.300}q1.700 1.300 3.400 0`,'#5c0514',1.7)).join(''),
+  ()=>tb('#a070ff',3)+p('M31 7L36 5.500L37.500 11C43 22 37 37 22 41.500C16 43 10 42 7.500 38.500L9.500 35C22 34.500 31 25 32 13Z','#ffdb2e',st('#6a4200',2))+p('M31 7L36 5.500L37.300 10.500L32 12.500Z','#8a5a1a',st('#4a2c06',1.6))+p('M7.500 38.500L9.500 35L12.500 35.500L11 41.200Z','#8a5a1a',st('#4a2c06',1.4))+l('M35 15C37 25 30 35 16 38.500','#c98a00',1.8)+p('M28.500 6.500L31 7C29 17 21 25.500 9 27.500L6.500 24.500C17 21 24 14.500 25.500 8Z','#ffe96a',st('#6a4200',1.9))+l('M26.500 13C23.500 18.500 17.500 23 12 24.600',W,1.9)];
+ const juice=['#ff4a58','#ffa62e','#ffd63a','#9be04a','#5a7cf0','#ff7ab8','#d95a9a','#ff5468','#ff9440','#ffe14a','#c6e65a','#a45cf0','#e8304a','#fff0a0'];
+ D.fruit={vr:1,A:14,L:9,Ti:630,Tl:900,d:135,v:'l',k(i,t,u,v){const X=v?dia:z=>z,T=t*14,x=-24+16*T,xs=Math.min(50,x+13),o=t<1?lp(0,2,eo(sg(T,8,13))):2,j=juice[i],half=(id,d,y,z)=>`<defs><clipPath id="${id}"><rect x="0" y="${y}" width="48" height="24"/></clipPath></defs>`+g(`translate(0 ${f1(d)})`,`<g clip-path="url(#${id})">${z}</g>`),S=X(slice[i]());
    const wave=l('M0 24H48',dk(j,.6),1.8);
    let z=o?r(0,20,48,8,dk(j,.35))+half('ha',-o,0,S)+half('hb',o,24,S)+g(`translate(0 ${f1(-o)})`,wave)+g(`translate(0 ${f1(o)})`,wave):S+(xs>0?l(`M-2 24H${f1(xs)}`,K,3.4)+l(`M-2 24H${f1(xs)}`,W,1.4):'');
    if(x<100)z+=g(`translate(${f1(x)} 0)`,p('M15 24.5H-14V15.5H-2C6 15.5 12 19 15 24.5Z','#f4f8fd',st('#2a3a52',1.8))+l('M-11 18.5H-1','#b9c8da',1.8)+r(-38,14.5,24,8.5,'#8a4a26',`rx="3" ${st('#3a1a08',1.8)}`)+c(-32,18.8,1.3,'#ffd84a')+c(-21,18.8,1.3,'#ffd84a'));
@@ -5900,6 +5910,14 @@ const SX={
  poof(at,v=1){SX.n(at,.24,1700,.44*v,{f2:520,q:.5,a:.012})},
  wsh(at,v=1,d=.28,f=700,f2=3200){SX.n(at,d,f,.36*v,{f2,q:.9,a:d*.4})},
  flap(at,v=1,n=4,g=.07){for(let i=0;i<n;i++)SX.n(at+i*g,.05,1000,.42*v,{q:.7,a:.012,f2:600})},
+ /* wings that take off: one breath of air that swells and sinks with every beat, softly, without a hard start; they beat faster and get fainter as they fly away.
+    r, r2: beats a second, first and last; f: how bright a beat is at its strongest; d: how long */
+ wings(at,v=1,{r=13,r2=19,f=1100,d=1.15}={}){
+  if(!AC||!SET.sfx)return;v*=.5*SX.g;if(HIT)HIT.push([SXO+at,v*.5]);
+  try{const t=AC.currentTime+SXO+at,n=Math.round(d*250),G=new Float32Array(n),F=new Float32Array(n);let p=0;
+   for(let i=0;i<n;i++){const k=i/(n-1),b=Math.sin(Math.PI*(p%1))**2.5,w=Math.floor(p)%2?.6:1;G[i]=v*(.05+.95*b*w)*Math.min(1,k*9)*(1-k)**1.5;F[i]=f*(.4+.6*b*w)*(1+.25*k);p+=(r+(r2-r)*k)/250}
+   G[n-1]=0;const s=AC.createBufferSource(),q=AC.createBiquadFilter(),h=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;s.loop=true;q.type='lowpass';q.Q.value=.4;h.type='highpass';h.frequency.value=180;
+   g.gain.setValueAtTime(0,t);g.gain.setValueCurveAtTime(G,t,d);q.frequency.setValueCurveAtTime(F,t,d);s.connect(q);q.connect(h);h.connect(g);g.connect(OUT);s.start(t,Math.random()*.2);s.stop(t+d+.05)}catch(e){}},
  rip(at,v=1,d=.2){SX.gr(at,12,d,3400,.42*v,{q:1});SX.n(at,d,2600,.24*v,{f2:5200,q:.8})},
  sizz(at,v=1,d=.5){SX.gr(at,Math.round(d*36),d,6000,.2*v,{q:.7});SX.n(at,d,5600,.12*v,{ft:'highpass',a:.04})},
  zap(at,v=1){SX.t(at,.15,2400,.2*v,{type:'sawtooth',sl:.12,lp:6000});SX.gr(at,6,.15,5200,.4*v)},
@@ -6051,7 +6069,7 @@ const BL={
  trash(){const B=BIN;if(!B)return;const h=[...new Set(B.hit.map(t=>Math.round(t*25)/25))].sort((a,b)=>a-b),n=Math.min(4,h.length);for(let j=0,p=-1;j<n;j++){p=Math.max(h[n<2?0:Math.round(j*(h.length-1)/(n-1))],p+.085);SX.clank(p,.6,rv(300,460))};const Z=Math.max(...B.hit)+.23;SX.clank(Z,1.2,340);SX.boom(Z,.7);SX.pop(Z+.34,.7,500)}
 };
 /* how loud each world is played, so that all are about as loud */
-const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.9,black:0.68,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:0.62,ceramic:0.83,lantern:3,peach:0.45,night:0.46,coffee:1.22,lime:0.77,sunset:5,zoo:0.6,sea:1.2,dino:0.98,bug:4.17,fruit:0.83,donut:3.26,ice:1.07,sushi:1.93,boba:2.46,emoji:1.01,monster:1.15,robot:1.23,spooky:0.61,gift:1.01,ball:1.47,pixel:0.83,tet:1.28,farm:0.93,bird:1.46,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.86,sins:0.86,wonder:1.9,photo:1.82,music:0.61,clock:0.54,stamp:1.31,magic:0.87,pirate:0.91,xmas:2.33,comic:1.05,glass:0.66,neon:1.78,origami:2.36,mush:0.82,key:0.52,slime:0.94,foil:0.62,dubai:1.13,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.45,capy:0.71,meow:0.38,drama:0.89,retro:0.54,paddle:0.53,shoe:0.99,cake:1.7,spring:3.22,summer:0.75,autumn:2.31,winter:1.48,roach:1.1,micro:0.64,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.45,cinema:0.89,hero:1.29,kaiju:0.98,oldfilm:2.03,bricks:1.91,cube:1.3,mine:0.74,dice:1.92,gold:1.18,dongho:1.13,chalk:1.83,slash:0.93,sky:0.55,car:0.49,space:0.4,toilet:0.96,sheep:0.54,bbq:1.08,trash:0.93,fill:1.74,cham:0.84,think:0.65,paint:1.24};
+const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.9,black:0.68,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:0.62,ceramic:0.83,lantern:3,peach:0.45,night:0.46,coffee:1.22,lime:0.77,sunset:5,zoo:0.6,sea:1.2,dino:0.98,bug:1,fruit:0.83,donut:3.26,ice:1.07,sushi:1.93,boba:2.46,emoji:1.01,monster:1.15,robot:1.23,spooky:0.61,gift:1.01,ball:1.47,pixel:0.83,tet:1.28,farm:0.93,bird:1.46,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.86,sins:0.86,wonder:1.9,photo:1.82,music:0.61,clock:0.54,stamp:1.31,magic:0.87,pirate:0.91,xmas:2.33,comic:1.05,glass:0.66,neon:1.78,origami:2.36,mush:0.82,key:0.52,slime:0.94,foil:0.62,dubai:1.13,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.45,capy:0.71,meow:0.38,drama:0.89,retro:0.54,paddle:0.53,shoe:0.99,cake:1.7,spring:3.22,summer:0.75,autumn:2.31,winter:1.48,roach:1.1,micro:0.64,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.45,cinema:0.89,hero:1.29,kaiju:0.98,oldfilm:2.03,bricks:1.91,cube:1.3,mine:0.74,dice:1.92,gold:1.18,dongho:1.13,chalk:1.83,slash:0.93,sky:0.55,car:0.49,space:0.4,toilet:0.96,sheep:0.54,bbq:1.08,trash:0.93,fill:1.74,cham:0.84,think:0.65,paint:1.24};
 /* a break is heard as four sounds, however many blocks and lines go: one after another, evenly, from the first block to the last, and never closer than BRG ms, or they run into one noise.
    One makes way for the next: when that is heard, what is left of it goes down (duck).
    h: a block for each moment of the breaking. The music world plays its tune, a note for every block */
@@ -6542,18 +6560,22 @@ function tick(){
 /* a world whose blocks have a picture change and a breaking of their own */
 const wPic=()=>{const w=worldNow();return!!w&&!TOUR[w-1].pl};
 const svgW=(w,h,x,k=1)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(w*k)}" height="${Math.ceil(h*k)}" viewBox="0 0 ${w} ${h}">${x}</svg>`);
+/* PXA vr (the fruit): two drawings for each colour, i and i+7. Which one a piece shows goes with it (p.v, 0 or 1) and stays on the cells it lands on (S.va); the game itself goes by the colour alone.
+   vl: the number of the drawing; vCl: its class; vAll: the drawings on the board (blocks there before: those of one colour that touch are alike) */
+const vrOn=c=>wPic()&&!!PXA[PSET].vr&&!(pkOn()&&PICS[c]),vOf=p=>p.v??=Math.random()*2|0,vl=(c,v)=>v&&vrOn(c)?c+7:c,vCl=(c,v)=>v&&vrOn(c)?' v2':'';
+function vAll(){if(!S.va||S.va.length!==N*N){S.va=Array.from({length:N*N},()=>Math.random()*2|0);thJoin(S.va)}return S.va}
 const tileU=(id,i,h=0,s=0)=>`url("${svgW(48,48,PXA[id].t(i,h,0,s),4)}")`;
 let PSET='',PSK='',PSI={},SPQ=[];
 function picSet(id){
  if(id&&PSET!==id){PSET=id;jDrop();const D=PXA[id];let e=$('pwcss');if(!e){e=document.createElement('style');e.id='pwcss';document.head.appendChild(e)}
-  e.textContent=`body{${[0,1,2,3,4,5,6].map(i=>`--t${i}:${tileU(id,i)}`+(D.k||D.pl?'':`;--h${i}:${tileU(id,i,1)}`)).join(';')}${D.ck?`;--ck:url("${svgW(...D.ck,4)}")`:''}${D.hole?`;--ho:url("${svgW(...D.s.hole,4)}")`:''}}`+(D.k?pvCss(D):'')+(D.fr?lvCss(D)+topCss(D,id)+skCss(D,id)+thCss(D,id)+mwCss(D):'')+(D.s2?`body{${[0,1,2,3,4,5,6].map(i=>`--a${i}:${tileU(id,i,0,1)};--b${i}:${tileU(id,i,0,2)}`).join(';')}}`+[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #tray .b.c${i}:not(.j){--t:var(--a${i})}body[data-wk=p] #float .b.c${i}:not(.j),body[data-wk=p] #board .b.ghost.c${i}:not(.j){--t:var(--b${i})}`).join(''):'')}
+  e.textContent=`body{${[0,1,2,3,4,5,6].map(i=>`--t${i}:${tileU(id,i)}`+(D.k||D.pl?'':`;--h${i}:${tileU(id,i,1)}`)).join(';')}${D.ck?`;--ck:url("${svgW(...D.ck,4)}")`:''}${D.hole?`;--ho:url("${svgW(...D.s.hole,4)}")`:''}}`+(D.vr?`body{${[7,8,9,10,11,12,13].map(i=>`--t${i}:${tileU(id,i)}`).join(';')}}`+[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] .b.v2.c${i}{--t:var(--t${i+7})}`).join(''):'')+(D.k?pvCss(D):'')+(D.fr?lvCss(D)+topCss(D,id)+skCss(D,id)+thCss(D,id)+mwCss(D):'')+(D.s2?`body{${[0,1,2,3,4,5,6].map(i=>`--a${i}:${tileU(id,i,0,1)};--b${i}:${tileU(id,i,0,2)}`).join(';')}}`+[0,1,2,3,4,5,6].map(i=>`body[data-wk=p] #tray .b.c${i}:not(.j){--t:var(--a${i})}body[data-wk=p] #float .b.c${i}:not(.j),body[data-wk=p] #board .b.ghost.c${i}:not(.j){--t:var(--b${i})}`).join(''):'')}
  const pk=id?id+'|'+Math.round(48*SC*100)+'|'+cvD()+'|'+SET.lang:'';if(pk===PSK)return;const was=PSK;PSK=pk;SPQ=[];pvDrop();
  if(!pk){PSI={};lvGo();if(was)cvFit();return}
  cvFit();
  /* px: canvas pixels to one of the drawing's units; the pieces swell a little while they move, so they are drawn larger than they lie */
  const M={},px=SC*cvD()*1.3,add=(n,[w,h,x,k=1])=>{const o=M[n]={w,h,c:null},q=px*k,im=new Image();
   im.onload=()=>{const c=document.createElement('canvas');c.width=Math.ceil(w*q);c.height=Math.ceil(h*q);c.getContext('2d').drawImage(im,0,0,c.width,c.height);o.c=c};im.src=svgW(w,h,x,q)};
- for(let i=0;i<7;i++){add('t'+i,[48,48,PXA[id].t(i,0)]);if(PXA[id].k)add('h'+i,[48,48,PXA[id].k(i,1,0,0)])}
+ for(let i=0;i<(PXA[id].vr?14:7);i++){add('t'+i,[48,48,PXA[id].t(i,0)]);if(PXA[id].k)add('h'+i,[48,48,PXA[id].k(i,1,0,0)])}
  Object.entries(PXA[id].s).forEach(([n,v])=>add(n in M?'_'+n:n,typeof v==='function'?v():v));PSI=M;pvTray();lvGo();
 }
 /* ---------- the changing picture of a line about to go (PXA k) ----------
@@ -6568,10 +6590,10 @@ function pvCss({A,L,Ti,Tl,d=0}){
   `body[data-wk=p] #board .b.pv,body[data-wk=p] #float .b.pv{background:var(--s,none) ${at(A)}/${(n+1)*100}% 100% no-repeat,var(--x,var(--t)) center/100% 100% no-repeat;animation:pva ${Ti}ms steps(${A}) ${w} both,pvl ${Tl}ms steps(${L}) calc(${Ti}ms + ${w}) infinite}`;
 }
 function pvDrop(){Object.entries(PVS).forEach(([n,u])=>{if(u)URL.revokeObjectURL(u);[$('board'),$('float')].forEach(e=>{e.style.removeProperty('--p'+n);e.style.removeProperty('--q'+n)})});PVS={};PVQ=[]}
-function pvTray(){if(S&&S.tray)S.tray.forEach(p=>{if(p){pvAsk(p.c);if(PSK)jWarm(p.c)}});lvAsk()}
+function pvTray(){if(S&&S.tray)S.tray.forEach(p=>{if(p){pvAsk(p.c,false,vOf(p));if(PSK)jWarm(p.c)}});lvAsk()}
 /* the strips of colour c are wanted, first: before all others */
-function pvAsk(c,first){
- const D=pvD();if(!D)return;if(D.th&&thOn(c))return lvAsk();
+function pvAsk(c,first,va=0){
+ const D=pvD();if(!D)return;if(D.th&&thOn(c))return lvAsk();c=vl(c,va);
  for(const v of D.v==='l'?[0,2]:D.v==='m'?[1,-1,2,-2]:D.v==='p'?[0,1,-1,2,-2]:[0]){const n=c+'_'+v;if(!(n in PVS)){PVS[n]='';PVQ.push([n,c,v])}}
  if(first)PVQ=[...PVQ.filter(q=>q[1]===c),...PVQ.filter(q=>q[1]!==c)];
  pvGo();
@@ -7496,7 +7518,10 @@ also('tet',c=>{if(c.j%4===1)c.S('wish',{z1:1,w:1.05,d:380,t:1400,f:(k,s)=>{const
 line('flower',L=>{if(L.m<2)L.S('bee',{z1:1,w:.95,d:160,t:2000,f:(k,s)=>{const[x,y]=al(L,-5+5*s,.35+Math.sin(s*7)*.5);return[x,y,Math.cos(s*7)*.25,1,1+.05*Math.sin(s*70),1]}})});
 /* ---------- their voices ---------- */
 const voi=(id,f)=>{const o=BS[id];BS[id]=(c,k)=>{if(o)o(c,k);BRV?BRV.push(()=>f(c,k)):f(c,k)}},bark=(t,f,d=.13,v=.4)=>SX.vox(t,[[0,f],[d*.3,f*1.5],[d,f*.75]],v,{type:'sawtooth',F:[[0,700],[d*.4,1500],[d,600]],q:1.3});
-BS.bug=(c,k)=>{if(c.i===1){if(k%2===0)SX.vox(0,[[0,210],[.3,250],[.7,190]],.11,{type:'sawtooth',F:[[0,900],[.7,1400]],tr:38})}else if(c.i===4)SX.squish(0,.25);else if(c.i===5){SX.brr(.02,.3,.5,160)}else if(c.i===6)SX.chime(0,.2,88+PEN[k%8]);else SX.flap(0,.6,c.i===2?8:6,c.i===2?.09:.05)};
+/* one take-off for the whole line, not a clap for every block: a few pairs of wings, each at its own pace. The bee hums softly with it, the firefly rings once */
+BS.bug=(c,k)=>{if(k)return;const[r,r2,f]=[[17,24,1250],[24,32,1300],[10,14,950],[12,17,1050],[11,15,950],[18,25,1150],[16,22,1250]][c.i];
+ SX.wings(0,c.i===1?.7:1,{r,r2,f});SX.wings(.09,.6,{r:r*1.17,r2:r2*1.12,f:f*1.2,d:1});if(c.n>1)SX.wings(.17,.5,{r:r*.88,r2,f:f*.9});
+ if(c.i===1)SX.vox(0,[[0,205],[.35,245],[.9,190]],.07,{type:'triangle',tr:27,a:.12});else if(c.i===6)SX.chime(.05,.5,88)};
 /* each car has its own horn */
 const HRN=[[[660,880],.24,2],[[220,277],.34,1],[[784,988],.1,2],[[1568,1976],.07,3],[[523,659],.08,2],[[740,1040],.2,2],[[1047,1319,1568],.12,1]];
 {const o=BL.car;BL.car=L=>{o(L);const i=picLines.i||0,[F,d,n]=HRN[i];for(let m=0;m<n;m++)(i===0||i===5?[F[m%2]]:i===6?[F[0]]:F).forEach((f,q)=>SX.t(.22+m*d*1.35,d,f,i===3?.1:.13,{type:i===3?'triangle':'square',lp:5000}));if(i===6)F.slice(1).forEach((f,q)=>SX.t(.22+(q+1)*.13,.12,f,.13,{type:'triangle'}))}}
@@ -8290,13 +8315,13 @@ const blk=(ci,cls='',xs='',on='')=>`<i class="b c${ci} ${cls}" style="--c:${pal(
 const ovl=(v,n)=>!v?'':v==='O'?`<svg class="ovl" viewBox="0 0 32 32"><use href="#g-b"></use><text x="15" y="24.500">${n}</text></svg>`:`<svg class="ovl${v==='X'?' cr':''}" viewBox="0 0 32 32"><use href="#g-${v==='X'?'c':v}"></use></svg>`;
 function drawBoard(o={}){
  pnSync();
- const bd=$('board'),cl=[],pic=wPic(),LD=lvD(),SK=skOn()&&S.sk,TH=pic&&PXA[PSET].th?thAll():null,L=o.hot&&o.hot.rows.length+o.hot.cols.length?o.hot:o.lines,pv=L&&pvD()?pvFor(L,o.ghost?o.ghost.cells:o.drop):null;
+ const bd=$('board'),cl=[],pic=wPic(),LD=lvD(),SK=skOn()&&S.sk,TH=pic&&PXA[PSET].th?thAll():null,VA=pic&&PXA[PSET].vr?vAll():null,L=o.hot&&o.hot.rows.length+o.hot.cols.length?o.hot:o.lines,pv=L&&pvD()?pvFor(L,o.ghost?o.ghost.cells:o.drop):null;
  if(LD&&LD.pt)lvLand(o.drop);
  const MW=mwOn();if(MW)mwFill();
  const jn=pic&&PXA[PSET].j?jMask(S.grid.flat().map((v,k)=>{const r=k/N|0,c=k%N;return L&&(L.rows.includes(r)||L.cols.includes(c))?-1:v>=0?v:o.ghost&&o.ghost.cells.has(k)?o.ghost.c+10:-1}),N):null;
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
   const k=r*N+c,v=SK?skSee(k):S.grid[r][c],g=o.ghost&&o.ghost.cells.has(k),hot=o.hot&&(o.hot.rows.includes(r)||o.hot.cols.includes(c)),ln=o.lines&&(o.lines.rows.includes(r)||o.lines.cols.includes(c));
-  const gt=TH&&(g||hot||ln)&&(o.ghost?thPc(TH,o.ghost.cells):o.drop&&o.drop.size?thPc(TH,o.drop):TH[k]),tc=ci=>TH&&thOn(ci)?' th'+(g||hot||ln?gt:TH[k]):'',tv=ci=>TH&&thOn(ci)?gt:ci;
+  const gt=TH&&(g||hot||ln)&&(o.ghost?thPc(TH,o.ghost.cells):o.drop&&o.drop.size?thPc(TH,o.drop):TH[k]),vn=VA?o.ghost&&(g||hot)?o.ghost.v:ln?o.lines.v:VA[k]:0,tc=ci=>TH&&thOn(ci)?' th'+(g||hot||ln?gt:TH[k]):vCl(ci,vn),tv=ci=>TH&&thOn(ci)?gt:vl(ci,vn);
   let inner='';const xs=`;--r:${r};--k:${c}`;
   if(v>=0)inner=blk(hot?o.ghost.c:ln?o.lines.c:v,(o.drop&&o.drop.has(k)?'drop':'')+tc(hot?o.ghost.c:ln?o.lines.c:v)+(pv&&(hot||ln)?' pv':hot&&pic?' hl':'')+(jn&&!hot&&!ln&&jOn(v)?jCls(v,jn(r,c)):'')+(hot||ln?'':lvC(LD,v,r,c)[0]+(o.sk&&o.sk.has(k)?' sk'+o.sk.get(k):''))+(MW&&mwZ(S.mw[k])?' mb'+mwZ(S.mw[k]):''),xs+(o.sk&&o.sk.has(k)&&o.skd?`;--kd:${Math.round(o.skd(r,c))}ms`:'')+(pv&&(hot||ln)?pvS(pv(r,c),tv(hot?o.ghost.c:o.lines.c)):lvC(LD,v,r,c)[1]),(MW?mwO(S.mw[k]):'')+(S.ov?ovl(S.ov[k],S.bt[k]):''));
   else if(g)inner=blk(o.ghost.c,'ghost'+tc(o.ghost.c)+(hot?pv?' hot pv':pic?' hot hl':' hot':'')+(jn&&!hot&&jOn(o.ghost.c)?jCls(o.ghost.c,jn(r,c),2):''),xs+(pv&&hot?pvS(pv(r,c),tv(o.ghost.c)):''),o.ghost.g&&o.ghost.g[0]===k?ovl(o.ghost.g[1]):'');
@@ -8346,7 +8371,7 @@ function lineFx(hot,ci){
  return hot.rows.map(i=>one('r',i,1)).join('')+hot.cols.map(i=>one('c',i,1)).join('');
 }
 /* s: 1 in the tray, 2 in the hand */
-function pieceHTML(p,s=1){const lv=s===2?lvC(lvD(),p.c,0,0)[0]:'';const sh=SH[p.s],[h,w]=sz(sh),set=new Set(sh.map(([a,b])=>a*w+b)),jm=jOn(p.c)?jMask(Array.from({length:h*w},(_,i)=>set.has(i)?p.c:-1),w):null,gm=p.g?sh[p.g[0]][0]*w+sh[p.g[0]][1]:-1;return Array.from({length:h*w},(_,i)=>`<div class="cell">${set.has(i)?blk(p.c,(jm?(s===1&&[2,...jHas()].forEach(k=>jCls(p.c,jm(i/w|0,i%w),k)),jCls(p.c,jm(i/w|0,i%w),s)):'')+lv,lv?';--fp:var(--g)':'',i===gm?ovl(p.g[1]):''):''}</div>`).join('')}
+function pieceHTML(p,s=1){const lv=s===2?lvC(lvD(),p.c,0,0)[0]:'';const sh=SH[p.s],[h,w]=sz(sh),set=new Set(sh.map(([a,b])=>a*w+b)),jm=jOn(p.c)?jMask(Array.from({length:h*w},(_,i)=>set.has(i)?p.c:-1),w):null,gm=p.g?sh[p.g[0]][0]*w+sh[p.g[0]][1]:-1;return Array.from({length:h*w},(_,i)=>`<div class="cell">${set.has(i)?blk(p.c,vCl(p.c,vOf(p))+(jm?(s===1&&[2,...jHas()].forEach(k=>jCls(p.c,jm(i/w|0,i%w),k)),jCls(p.c,jm(i/w|0,i%w),s)):'')+lv,lv?';--fp:var(--g)':'',i===gm?ovl(p.g[1]):''):''}</div>`).join('')}
 function drawTray(anim){
  $('tray').innerHTML=S.tray.map((p,i)=>{if(!p)return`<div class="slot" data-i="${i}"></div>`;const[,w]=sz(SH[p.s]);
   return`<div class="slot${anyFit(p.s)?'':' no'}" data-i="${i}"><div class="pc" style="grid-template-columns:repeat(${w},24px);${anim?`animation-delay:${i*.07}s`:'animation:none'}">${pieceHTML(p)}</div>${swBtn(i)}</div>`}).join('')+swRow();
@@ -8359,8 +8384,8 @@ let SWI=-1;
 const swCan=()=>!!S&&!S.tut&&new Set(pal()).size>1; /* some looks have one colour only: nothing to choose */
 const swBtn=i=>{if(!swCan())return'';const[h,w]=sz(SH[S.tray[i].s]).map(n=>Math.max(2,n)*12);return`<button class="swb" style="--bx:${Math.min(35,w+2)}px;--by:${Math.max(1,41-h)}px" data-i="${i}" aria-expanded="${SWI===i}" aria-label="${t('swB')}" title="${t('swB')}">${ic('i-swap')}</button>`};
 function swRow(){
- const p=SWI>=0&&swCan()&&S.tray[SWI];if(!p){SWI=-1;return''}
- return`<div id="swp" role="group" aria-label="${t('swB')}" style="--x:${(SWI*2+1)/6*100}%">${pal().map((_,c)=>`<button class="swk" data-c="${c}" aria-pressed="${p.c===c}" aria-label="${t('swN',{n:c+1})}">${blk(c)}</button>`).join('')}<button class="swa" aria-label="${t('swA')}" title="${t('swA')}">${SHUF}×3</button></div>`;
+ const p=SWI>=0&&swCan()&&S.tray[SWI];if(!p){SWI=-1;return''}const vr=vrOn(0);
+ return`<div id="swp" role="group" aria-label="${t('swB')}" ${vr?'class="two" ':''}style="--x:${(SWI*2+1)/6*100}%">${pal().flatMap((_,c)=>vr?[[c,0],[c,1]]:[[c,vOf(p)]]).sort((a,b)=>vr?a[1]-b[1]:0).map(([c,v],j)=>`<button class="swk" data-c="${c}" data-v="${v}" aria-pressed="${p.c===c&&vOf(p)===v}" aria-label="${t('swN',{n:j+1})}">${blk(c,vCl(c,v))}</button>`).join('')}<button class="swa" aria-label="${t('swA')}" title="${t('swA')}">${SHUF}×3</button></div>`;
 }
 /* taken away without drawing the tray again: a piece may just have been picked up */
 function swClose(){if(SWI<0)return;SWI=-1;$('swp')?.remove();$('tray').querySelector('.swb[aria-expanded=true]')?.setAttribute('aria-expanded','false')}
@@ -8372,9 +8397,9 @@ function swShow(ch){
 $('tray').addEventListener('click',e=>{
  const b=e.target.closest('.swb,.swk,.swa');if(!b||D||!S||S.phase!=='play')return;
  if(b.matches('.swb')){const i=+b.dataset.i;if(SWI===i)return swClose();SWI=i;if(flyT)endFly();drawTray(false);$('tray').querySelector(`.swb[data-i="${i}"]`)?.focus({preventScroll:true});return}
- if(b.matches('.swk')){const p=S.tray[SWI],c=+b.dataset.c;if(!p||p.c===c)return;p.c=c;swShow([SWI]);$('swp')?.children[c].focus({preventScroll:true})}
+ if(b.matches('.swk')){const p=S.tray[SWI],c=+b.dataset.c,v=+b.dataset.v;if(!p||p.c===c&&p.v===v)return;p.c=c;p.v=v;swShow([SWI]);$('swp')?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
  else{/* another picture for every piece, no two alike */
-  const u=new Set(),ch=[];S.tray.forEach((p,i)=>{if(!p)return;const o=[0,1,2,3,4,5,6].filter(c=>c!==p.c&&!u.has(c));p.c=o[Math.random()*o.length|0];u.add(p.c);ch.push(i)});swShow(ch);$('swp')?.lastElementChild.focus({preventScroll:true})}
+  const u=new Set(),ch=[];S.tray.forEach((p,i)=>{if(!p)return;const o=[0,1,2,3,4,5,6].filter(c=>c!==p.c&&!u.has(c));p.c=o[Math.random()*o.length|0];p.v=Math.random()*2|0;u.add(p.c);ch.push(i)});swShow(ch);$('swp')?.lastElementChild.focus({preventScroll:true})}
 });
 /* a touch anywhere else closes the row */
 document.addEventListener('pointerdown',e=>{if(SWI>=0&&!e.target.closest('#swp,.swb'))swClose()},true);
@@ -8500,7 +8525,7 @@ function place(i,r,c){
  if(wasTut){S.tut=0;sv(KT,1)}tutMove=!!wasTut;
  S.top=S.top||Array(N*N).fill(0);sh.forEach(([a,b],j)=>{S.grid[r+a][c+b]=p.c;S.top[(r+a)*N+c+b]=sh.length===3?TOP3[j]:0;ROLL[(r+a)*N+c+b]=performance.now()});
  /* of a piece that fills a line, the blocks in the line shake with it; the ones left over, fewer than three, have no 6, 3, 1: they roll together and stop on the number of their colour, as any other piece */
- S.sk=S.sk||Array(N*N).fill(0);dropSet.forEach(k=>S.sk[k]=0);
+ S.sk=S.sk||Array(N*N).fill(0);dropSet.forEach(k=>S.sk[k]=0);{const a=vAll();dropSet.forEach(k=>a[k]=vOf(p))}
  {const t=thOn(p.c)?thAll():S.th;if(t){const v=thPc(t,dropSet);dropSet.forEach(k=>t[k]=v)}}
  if(p.g&&S.ov){const[a,b]=sh[p.g[0]];S.ov[(r+a)*N+c+b]=p.g[1]}
  const was=S.grid.flat();S.tray[i]=null;S.score+=sh.length;S.placed++;
@@ -8512,7 +8537,7 @@ function place(i,r,c){
  pnPlace(dropSet,p.c,was,gone);
  const boom=S.bt?tickBombs(gone):false;
  /* lines it fills keep the piece's colour, as they showed while it was dragged, until they break (no flash back to each block's own colour) */
- drawBoard({drop:dropSet,lines:n?{rows,cols,c:p.c}:null,sk:!n&&skOn()?skTake(dropSet,p.c):null});
+ drawBoard({drop:dropSet,lines:n?{rows,cols,c:p.c,v:vOf(p)}:null,sk:!n&&skOn()?skTake(dropSet,p.c):null});
  CHB=0;if(n&&skOn()){const see=k=>S.sk[k]?S.sk[k]-1:S.grid[k/N|0][k%N],all=q=>{const z=q.filter(k=>!dropSet.has(k)).map(see);return z.length>3&&z.every(v=>v===z[0])};rows.forEach(y=>{if(all([...Array(N).keys()].map(x=>y*N+x)))CHB++});cols.forEach(x=>{if(all([...Array(N).keys()].map(y=>y*N+x)))CHB++})}
  if(n){if(skOn())SKR=new Map([...S.sk.keys()].filter(k=>S.sk[k]&&!gone.has(k)&&S.grid[k/N|0][k%N]>=0).map(k=>[k,S.sk[k]-1]));S.sk.fill(0)}
  if(n){
@@ -8554,7 +8579,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc,rl){
  const pk=!!(PBK&&!LT&&!calm()&&(SET.skin==='duo'||SET.skin==='mosaic')&&PSQ);
  /* the picture worlds: every block breaks as its picture would (PB), the line and the frame join in (PL, PF) */
  const pw=picOn(ci),mws=S.mw&&mwOn()?S.mw.slice():null;if(S.mw)cells.forEach(k=>S.mw[k]=null);
- const wd=document.body.dataset.world,bs=pw&&BS[wd],bt=new Map,TH=thOn(ci)?thPc(thAll(),LASTD&&LASTD.size?LASTD:cells):-1;
+ const wd=document.body.dataset.world,bs=pw&&BS[wd],bt=new Map,TH=thOn(ci)?thPc(thAll(),LASTD&&LASTD.size?LASTD:cells):vrOn(ci)&&LASTD&&LASTD.size?vl(ci,vAll()[[...LASTD][0]]):-1;
  if(pw){picLines.i=TH<0?ci:TH;picLines(rows,cols,br,cs,ox,oy);lineSnd(wd,{rows,cols},!!bs)}else if(dk&&DBK===6)lineGlow(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy,rbw);else if(dk&&DBK>=7)lineOut(rows,cols,mixHex(cp[ci],'#ffffff',.12),ox,oy);else if(pk){if(PBK===3)lineFlash(rows,cols);else lineGlow(rows,cols,picGlow(),ox,oy)}else beams(rows,cols,()=>pal()[Math.random()*7|0]);
  /* any board wiped clean brings another world (the opening puzzle of a Classic game too), but not the first-time lesson,
     and not when a world was chosen in the row above the board */
@@ -8709,7 +8734,7 @@ const eob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*(x-1)**3+c1*(x-1)**2};
 $('tray').addEventListener('pointerdown',e=>{
  const sl=e.target.closest('.slot');if(!sl||e.target.closest('.swb')||!S||S.phase!=='play'||D||SCR!=='play')return;
  const i=+sl.dataset.i,p=S.tray[i];if(!p)return;
- e.preventDefault();if(flyT)endFly();tutStop();pvAsk(p.c,true);
+ e.preventDefault();if(flyT)endFly();tutStop();pvAsk(p.c,true,vOf(p));
  const sh=SH[p.s],[h,w]=sz(sh),br=$('board').getBoundingClientRect(),cs=br.width/N,pc=sl.querySelector('.pc').getBoundingClientRect();
  const f=$('float');f.style.transition='none';f.innerHTML=pieceHTML(p,2);f.style.gridTemplateColumns=`repeat(${w},${cs}px)`;f.style.setProperty('--cs',cs+'px');f.style.setProperty('--pad',.6*SC+'px');f.hidden=false;
  sl.classList.add('dragging');
@@ -8739,13 +8764,13 @@ function dprev(){
  if(!ok){floatHot(sh);return drawBoard()}
  const g=S.grid.map(x=>x.slice());sh.forEach(([a,b])=>g[r+a][c+b]=p.c);
  const ho=full(g);
- drawBoard({ghost:{cells:new Set(sh.map(([a,b])=>(r+a)*N+c+b)),c:p.c,g:p.g&&[(r+sh[p.g[0]][0])*N+c+sh[p.g[0]][1],p.g[1]]},hot:ho});floatHot(sh,r,c,ho);SND.tick();
+ drawBoard({ghost:{cells:new Set(sh.map(([a,b])=>(r+a)*N+c+b)),c:p.c,v:vOf(p),g:p.g&&[(r+sh[p.g[0]][0])*N+c+sh[p.g[0]][1],p.g[1]]},hot:ho});floatHot(sh,r,c,ho);SND.tick();
 }
 /* in the picture worlds the blocks of the piece in hand change their look too, those that would fill a line (r,c: where the piece would go) */
 function floatHot(sh,r,c,ho){
  if(!wPic())return;thHand(sh,r,c);const w=sz(sh)[1],cs=$('float').children,pv=!!pvD(),f=pv&&ho&&pvFor(ho,new Set(sh.map(([a,b])=>(r+a)*N+c+b)));
  sh.forEach(([a,b])=>{const e=cs[a*w+b]&&cs[a*w+b].firstChild,on=!!ho&&(ho.rows.includes(r+a)||ho.cols.includes(c+b));if(!e)return;
-  if(f&&on){const q=f(r+a,c+b);e.style.cssText+=pvS(q,thOn(S.tray[D.i].c)?thAt(sh,r,c):S.tray[D.i].c);e.classList.add('pv');pvT(e,PVT[q[2]])}else e.classList.toggle(pv?'pv':'hl',on)});
+  if(f&&on){const q=f(r+a,c+b);e.style.cssText+=pvS(q,thOn(S.tray[D.i].c)?thAt(sh,r,c):vl(S.tray[D.i].c,vOf(S.tray[D.i])));e.classList.add('pv');pvT(e,PVT[q[2]])}else e.classList.toggle(pv?'pv':'hl',on)});
  /* in a world of joined blocks those about to go let go of the others */
  const p=S.tray[D.i];if(!jOn(p.c))return;const[h]=sz(sh),a=Array(h*w).fill(-1);sh.forEach(([x,y])=>{if(!(ho&&(ho.rows.includes(r+x)||ho.cols.includes(c+y))))a[x*w+y]=p.c});const m=jMask(a,w);
  sh.forEach(([x,y])=>{const e=cs[x*w+y]&&cs[x*w+y].firstChild;if(!e)return;[...e.classList].forEach(n=>/^j([a-k]?\d+_\d+)?$/.test(n)&&e.classList.remove(n));if(a[x*w+y]>=0)e.className+=jCls(p.c,m(x,y),D.js||2)});
