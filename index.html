@@ -5786,7 +5786,7 @@ const SND={
  bad(){tone(260,.16,{v:.14,sl:.55});tone(620,.17,{type:'triangle',v:.24,sl:.55});tone(480,.2,{type:'triangle',v:.2,at:.08,sl:.6})},
  lock(){tone(300,.08,{type:'square',v:.16,lp:2600});tone(225,.12,{type:'square',v:.16,at:.08,lp:2600})},
  clear(n){[72,76,79,84].slice(0,n+2).forEach((m,i)=>bell(m,i*.085,.08,.35));BRT=AC?AC.currentTime+.085*Math.min(4,n+2)+.1:0},
- /* a few notes going up, one by one, once the breaking has been heard (BRT). A combo has no notes, unless it wipes the board clean (see clearFx). PRT: when they are over */
+ /* a few notes going up, one by one, once the breaking has been heard (BRT). Not for a clear in the game: the points come without a sound of their own. PRT: when they are over */
  praise(k){
   if(!AC)return;const at=Math.max(0,BRT-AC.currentTime),A=[[],[79,84],[76,79,84],[76,79,84,88],[72,76,79,84],[72,76,79,84,88],[72,76,79,84,91]][k];
   A.forEach((m,i)=>bell(m,at+i*.085,.07+k*.005,i===A.length-1?.6:.3));PRT=AC.currentTime+at+A.length*.085;
@@ -8543,7 +8543,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc,rl){
  if(dk&&DBK===4){const cf=i=>{const s=cp[(ci+i)%7];return s};setTimeout(()=>{rows.forEach(y=>pullBurst(br.left+br.width/2,br.top+(y+.5)*cs,cf,{v:false,z:cs,r:[br.left,br.top+y*cs,br.width,cs]}));
   cols.forEach(x=>pullBurst(br.left+(x+.5)*cs,br.top+br.height/2,cf,{v:true,z:cs,r:[br.left+x*cs,br.top,cs,br.height]}))},380)}
  if(bs&&bt.size)brkFour(bs,wd,bt.values());
- /* one thing at a time: a world's own breaking, or else the bells of a clear; then the praise (see SND.praise), and the words with it */
+ /* one thing at a time: a world's own breaking, or else the bells of a clear; then the spoken word; the points have no sound */
  if(!(pw&&(bs||BL[wd])))SND.clear(n);
  if(!open)maybeSay(k===6?'Perfect! All clear!':w,k,AC?Math.max(0,BRT-AC.currentTime)*1000:0);
  buzz(k>=5?[40,30,70]:k>=3?[30,25,40]:30);
@@ -8553,7 +8553,7 @@ function clearFx(cells,rows,cols,ci,n,pts,perfect,cc,rl){
   /* three relics need the whole width of their rows: the points make way, to under the rows or over them */
   r0=Math.min(...rows),r1=Math.max(...rows),py=b.y+(rl===3&&!cols.length?r1<6?r1+1.8:r0>1?r0-1.2:sy/m+.5:sy/m+.5)*b.h/N,box=cBox(k,cmb,rows,cols,spAt(pts,px,py,null));
  popOld();popW={g:S,pts,x:px,y:py};if(rl)relics(rl,cells,txtRects(pts,px,py,box),k=>Math.abs(k%N-ox)+Math.abs((k/N|0)-oy));
- setTimeout(()=>{recShrink();hush('.pr,.sp:not(.old),.ban,.toast');scoreBump(pts);if(cmb<2||k===6)SND.praise(k);tierFx(k)},calm()?60:140);
+ setTimeout(()=>{recShrink();hush('.pr,.sp:not(.old),.ban,.toast');scoreBump(pts);tierFx(k)},calm()?60:140);
  const far=Math.max(...[...cells].map(q=>rows.includes(q/N|0)?Math.abs(q%N-ox):Math.abs((q/N|0)-oy)));
  afterBreak(()=>{popW=null;callout(k,cmb,box);scorePop(pts,px,py,box);praiseUntil=performance.now()+(box?PDUR[k]*.8:900)},pw&&!calm()?(PBS[document.body.dataset.world]?N-1:far)*(PBD[document.body.dataset.world]??20)+40:520,pw?txtRects(pts,px,py,box):null);
  mood('joy');
