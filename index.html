@@ -5965,9 +5965,9 @@ const BS={
  dino(){SX.crack(0,.9);SX.crunch(.03,.6);SX.squeak(.16,.7,rv(1500,2100))},
  bug(){SX.flap(0,.6,6,.05)},
  donut(){SX.crunch(0,.7)},
-/* ice cream: one melt for the whole line, as long as it is seen to run: it sags with a soft sinking sound, drips slower and slower, and the sticks tap */
- ice(c,k){if(k)return;SX.t(0,.5,560,.2,{type:'triangle',sl:.32,a:.05,lp:1400});SX.n(.02,.6,1000,.13,{f2:380,q:1.1,a:.14,lin:1});
-  [[.2,760,.5],[.33,640,.45],[.5,820,.42],[.72,590,.38],[.98,700,.3]].forEach(([t,f,v])=>{SX.t(t,.1,f*rv(.97,1.03),.34*v,{sl:1.9,a:.006});SX.t(t+.012,.05,f*2.4,.07*v)});
+/* ice cream: one melt for the whole line, as long as it is seen to run: it drips slower and slower, and the sticks tap */
+ ice(c,k){if(k)return;
+  [[.02,700,.5],[.16,820,.48],[.32,640,.45],[.5,820,.42],[.72,590,.38],[.98,700,.3]].forEach(([t,f,v])=>{SX.t(t,.1,f*rv(.97,1.03),.34*v,{sl:1.9,a:.006});SX.t(t+.012,.05,f*2.4,.07*v)});
   SX.wood(.44,.28,980);SX.wood(.53,.2,1180)},
  sushi(){SX.clack(.27,.7,2100);SX.clack(.3,.45,2500);SX.wsh(.42,.6,.4)},
 /* drinks: the lid pops off (a round pop, higher from block to block), then ice knocks on ice */
