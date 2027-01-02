@@ -1,7 +1,6 @@
 /* Plokko service worker: keeps the game playable offline.
    The game's own files and the Google Fonts are kept in a cache. Each visit shows the kept copy at once
    and fetches a fresh one in the background, so a new version shows up on the next visit.
-   Videos and video sites (YouTube, TikTok…) are never kept: they always come from the network.
    Change VERSION when files are removed or renamed, so old caches are cleared. */
 const VERSION = 'puzzly-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
