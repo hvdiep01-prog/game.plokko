@@ -1536,8 +1536,8 @@ D.sea={A:16,L:12,Ti:1200,Tl:1100,k(i,t,u){const y=lp(51,6.5,1-(1-t)**1.6),v=(t<1
   h=>p('M24 5C28 5 30 7.5 32 11L42 30C45 36 42.5 42 36 42H12C5.5 42 3 36 6 30L16 11C18 7.5 20 5 24 5Z',W,st('#3a3040',1.9))+p('M16.5 29H31.5V42H16.5Z','#1f3b2e',st('#0c1a14',1.7))+l('M19.5 32.5v6','#5f8f76',1.7)+l('M20 9.5l1.5-1M13 25l1.2-2.2M35 31l1.4 2.4M10.5 36l.3 2.5','#c9bccb',1.7)+eyes(h?1:0,18,30,21.5,.82)+(h?ooh(24,25.8,.45):smile(24,24,2)),
   h=>p('M5 24C5 20 9 18 24 18S43 20 43 24V35C43 40 36 42.5 24 42.5S5 40 5 35Z','#23304f',st('#0b1224',1.9))+l('M9 28v7','#6b82b8',2.2)+e(24,20,18.5,7,W,st('#0b1224',1.7))+[[12.5,18],[19,14.5],[26,13.5],[33,15.5],[37,19.5],[16,21.5],[23,20],[30,20.8]].map(([x,y])=>c(x,y,4.4,'#ff7a1c',st('#a83a00',1.3))+c(x-1.4,y-1.5,1.3,'#ffe0b8')).join('')+eyes(h?1:0,18,30,32.5,.8,'#fff').replace(/r="(3.44|1.32|0.68)" fill="#ffffff"/g,(m,z)=>z==='3.44'?m:`r="${z}" fill="#23304f"`)+(h?'':smile(24,35,2,W)),
   h=>c(24,24.5,18.5,'#ff9cba',st('#8a1f48',1.9))+rot(14,(j,a)=>g(`rotate(${a} 24 24.5)`,c(24,8.3,1.5,j%2?'#ff5f93':W)))+c(24,24.5,14,'#1f3b2e',st('#0c1a14',1.5))+c(24,24.5,11.5,W)+r(16.5,17,7,7,'#ff5a4a','rx="1.5" '+st('#8a1a10',1.4))+r(24.5,17,7,7,'#ffd53a','rx="1.5" '+st('#8a5a00',1.4))+r(16.5,25,7,7,'#7fd13a','rx="1.5" '+st('#2f6b12',1.4))+r(24.5,25,7,7,'#ff9f43','rx="1.5" '+st('#8a4a00',1.4))+(h?l('M4 10l3 2.5M44 10l-3 2.5M24 1.8V4',W,2.2):'')];
- D.sushi={t:(i,h)=>tb(bgc[i])+F[i](h),s:{...Object.fromEntries(q.map((_,i)=>['f'+i,[48,48,F[i](1)]])),chop:[64,110,p('M23 108L20 106L46 2L54 4Z','#c23a2a',st('#4a0f08',2))+p('M41 108L38 107L56 5L64 8Z','#d9503a',st('#4a0f08',2))+l('M47.5 8l-4.5 18M58.5 10l-3 17','#ffd84a',2.6)],leaf:[44,16,p('M2 9C12 1 30 0 42 8C30 14 12 16 2 9Z','#8fcf4a',st('#2a5a14',1.8))+l('M5 9C16 7 28 7 37 8','#2a5a14',1.5)]}}}
-/* 9. drinks: a straw empties them, then the cup tumbles off with a splash */
+ D.sushi={t:(i,h)=>tb(bgc[i])+F[i](h),s:{...Object.fromEntries(q.map((_,i)=>['f'+i,[48,48,F[i](1)]])),chop:[64,110,p('M23 108L20 106L46 2L54 4Z','#c23a2a',st('#4a0f08',2))+p('M41 108L38 107L56 5L64 8Z','#d9503a',st('#4a0f08',2))+l('M47.5 8l-4.5 18M58.5 10l-3 17','#ffd84a',2.6)]}}}
+/* 9. drinks: a straw empties them, then the lid pops off and the ice leaps out */
 {const q=['#ff4f66','#ff8f2a','#ffd42a','#74c440','#2cb8f0','#7d4a2a','#b48af0'],bgc=['#ffd9a8','#5ecbe0','#ff8fa6','#ffb8d0','#ffd75a','#f5cf8f','#8fe0b8'];
  let IY=0;
  const cup=(liq,o={},n=0)=>{const go=n%1!==0;IY=go?n*9.5:0;const d=dk(liq,.55),top=n<=1?lp(14,24,n):lp(24,35,n-1),x0=11.5+(top-12)*.12,CP=(go?`<defs><clipPath id="lv"><rect x="0" y="${f1(top)}" width="48" height="48"/></clipPath></defs>`:'')+'<defs><clipPath id="q"><path d="M10.5 12H37.5L34.3 40.5A3.5 3.5 0 0 1 31 43.5H17A3.5 3.5 0 0 1 13.7 40.5Z"/></clipPath></defs>';
@@ -1555,7 +1555,12 @@ D.sea={A:16,L:12,Ti:1200,Tl:1100,k(i,t,u){const y=lp(51,6.5,1-(1-t)**1.6),v=(t<1
   ()=>cup(q[6],{st:'#7b3ff2',in:prl},n)][i]();
  const fc=(h,y)=>eyes(h?2:0,18,30,y,.72)+(h?ooh(24,y+5,.5):smile(24,y+3,2.1));
  D.boba={A:18,L:6,Ti:1500,Tl:360,k(i,t,u){const n=lp(.011,1.913,t),L=n<=1?lp(14,24,n):lp(24,35,n-1),a=dk(q[i],.12);
-   return tb(bgc[i])+F(i,n)+l('M25 40L29.3 14','#ffffff',4,'opacity=".6"')+p('M25 40L33.3 3','none',`stroke="${a}" stroke-width="2.3" stroke-dasharray="5 4" stroke-dashoffset="${f1(-9*(t<1?t*4:u))}"`)+(t<.3?fc(0,i===6?22.5:i===3?22:24):eyes(t<.75?2:1,18,30,24,.78)+ooh(24,30,.42))},t:(i,h)=>tb(bgc[i])+F(i)+fc(h,i===6?22.5:i===3?22:24),s:{...Object.fromEntries(q.flatMap((a,i)=>[['c'+i,[48,48,F(i,1.913)+eyes(3,18,30,25,.72)]],['j'+i,[58,54,blot(a,dk(a,.5))]]])),pearl:[16,16,c(8,8,6.6,'#3a1a10',st('#1c0a04',1.5))+c(5.8,5.6,1.9,'#d9a07a')]}}}
+   return tb(bgc[i])+F(i,n)+l('M25 40L29.3 14','#ffffff',4,'opacity=".6"')+p('M25 40L33.3 3','none',`stroke="${a}" stroke-width="2.3" stroke-dasharray="5 4" stroke-dashoffset="${f1(-9*(t<1?t*4:u))}"`)+(t<.3?fc(0,i===6?22.5:i===3?22:24):eyes(t<.75?2:1,18,30,24,.78)+ooh(24,30,.42))},t:(i,h)=>tb(bgc[i])+F(i)+fc(h,i===6?22.5:i===3?22:24),s:{...Object.fromEntries(q.flatMap((a,i)=>[['c'+i,[48,48,F(i,1.913)+eyes(3,18,30,25,.72)]],['o'+i,[48,48,p('M10.5 12H37.5L34.3 40.5A3.5 3.5 0 0 1 31 43.5H17A3.5 3.5 0 0 1 13.7 40.5Z','#eef9ff')+p('M12.700 32H35.300L34.3 40.5A3.5 3.5 0 0 1 31 43.5H17A3.5 3.5 0 0 1 13.7 40.5Z',a)+p('M10.5 12H37.5L34.3 40.5A3.5 3.5 0 0 1 31 43.5H17A3.5 3.5 0 0 1 13.7 40.5Z','none',st(dk(a,.55),2.1))+l('M15.5 16.5l1.300 11',W,2.5)+eyes(3,18,30,24,.72)+smile(24,28,2.4)]],
+   ['d'+i,[22,28,dew(11,12,2.4,li(a,.12),dk(a,.55))+l('M6.500 18c.4 2 1.400 3.200 3.200 3.800',W,1.9)]],
+   ['l'+i,[42,16,i===2?'':r(3,6,36,7,W,'rx="3.400" '+st(dk(a,.55),2))+r(10,2.500,22,5,W,'rx="2" '+st(dk(a,.55),1.8))+l('M7 9.500h12',"#c9dcec",1.7)]],
+   ['w'+i,[12,44,r(3.500,2.500,5,39,['#3fb24a','#ff4f86','#2cb8f0','#ff4f86','#ffd42a','#5a3a5e','#8a3ff0'][i],`rx="2" ${st('#2a1430',1.7)}`)+l('M5.300 6v28',W,1.3)]]])),
+   lem:[34,34,c(17,17,14,'#ffe14d',st('#8a6200',2))+c(17,17,10,'#fff7bf')+rot(6,(j,a)=>g(`rotate(${a} 17 17)`,l('M17 14.500V9',"#e0b400",2)))],
+   cube:[28,28,g('rotate(8 14 14)',r(4,4,20,20,'#bfeaff',`rx="4" ${st('#1f6a9a',2)}`)+p('M7 16V9Q7 7 9 7H17','none',`stroke="${W}" stroke-width="2.800" stroke-linecap="round"`)+p('M20 13V18Q20 20.500 17.500 20.500H12','none','stroke="#7cc8ee" stroke-width="2.200" stroke-linecap="round"'))],pearl:[16,16,c(8,8,6.6,'#3a1a10',st('#1c0a04',1.5))+c(5.8,5.6,1.9,'#d9a07a')]}}}
 /* 10. emoji: square faces, each colour its own feeling */
 {const q=['#ff4b3e','#ff6fa8','#ffcb26','#7fcb3a','#38b6f0','#ff9a22','#9a5cf0'];
  const tear=(x,y,s=1)=>p(`M${x} ${y-4*s}C${x+3.2*s} ${y} ${x+3.6*s} ${y+1.5*s} ${x+3.6*s} ${y+3*s}a${3.6*s} ${3.6*s} 0 0 1 ${-7.2*s} 0C${x-3.6*s} ${y+1.5*s} ${x-3.2*s} ${y} ${x} ${y-4*s}Z`,'#8fe4ff',st('#0f5f94',1.5));
@@ -3691,7 +3696,6 @@ add('sea',{rl0:[40,38,p('M20 20C10 20 3 15 3 10.500C3 7 6 5.500 8.500 6.500C9 3.
   +l('M20 30V5.500M17.500 29.500L13 8M22.500 29.500L27 8M15 28L6.500 14M25 28L33.500 14','#c8641a',1.9)+l('M5.500 16.500Q5.800 13.500 8 13.500M10.800 9.500Q11.500 7.800 13 7.800M17.500 6.800Q18 5.500 19 5.400',W,2)],
  rl2:[40,40,p('M20 3C23 3 24.500 12 26.500 13.500S37 14 37.500 17S30 23.500 29.500 26S32.500 36 30 37.500S22.500 32.500 20 32.500S12.500 39 10 37.500S11 28.500 10.500 26S2 20 2.500 17S11.500 15 13.500 13.500S17 3 20 3Z','#ff7a3a',st('#6e1f00',2.1))
   +[[20,8],[7.5,18],[32.5,18],[12.5,33],[27.5,33],[20,12]].map(([x,y])=>c(x,y,1.4,'#ffe0a8')).join('')+eyes(0,15.8,24.2,20,.72)+smile(20,24.3,2.4)+l('M17.500 9.500Q17.800 7.500 18.600 6',W,1.8)]});
-add('ice',{win:()=>{const s=LN({en:'WIN!',vi:'TRÚNG!',es:'¡PREMIO!',pt:'PRÊMIO!',fr:'GAGNÉ !',de:'GEWINN!',id:'MENANG!',ja:'当たり',ko:'당첨!',zh:'中奖!'});return[76,24,r(2,4,72,16,'#f5dca8',`rx="8" ${st('#8a5a20',2.2)}`)+tx(38,16.6,fit1(s,54,12),s,'#e0302a','#fff4d8',2)]}});
 add('sushi',Object.fromEntries(['#ff5a6a','#3aa0ff','#ffc62a','#4fc46a','#b06af0'].map((q,i)=>['pl'+i,[84,24,p('M2 7C2 3 22 1 42 1S82 3 82 7C82 13 66 18 56 19V22H28V19C18 18 2 13 2 7Z',q,st(dk(q,.62),2))+e(42,7,33,4.2,li(q,.72),st(dk(q,.4),1.3))+l('M9 11Q17 15.500 28 16.500',W,2)]])));
 add('emoji',Object.fromEntries([0,1,2,3,4,5,6].map(i=>['big'+i,[48,48,D.emoji.t(i,1),3.4]])));
 add('robot',{mr:[48,60,l('M24 5V11','#1c2340',2.8)+c(24,4.6,3.4,'#ff4a4a',st('#1c2340',1.7))+r(9,10,30,20,'#5ad0e8',`rx="5" ${st('#1c2340',2)}`)+r(13,14.5,22,10.5,'#10203a','rx="3"')+c(19,19.7,2.8,'#8affb0')+c(29,19.700,2.8,'#8affb0')+r(13,31.5,22,15,'#ffb03a',`rx="3" ${st('#1c2340',2)}`)+heart(24,39,4,'#ff4a5a',st('#1c2340',1.2))+l('M12 34L5 27M36 36L42 42','#1c2340',5.4)+l('M12 34L5 27M36 36L42 42','#dfe8f2',2.8)+l('M19 47V54M29 47V54','#1c2340',5.4)+l('M19 47V54M29 47V54','#dfe8f2',2.8)+r(13.5,53,9,5,'#e8453a',`rx="2" ${st('#1c2340',1.7)}`)+r(25.5,53,9,5,'#e8453a',`rx="2" ${st('#1c2340',1.7)}`)]});
@@ -5961,9 +5965,13 @@ const BS={
  dino(){SX.crack(0,.9);SX.crunch(.03,.6);SX.squeak(.16,.7,rv(1500,2100))},
  bug(){SX.flap(0,.6,6,.05)},
  donut(){SX.crunch(0,.7)},
- ice(c,k){SX.squish(0,.45);SX.bub(.05,.8,rv(700,1100))},
+/* ice cream: one melt for the whole line, as long as it is seen to run: it sags with a soft sinking sound, drips slower and slower, and the sticks tap */
+ ice(c,k){if(k)return;SX.t(0,.5,560,.2,{type:'triangle',sl:.32,a:.05,lp:1400});SX.n(.02,.6,1000,.13,{f2:380,q:1.1,a:.14,lin:1});
+  [[.2,760,.5],[.33,640,.45],[.5,820,.42],[.72,590,.38],[.98,700,.3]].forEach(([t,f,v])=>{SX.t(t,.1,f*rv(.97,1.03),.34*v,{sl:1.9,a:.006});SX.t(t+.012,.05,f*2.4,.07*v)});
+  SX.wood(.44,.28,980);SX.wood(.53,.2,1180)},
  sushi(){SX.clack(.27,.7,2100);SX.clack(.3,.45,2500);SX.wsh(.42,.6,.4)},
- boba(c,k){SX.n(0,.2,700,.4,{f2:2300,q:4});SX.gr(.03,5,.16,1500,.3,{q:5});SX.clink(.2,.7,rv(1700,2300))},
+/* drinks: the lid pops off (a round pop, higher from block to block), then ice knocks on ice */
+ boba(c,k){const f=520*2**(PEN[k%8]/12);SX.t(.14,.085,f,.42,{sl:2.1,a:.004});SX.t(.14,.05,f*.5,.3,{type:'triangle',sl:.6});for(const[t,m,v]of[[.24,1,.11],[.31,1.26,.08]]){SX.t(t,.16,2350*m*rv(.97,1.03),v);SX.t(t,.07,2350*m*2.63,v*.4)}},
  emoji(c,k){SX.pop(.23,.95,700+PEN[k%8]*45)},
  monster(){SX.splat(.05,1)},
  robot(){SX.zap(0,.6);SX.clank(.09,.8,rv(480,760))},
@@ -6069,7 +6077,7 @@ const BL={
  trash(){const B=BIN;if(!B)return;const h=[...new Set(B.hit.map(t=>Math.round(t*25)/25))].sort((a,b)=>a-b),n=Math.min(4,h.length);for(let j=0,p=-1;j<n;j++){p=Math.max(h[n<2?0:Math.round(j*(h.length-1)/(n-1))],p+.085);SX.clank(p,.6,rv(300,460))};const Z=Math.max(...B.hit)+.23;SX.clank(Z,1.2,340);SX.boom(Z,.7);SX.pop(Z+.34,.7,500)}
 };
 /* how loud each world is played, so that all are about as loud */
-const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.9,black:0.68,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:0.62,ceramic:0.83,lantern:3,peach:0.45,night:0.46,coffee:1.22,lime:0.77,sunset:5,zoo:0.6,sea:1.2,dino:0.98,bug:1,fruit:0.83,donut:3.26,ice:1.07,sushi:1.93,boba:2.46,emoji:1.01,monster:1.15,robot:1.23,spooky:0.61,gift:1.01,ball:1.47,pixel:0.83,tet:1.28,farm:0.93,bird:1.46,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.86,sins:0.86,wonder:1.9,photo:1.82,music:0.61,clock:0.54,stamp:1.31,magic:0.87,pirate:0.91,xmas:2.33,comic:1.05,glass:0.66,neon:1.78,origami:2.36,mush:0.82,key:0.52,slime:0.94,foil:0.62,dubai:1.13,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.45,capy:0.71,meow:0.38,drama:0.89,retro:0.54,paddle:0.53,shoe:0.99,cake:1.7,spring:3.22,summer:0.75,autumn:2.31,winter:1.48,roach:1.1,micro:0.64,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.45,cinema:0.89,hero:1.29,kaiju:0.98,oldfilm:2.03,bricks:1.91,cube:1.3,mine:0.74,dice:1.92,gold:1.18,dongho:1.13,chalk:1.83,slash:0.93,sky:0.55,car:0.49,space:0.4,toilet:0.96,sheep:0.54,bbq:1.08,trash:0.93,fill:1.74,cham:0.84,think:0.65,paint:1.24};
+const BG={red:0.75,purple:0.62,yellow:1.35,green:0.7,blue:0.83,pink:0.9,black:0.68,lacquer:0.78,lilac:1.65,flower:1.55,yarn:0.85,stick:1,wood:0.62,sand:0.62,ceramic:0.83,lantern:3,peach:0.45,night:0.46,coffee:1.22,lime:0.77,sunset:5,zoo:0.6,sea:1.2,dino:0.98,bug:1,fruit:0.83,donut:3.26,ice:.85,sushi:1.93,boba:.7,emoji:1.01,monster:1.15,robot:1.23,spooky:0.61,gift:1.01,ball:1.47,pixel:0.83,tet:1.28,farm:0.93,bird:1.46,arctic:1.06,fast:1.22,viet:1.76,veg:1.71,dwarf:0.86,sins:0.86,wonder:1.9,photo:1.82,music:0.61,clock:0.54,stamp:1.31,magic:0.87,pirate:0.91,xmas:2.33,comic:1.05,glass:0.66,neon:1.78,origami:2.36,mush:0.82,key:0.52,slime:0.94,foil:0.62,dubai:1.13,squish:0.3,plush:0.53,blind:0.88,app:1.06,disc:2.7,tarot:1.45,capy:0.71,meow:0.38,drama:0.89,retro:0.54,paddle:0.53,shoe:0.99,cake:1.7,spring:3.22,summer:0.75,autumn:2.31,winter:1.48,roach:1.1,micro:0.64,battery:1.36,gym:1.08,glitch:0.72,ninja:0.7,evo:0.45,cinema:0.89,hero:1.29,kaiju:0.98,oldfilm:2.03,bricks:1.91,cube:1.3,mine:0.74,dice:1.92,gold:1.18,dongho:1.13,chalk:1.83,slash:0.93,sky:0.55,car:0.49,space:0.4,toilet:0.96,sheep:0.54,bbq:1.08,trash:0.93,fill:1.74,cham:0.84,think:0.65,paint:1.24};
 /* a break is heard as four sounds, however many blocks and lines go: one after another, evenly, from the first block to the last, and never closer than BRG ms, or they run into one noise.
    One makes way for the next: when that is heard, what is left of it goes down (duck).
    h: a block for each moment of the breaking. The music world plays its tune, a note for every block */
@@ -7056,12 +7064,14 @@ const PB={
  sushi(c){const T=1150,dx=c.o*rnd(.6,1.6),a=k=>k<.24?0:k<.36?0:((k-.36)/.64)**2,up=k=>[dx*a(k),-7.5*a(k)];
   c.S('f'+c.i,{t:T,f:k=>{const[x,y]=up(k),q=Math.sin(cl1((k-.2)/.16)*3.14);return[x,y,Math.sin(a(k)*20)*.1,1.04-.12*q,1.04+.12*q,1]}});
   c.S('chop',{t:T,f:k=>{const[x,y]=up(k),q=cl1(k/.24),e=1-(1-q)**3,p=k>.2?.8:1-.02*0;return[.1+1.1*(1-e)+x,-.86-3.2*(1-e)+y,.12*(1-e),p,1,cl1(k*8)]}})},
- /* a last pull at the straw, then the empty glass topples with a splash */
- boba(c){const vx=c.o*rnd(1,2.4),r=c.o*rnd(3,6);
-  c.S('j'+c.i,{w:.98,d:380,t:850,f:k=>{const q=swl(k*6);return[0,.3*k*k,c.j*1.1,q,q,fdo(k,.5)]}});
-  c.S('c'+c.i,{t:260,f:(k,s)=>[0,0,Math.sin(s*50)*.05,1.02-.12*Math.sin(k*3.14),1.02+.05*Math.sin(k*3.14),1]});
-  c.S('c'+c.i,{d:260,t:1150,f:(k,s)=>{const q=Math.max(0,s-.12),[x,y,a]=thr(vx,-7,23,r,q),z=s<.12?1-.12*Math.sin(s/.12*3.14):1.05;return[x,y,a,z,2.05-z,fdo(k,.88)]}});
-  for(const q of[-1,1]){const px=q*rnd(1,2.4),py=-rnd(5,7.5);c.S('pearl',{e:1,w:1.15,d:380,t:950,f:(k,s)=>{const[x,y,a]=thr(px,py,20,q*5,s);return[x,y,a,1,1,fdo(k,.8)]}})}},
+ /* the empty cup is pressed down and springs up again: off pops its lid, out leap the ice (pearls from the milk tea) and the last drops, and the ice bounces at the foot of the board */
+ boba(c){const i=c.i,o=c.o,P=.14,up=(x,y,vx,vy,G,r)=>({d:P*1000,f:(k,s)=>{const[a,b,z]=thr(vx,vy,G,r,s);return[x+a,y+b,z,1,1,fdo(k,.85)]}});
+  c.S('c'+i,{t:P*1000,f:k=>{const q=Math.sin(k*1.571);return[0,.17*q,0,1+.16*q,1-.34*q,1]}});
+  c.S('o'+i,{d:P*1000,t:520,f:(k,s)=>{const b=Math.exp(-s*9)*Math.cos(s*34),z=k<.72?1:1-((k-.72)/.28)**2;return[0,-.13*b,Math.sin(s*20)*.07*(1-k),(1-.14*b)*Math.max(.01,z),(1+.22*b)*Math.max(.01,z),1]}});
+  c.S(i===2?'lem':'l'+i,{z1:1,t:1050,...up(0,-.35,o*rnd(.5,1.5),-rnd(7,8.5),22,o*rnd(5,9))});
+  if(c.j%2)c.S('w'+i,{t:1000,...up(.1,-.4,-o*rnd(.8,2),-rnd(6,7.5),22,-o*rnd(6,10))});
+  for(let m=0;m<2;m++)c.S(i===6?'pearl':'cube',{z1:1,w:i===6?1.35:rnd(.8,1),d:P*1000+m*40,t:1350,f:bnc((m?1:-1)*rnd(.6,2),-rnd(4,6.5),Math.max(.4,c.fl-.2),{b:.45,r:2.6})});
+  for(const m of[-1,1])c.S('d'+i,{e:m>0,w:rnd(.75,1.05),t:800,...up(0,-.3,m*rnd(1,2),-rnd(4,6),21,m*1.5)})},
  /* the face swells and bursts into what it feels: a flame, a heart, a laugh, a tear… */
  emoji(c){const i=c.i,r=rnd(-.35,.35),w=rnd(.2,.5)*sgn();
   c.S('t'+i,{t:260,f:k=>{const z=1+.34*k*k;return[Math.sin(k*26)*.04,0,Math.sin(k*20)*.08,z,z,1]}});
@@ -7501,10 +7511,7 @@ only('bug',c=>{const i=c.i,o=c.o,p=rnd(0,6);if(c.j%2===0){const a=sgn();c.S('lea
  if(i===4)return c.S('f4',{t:1350,f:(k,s)=>{const q=Math.sin(s*9);return[-.9*k-.08*q,k>.5?9*(k-.5)**2*1.6:0,k>.5?-(k-.5)*2.4:0,1.06+.07*q,1.06-.05*q,fdo(k,.8)]}});
  c.S('f'+i,{t:1400,f:F[i]})});
 tweak('fruit',(n,o,c)=>n[0]==='j'&&c.n>1?{...o,w:(o.w||1)*(1.25+.2*Math.min(3,c.n))}:o);
-tweak('ice',(n,o,c)=>n==='stick'&&c.j%4===1?null:o);
-also('ice',c=>{if(c.j%4===1)c.S('win',{z1:1,w:1.25,d:420,t:1350,f:(k,s)=>{const q=swl(k*6);return[0,-.2-.9*Math.sin(cl1(k*1.6)*1.57)+2*Math.max(0,k-.75),Math.sin(s*9)*.13,q,q,fdo(k,.84)]}})});
 line('sushi',L=>{if(L.n<2||L.m)return;for(let m=0;m<Math.min(5,L.n+2);m++)L.S('pl'+m%5,{z1:1,w:1.15,d:260+m*120,t:1500-m*90,f:(k,s)=>{const q=cl1(s/.2),b=s>.2?Math.sin((s-.2)*26)*Math.exp(-(s-.2)*11)*.1:0;return[Math.sin(m*2.1)*.07,1.2-m*.26-4*(1-q*q)+b,0,1+b,1-b,fdo(k,.84)]}})});
-also('boba',c=>{for(let m=0;m<2;m++)c.S('pearl',{z1:1,e:m,w:rnd(.75,1),d:120+m*80,t:1600,f:bnc((m?1:-1)*rnd(.8,2.6),-rnd(3,6.5),Math.max(.4,c.fl-.12),{b:.56,r:3})})});
 line('emoji',L=>{if(L.n<2||L.m)return;const{br,cs}=L.all;SP('big'+L.i,br.left+br.width/2,br.top+br.height/2,cs,{z1:1,w:3.6,d:330,t:900,f:(k,s)=>{const q=k<.75?swl(k*3.4):1-((k-.75)/.25)**2;return[0,0,Math.sin(s*22)*.06*(1-k),Math.max(.01,q),Math.max(.01,q)*(1+.04*Math.sin(s*30)),1]}})});
 also('robot',c=>{if(c.j%4!==2)return;c.S('mr',{z1:1,w:1,d:520,t:1750,f:(k,s)=>{const q=swl(k*7);if(s<.75)return[0,-.1,Math.sin(s*17)*.16*cl1(s*5),q,q,1];const u=s-.75;return[c.o*6*u,-.1-Math.abs(Math.sin(u*13))*.32,c.o*.16,c.o,1,1]}})});
 line('spooky',L=>{if(L.m<2)runs(L,'cat',{z1:1,w:1.05,d:120},8.5,s=>.1+Math.abs(Math.sin(s*9))*.45)});
@@ -7610,8 +7617,6 @@ line('cham',L=>{if(L.m||!CHB)return;card(L,'one',1.25,500,1700,-.5);setTimeout((
 const PF={
  /* the melon rind squirts seeds and juice */
  fruit(F){for(let j=0;j<14;j++){const[x,y,a]=F.at((j+rnd(.2,.8))/14),v=rnd(2.5,4.5),vx=Math.sin(a)*v,vy=-Math.cos(a)*v-3;F.S(j%2?'seed':'drop',x,y,{w:j%2?1.05:.95,d:rnd(0,220),t:900,f:(k,s)=>{const[X,Y,A]=thr(vx,vy,18,j%2?6:0,s);return[X,Y,A,1,1,fdo(k,.75)]}})}},
- /* the bamboo sheds its leaves */
- sushi(F){for(let j=0;j<12;j++){const[x,y]=F.at((j+rnd(.1,.9))/12*(j%3?1:.25)),p=rnd(0,6);F.S('leaf',x,y,{w:rnd(.95,1.25),d:rnd(0,260),t:1400,f:(k,s)=>[Math.sin(p+s*4)*.6,2.6*k,Math.sin(p+s*4)*.8,1,1,fdo(k,.7)*cl1(k*10)]})}},
  /* a light runs round the frame twice, the corners spark */
  robot(F){for(let j=0;j<32;j++){const[x,y]=F.at((j+.5)/32);for(const m of[0,1])F.S('led',x,y,{w:.92,d:j*17+m*544,t:210,f:k=>[0,0,0,1.15-.3*k,1.15-.3*k,fdo(k,.4)]})}
   [0,.25,.5,.75].forEach((q,j)=>{const[x,y]=F.at(q);F.S('zap',x,y,{w:.95,d:j*90,t:420,f:k=>[0,0,j%2?.5:-.4,1.1,1.1,Math.floor(k*7)%2?.3:1]})})},
